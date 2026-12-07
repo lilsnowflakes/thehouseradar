@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>The House Radar · preview</title>
+<style>html,body{margin:0;height:100%;background:#0d0b12;color:#f2ece0;font:16px/1.4 system-ui,sans-serif}
+.w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box}
+h1{font-size:22px;letter-spacing:.04em;margin:0}p{margin:0;opacity:.7;font-size:14px}
+input{font-size:28px;letter-spacing:.4em;text-align:center;width:9ch;padding:10px;border-radius:10px;border:1px solid #5b4f6b;background:#1a1622;color:#fff}
+button{font-size:16px;padding:12px 28px;border-radius:10px;border:0;background:#e9b44c;color:#1a1208;font-weight:700}
+.e{color:#ff8a7a;min-height:1.2em}
+.n{margin-top:26px;padding-top:22px;border-top:1px solid #2e2738;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:22rem;width:100%;text-align:center}
+.n h2{font-size:18px;margin:0}.n input[type=email]{font-size:17px;letter-spacing:0;width:100%;box-sizing:border-box;text-align:left}
+.n button{background:#8fd3ff;color:#06131c}.n .f{font-size:12px;opacity:.55}.n .m{min-height:1.2em;opacity:1;color:#9fefff}.hp{position:absolute;left:-9999px}</style></head><body><div class="w" id="w"><h1>THE HOUSE RADAR</h1><p>Long Beach &amp; OC · private preview</p>
+<form id="f"><input id="p" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN"></form>
+<button form="f">Unlock</button><div class="e" id="e"></div>
+<form id="n" class="n" action="https://forminit.com/f/3d6aco8s7fd" method="POST">
+<h2>Opening soon in Long Beach &amp; OC</h2><p>Get one email the day it opens.</p>
+<input type="email" name="fi-sender-email" required maxlength="120" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+<input type="hidden" name="fi-text-signup" value="City list"><input type="hidden" name="fi-text-city_south_bay_oc" value="South Bay / OC">
+<input type="hidden" name="fi-text-page" value="thehouseradar.com lock screen">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Tell me when it opens</button><p class="m" id="m" role="status"></p>
+<p class="f">Only used to tell you when it opens. No ads, nothing sold or shared.</p></form></div>
+<script>var D={"s": "2IeGjqmRpAlDLUyqyIpjwA==", "i": 600000, "v": "oSwW76EKe3Mq0K0K", "c": "KYE/g4UPTfmGOgIR8vWXnwtOdjBQyw+7QNBhBSumGjwCGz+Xt2KVxL7EUpfUfxapRPJJjSyn/N5x6dGXRA7FTagodH30"};
+(function(){var k='__CARTO_KEY__';try{if(k.indexOf('__')!==0)sessionStorage.setItem('hrck',k.replace(/[^A-Za-z0-9_.-]/g,''))}catch(e){}})();
+function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function open_(pin,quiet){try{var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:D.i,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.v)},key,u(D.c)));
+try{sessionStorage.setItem("hrpin",pin)}catch(x){}document.open();document.write(h);document.close();}
+catch(x){try{sessionStorage.removeItem("hrpin")}catch(y){}if(!quiet)document.getElementById("e").textContent="Wrong PIN";}}
+document.getElementById("n").onsubmit=function(ev){ev.preventDefault();var f=ev.target,m=document.getElementById("m");m.textContent="Sending…";
+fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent="You're on the list. Mo emails you the day it opens."})
+.catch(function(){m.textContent="That didn't go through. Try again in a minute."})};
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();open_(document.getElementById("p").value.trim())};
+var s=null;try{s=sessionStorage.getItem("hrpin")}catch(x){}if(s)open_(s,true);else document.getElementById("p").focus();</script></body></html>
