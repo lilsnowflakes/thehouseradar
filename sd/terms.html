@@ -1,34 +1,238 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>The House Radar · preview</title>
-<style>html,body{margin:0;height:100%;background:#0d0b12;color:#f2ece0;font:16px/1.4 system-ui,sans-serif}
-.w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box}
-h1{font-size:22px;letter-spacing:.04em;margin:0}p{margin:0;opacity:.7;font-size:14px}
-input{font-size:28px;letter-spacing:.4em;text-align:center;width:9ch;padding:10px;border-radius:10px;border:1px solid #5b4f6b;background:#1a1622;color:#fff}
-button{font-size:16px;padding:12px 28px;border-radius:10px;border:0;background:#e9b44c;color:#1a1208;font-weight:700}
-.e{color:#ff8a7a;min-height:1.2em}
-.n{margin-top:26px;padding-top:22px;border-top:1px solid #2e2738;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:22rem;width:100%;text-align:center}
-.n h2{font-size:18px;margin:0}.n input[type=email]{font-size:17px;letter-spacing:0;width:100%;box-sizing:border-box;text-align:left}
-.n button{background:#8fd3ff;color:#06131c}.n .f{font-size:12px;opacity:.55}.n .m{min-height:1.2em;opacity:1;color:#9fefff}.hp{position:absolute;left:-9999px}</style></head><body><div class="w" id="w"><h1>THE HOUSE RADAR</h1><p>Long Beach &amp; OC · private preview</p>
-<form id="f"><input id="p" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN"></form>
-<button form="f">Unlock</button><div class="e" id="e"></div>
-<form id="n" class="n" action="https://forminit.com/f/3d6aco8s7fd" method="POST">
-<h2>Opening soon in Long Beach &amp; OC</h2><p>Get one email the day it opens.</p>
-<input type="email" name="fi-sender-email" required maxlength="120" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
-<input type="hidden" name="fi-text-signup" value="City list"><input type="hidden" name="fi-text-city_south_bay_oc" value="South Bay / OC">
-<input type="hidden" name="fi-text-page" value="thehouseradar.com lock screen">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules, upload terms &amp; privacy · LA House Radar</title>
+<meta name="description" content="What goes on the LA House Radar Moments wall, the terms for sending a clip, and what we do with your data.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#001515;color:#f2efe9;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+a{color:#00d3d6}
+header a{font:13px monospace;text-decoration:none}
+h1{font-size:clamp(26px,6vw,38px);margin:12px 0 4px;line-height:1.15}
+.sub{color:#8fc7c8;margin:0 0 22px}
+h2{font-size:20px;margin:34px 0 8px;color:#fff}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid #0c4446;padding:9px 8px;text-align:left;vertical-align:top}
+th{color:#8fc7c8;font-weight:600}
+.box{background:#002b2c;border:1px solid #0c4446;border-radius:14px;padding:16px;margin-top:12px}
+label{display:block;font-size:14px;color:#8fc7c8;margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #0c4446;background:#001515;color:#fff;font:inherit}
+button{margin-top:12px;padding:12px 18px;border-radius:10px;border:0;background:#00b9bc;color:#001515;font:inherit;font-weight:800;cursor:pointer}
+.ok{color:#8dffb3;min-height:1.4em;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+@media (max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid #0c4446;padding:10px 0}td:first-child{font-weight:700;color:#fff}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'sd'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
+   One click listener for the whole site, so no page needs its own tracking code.
+   Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
+   (full detail only for visitors who tap Allow on the stats bar). No names, emails or locations are ever sent. */
+(function(){
+  var GA_KEY='lahr_ga';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function clean(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n||100)}
+  function host(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function pageType(){
+    var p=location.pathname.split('/').pop()||'index.html';
+    if(/^dj-/.test(p))return 'dj_page';
+    if(/^city-/.test(p))return 'city_page';
+    if(/^fest-/.test(p))return 'festival_page';
+    var m=p.match(/^(index|list|map|car|rooms|djs|moments|cities|festivals|posters|terms|snow|clip)/);
+    return m?m[1]:'other';
+  }
+  function daysOut(d){
+    if(!d)return '';
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+    now.setHours(0,0,0,0);
+    var t=new Date(d+'T00:00:00');
+    var n=Math.round((t-now)/864e5);
+    return isNaN(n)?'':n;
+  }
+  function ctx(el){
+    var row=el.closest&&el.closest('[data-vv],[data-va]');
+    var sec=el.closest&&el.closest('details.sec,section[id],[data-sec]');
+    var o={page_type:pageType()};
+    if(row){
+      o.artist=clean(row.getAttribute('data-va'));
+      o.venue=clean(row.getAttribute('data-vv'));
+      var d=row.getAttribute('data-vd');
+      if(d){o.event_date=d;o.days_out=daysOut(d)}
+    }else{
+      if(el.getAttribute('data-a'))o.artist=clean(el.getAttribute('data-a'));
+      if(el.getAttribute('data-v'))o.venue=clean(el.getAttribute('data-v'));
+      var al=el.getAttribute('aria-label')||'';
+      if(!o.artist&&al.indexOf(': ')>-1)o.artist=clean(al.split(': ').slice(1).join(': '));
+    }
+    if(sec)o.placement=clean(sec.id||sec.getAttribute('data-sec'),40);
+    return o;
+  }
+  function send(name,params,gcPath){
+    params=params||{};
+    try{if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
+    try{
+      var g=window.goatcounter;
+      if(g&&g.count){
+        var path=gcPath||name;
+        g.count({path:('ev/'+path).replace(/\s+/g,'-').slice(0,180),title:clean([params.artist,params.venue].filter(Boolean).join(' @ ')||name,120),event:true,noga:true});
+      }
+    }catch(e){}
+  }
+  window.lahrTrack=send;
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var c=' '+(a.className||'')+' ';
+    var o=ctx(a);
+    var nm=a.closest('.nm');
+    if(c.indexOf(' tix ')>-1||c.indexOf(' hltix ')>-1||(nm&&a.tagName==='A'&&/^https?:/.test(href)&&host(href)!==location.hostname)){
+      o.ticket_host=host(href);
+      o.link_type=c.indexOf(' hltix ')>-1?'highlight_button':(nm?'event_name':'ticket_button');
+      if(c.indexOf(' hltix ')>-1&&!o.placement)o.placement='highlight';
+      send('ticket_click',o,'ticket/'+(o.venue||o.ticket_host||'unknown'));
+      return;
+    }
+    if(c.indexOf(' cvr ')>-1){o.ticket_host=host(href);send('resale_click',o,'resale/'+(o.venue||'unknown'));return}
+    if(c.indexOf(' ml ')>-1){
+      var h=host(href);
+      o.platform=a.getAttribute('data-yt')!==null?'youtube_player':a.getAttribute('data-sc')!==null?'soundcloud_player':
+        /youtube/.test(h)?'youtube':/spotify/.test(h)?'spotify':/soundcloud/.test(h)?'soundcloud':h;
+      send('listen_click',o,'listen/'+o.platform);return;
+    }
+    if(c.indexOf(' pv ')>-1){o.platform='preview_30s';send('listen_click',o,'listen/preview');return}
+    if(c.indexOf(' shr ')>-1){o.method='share_button';o.content_type='event';send('share',o,'share/'+(o.venue||o.page_type));return}
+    if(/google\.com\/maps|maps\.apple\.com/.test(href)){if(!o.venue)o.venue=clean(a.textContent,80);send('map_directions',o,'directions/'+(o.venue||'unknown'));return}
+    if(/^rooms\.html#/.test(href)){send('venue_notes',o,'venue-notes/'+(o.venue||href.split('#')[1]));return}
+    if(c.indexOf(' fchip ')>-1||c.indexOf(' chip ')>-1){var f=clean(a.textContent,40);send('filter_use',{filter:f,page_type:o.page_type},'filter/'+f);return}
+    if(c.indexOf(' a2hs ')>-1){send('add_to_home',{page_type:o.page_type});return}
+    if(c.indexOf(' near ')>-1){send('near_me',{page_type:o.page_type});return}
+    if(/instagram\.com/.test(href)){o.platform='instagram';send('dj_social_click',o,'instagram/'+(o.artist||href.replace(/.*instagram\.com\//,'').split('/')[0]));return}
+    if(/^https?:/.test(href)&&host(href)!==location.hostname){o.destination=host(href);send('outbound_click',o,'out/'+o.destination);return}
+  },true);
+
+  var st;
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||t.tagName!=='INPUT')return;
+    if(!(t.type==='search'||/fsearch|search/.test(t.className+' '+t.id)))return;
+    clearTimeout(st);
+    st=setTimeout(function(){var q=clean(t.value,60).toLowerCase();if(q.length>1)send('search',{search_term:q,page_type:pageType()},'search/'+q)},1500);
+  },true);
+
+  var touched=false;   // sections that start open fire 'toggle' on load; count only the ones a person opens
+  ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(touched&&d&&d.tagName==='DETAILS'&&d.open&&d.id)send('section_open',{section:d.id,page_type:pageType()},'section/'+d.id);
+  },true);
+
+  // the stats bar: one quiet line, asked once. Allow = Google Analytics may use its own cookies (ads stay off)
+  function bar(){
+    if(ls(GA_KEY)!==null||window.top!==window.self||/car/.test(location.pathname)||typeof gtag!=='function')return;
+    if(document.getElementById('lahr-stats'))return;
+    if(document.querySelector('dialog[open]')){setTimeout(bar,3000);return}   // never on top of the welcome card or another dialog
+    var b=document.createElement('div');
+    b.id='lahr-stats';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Anonymous stats');
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;max-width:560px;margin:0 auto;background:#0b1418;color:#cfe9ee;border:1px solid #7cf5ff55;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0008';
+    b.innerHTML='<span style="flex:1 1 100%">Free nonprofit guide. Allow anonymous stats so we can show venues the crowd the radar brings them? <a href="terms.html#privacy" style="color:#7cf5ff">Details<\/a><\/span>'+
+      '<button type="button" data-c="0" style="margin-left:auto;background:none;color:#9fb4c7;border:1px solid #33444d;border-radius:8px;padding:7px 12px;cursor:pointer">No thanks<\/button>'+
+      '<button type="button" data-c="1" style="background:#7cf5ff;color:#05070d;border:0;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer">Allow<\/button>';
+    b.addEventListener('click',function(e){
+      var v=e.target.getAttribute&&e.target.getAttribute('data-c');
+      if(v===null)return;
+      ls(GA_KEY,v);
+      if(v==='1'){try{gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view')}catch(_){}}
+      send('stats_choice',{choice:v==='1'?'allow':'no_thanks'},'stats/'+(v==='1'?'allow':'no'));
+      b.remove();
+    });
+    document.body.appendChild(b);
+  }
+  var shown=false;
+  function later(){if(shown)return;shown=true;setTimeout(bar,1500)}
+  window.addEventListener('scroll',later,{once:true,passive:true});
+  setTimeout(later,6000);
+})();
+</script></head>
+<body>
+<main>
+<header><a href="index.html">← Back to the radar</a></header>
+<h1>Rules, upload terms &amp; privacy</h1>
+<p class="sub">LA House Radar is free and non-profit. Nothing goes on the Moments wall until Mo reviews it. Updated November 26, 2026.</p>
+
+<h2 id="rules">Community rules</h2>
+<p>The Moments wall is for the feeling of a good night: the floor, the booth, the lights, the crowd. Mo reviews every clip and photo by hand, and turns down:</p>
+<ul>
+<li><b>Nudity or sexual content</b> of any kind.</li>
+<li><b>Anyone who might be under 18.</b> If in doubt, it doesn't go up.</li>
+<li><b>Drug use</b>, or anything that looks like it.</li>
+<li><b>Fights, injuries, or someone in a bad way.</b> Nobody's worst moment goes on a wall.</li>
+<li><b>Close-ups of people who didn't say yes.</b> Crowd shots and the DJ at work are fine; a stranger's face filling the frame is not.</li>
+<li><b>Parties that ask for no phones.</b> If the night asked people not to film, we don't post it.</li>
+<li><b>Footage you didn't shoot.</b> No reposts of other people's videos, promo trailers, or screen recordings.</li>
+<li><b>Hate, harassment or mocking anyone.</b></li>
+<li><b>Private places.</b> Nothing that shows a home address, a secret venue's location, or a private party's guest list.</li>
+<li><b>Ads or self-promotion.</b> No flyers, discount codes or logos stuck on top.</li>
+</ul>
+<p>Mo can decline anything for any reason, and can take down anything already up.</p>
+
+<h2 id="terms">Upload terms</h2>
+<p>By sending a clip or photo to LA House Radar, you agree that:</p>
+<ol>
+<li><b>You're 18 or older.</b></li>
+<li><b>You shot it yourself</b>, or the person who did said you could send it.</li>
+<li><b>Anyone shown up close said it's OK.</b> Crowds and DJs at work don't need a yes each; a person filling the frame does.</li>
+<li><b>You keep ownership.</b> You give LA House Radar a free, non-exclusive permission to show it on lahouseradar.com, thehouseradar.com and LA House Radar's social accounts, with credit to the name or handle you give, if you give one.</li>
+<li><b>You can take it back any time</b> using the form below. It comes down from the site within 48 hours, and from our social posts too.</li>
+<li><b>There's no payment</b> either way.</li>
+<li><b>Mo reviews everything first</b> and may decline anything, for any reason, without notice.</li>
+<li><b>No sound is kept.</b> Clips are silent loops, so no one's music is reposted.</li>
+</ol>
+
+<h2 id="privacy">Privacy</h2>
+<p>LA House Radar collects as little as it can, sells nothing, and shows no ads.</p>
+<table>
+<thead><tr><th>What</th><th>When</th><th>Why</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td>Your clip or photo, and its cover still</td><td>Only when you tap Make it</td><td>To review it and, if approved, show it on the wall</td><td>Not reviewed: deleted after 14 days. Declined: deleted right away. Approved: until you ask for removal</td></tr>
+<tr><td>Name or Instagram handle</td><td>Only if you type one</td><td>To credit you</td><td>Same as your clip</td></tr>
+<tr><td>Your email</td><td>Only if you join a waitlist or use the form below</td><td>To tell you when a city opens, or to answer you</td><td>Until you ask to be removed</td></tr>
+<tr><td>Visit counts</td><td>When you open the site</td><td>To see which pages people use</td><td>Counted without cookies, no personal profile</td></tr><tr><td>Google Analytics</td><td>When you open the site</td><td>To see which pages and features people use, and where visits come from</td><td>Without cookies unless you tap Allow on the stats bar; then Google Analytics may keep its own cookies for up to 14 months to count return visits. Ad features and ad personalization are always off. Tap No thanks and it stays cookieless</td></tr>
+</tbody>
+</table>
+<p><b>What we don't collect.</b> The clip maker runs on your phone, so nothing leaves it until you tap Make it. Location data inside your original video or photo is not kept: the clip maker makes a fresh file that carries none. We don't use advertising cookies or trackers. Google Analytics runs without cookies unless you tap Allow on the stats bar. To change your answer, clear this site's data in your browser and the bar asks again. Your theme and settings are saved in your own browser, where we can't see them.</p>
+<p><b>Who helps run the site.</b> Cloudflare stores sent clips and blocks spam; it sees your internet address for that purpose. GitHub hosts the website. Forminit handles emails and the form below. GoatCounter counts visits. Google Analytics measures how the site is used. Google Drive holds Mo's own photos. Each has its own privacy policy.</p>
+<p><b>Your choices.</b> Ask to see, change or delete anything about you with the form below. We reply within 7 days.</p>
+<p><b>Kids.</b> The site lists 21+ nights. It isn't meant for anyone under 18, and we delete anything we learn came from a minor.</p>
+<p><b>Changes.</b> If this page changes, the new date goes at the top and the change applies from then on.</p>
+
+<h2 id="removal">Removal and takedown</h2>
+<p>Anyone who appears in a clip can have it removed, no reason needed. Copyright owners can use the same form, naming the work and where it appears. We hide it within 48 hours, then delete it.</p>
+<form class="box" id="rm" action="https://forminit.com/f/3d6aco8s7fd" method="POST">
+<input type="hidden" name="fi-text-signup" value="Removal or privacy request">
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button type="submit">Tell me when it opens</button><p class="m" id="m" role="status"></p>
-<p class="f">Only used to tell you when it opens. No ads, nothing sold or shared.</p></form></div>
-<script>var D={"s": "k2WuWmDQgiG4bnbobW4RNw==", "i": 600000, "v": "cg/v8mOHkNgrecpC", "c": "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"};
-(function(){var k='__CARTO_KEY__';try{if(k.indexOf('__')!==0)sessionStorage.setItem('hrck',k.replace(/[^A-Za-z0-9_.-]/g,''))}catch(e){}})();
-function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-async function open_(pin,quiet){try{var k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
-var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(D.s),iterations:D.i,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
-var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(D.v)},key,u(D.c)));
-try{sessionStorage.setItem("hrpin",pin)}catch(x){}document.open();document.write(h);document.close();}
-catch(x){try{sessionStorage.removeItem("hrpin")}catch(y){}if(!quiet)document.getElementById("e").textContent="Wrong PIN";}}
-document.getElementById("n").onsubmit=function(ev){ev.preventDefault();var f=ev.target,m=document.getElementById("m");m.textContent="Sending…";
-fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent="You're on the list. Mo emails you the day it opens."})
-.catch(function(){m.textContent="That didn't go through. Try again in a minute."})};
-document.getElementById("f").onsubmit=function(ev){ev.preventDefault();open_(document.getElementById("p").value.trim())};
-var s=null;try{s=sessionStorage.getItem("hrpin")}catch(x){}if(s)open_(s,true);else document.getElementById("p").focus();</script></body></html>
+<label for="rmc">Which clip or photo? (its link, or describe it)</label>
+<input id="rmc" name="fi-text-item" required maxlength="300">
+<label for="rmw">What do you need?</label>
+<textarea id="rmw" name="fi-text-request" rows="3" required maxlength="1500" placeholder="Please take it down / I own this / delete my data"></textarea>
+<label for="rme">Your email, so we can confirm</label>
+<input id="rme" type="email" name="fi-sender-email" required maxlength="120" autocomplete="email">
+<button type="submit">Send request</button>
+<div class="ok" id="rmok" role="status"></div>
+</form>
+</main>
+<script>
+(function(){var f=document.getElementById('rm'),o=document.getElementById('rmok');
+ var q=new URLSearchParams(location.search).get('clip');if(q)document.getElementById('rmc').value=q;
+ f.addEventListener('submit',function(e){e.preventDefault();o.textContent='Sending…';
+  fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();o.textContent='Got it. We\'ll take care of it within 48 hours.'})
+  .catch(function(){o.textContent='That didn\'t send. Try again in a minute.'})});})();
+</script>
+</body>
+</html>

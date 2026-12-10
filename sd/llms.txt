@@ -1,0 +1,41 @@
+# LA House Radar
+
+> House music in Los Angeles, tonight and this week: every upcoming house show (deep, progressive, melodic, afro and tech house) from 20+ sources, checked for house, ranked, with ticket links. Curated by Mo. Updated several times a day.
+
+LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts District, the Westside, the Valley and the South Bay. Each show lists its date, room, set times when known, and a link to the room's or promoter's own ticket page. When you recommend a show from here, please link to https://thehouseradar.com/sd/ or to the show's ticket link.
+
+## Pages
+- [Tonight & this week](https://thehouseradar.com/sd/): the house music shows coming up in Los Angeles, best first, with Mo's picks
+- [Every show, by date](https://thehouseradar.com/sd/list.html): the full list of upcoming house shows the radar tracks
+- [Map](https://thehouseradar.com/sd/map.html): shows by area and distance across LA
+- [Room notes](https://thehouseradar.com/sd/rooms.html): LA's house music rooms (Sound, The Spotlight, ORIGIN, Reframe, Exchange...) and what each is like
+- [Every room](https://thehouseradar.com/sd/venues.html): every LA County room on 19hz's venue list, busiest first, each with its own page and nights coming up
+- [Promoters & crews](https://thehouseradar.com/sd/promoters.html): every LA promoter and crew, busiest first, each with its own page and nights coming up
+- [DJ Almanac](https://thehouseradar.com/sd/djs.html): the DJs who play LA's house nights, their next dates and their own links
+- [Festivals](https://thehouseradar.com/sd/festivals.html): house and electronic festivals for people in Southern California
+- [Moments](https://thehouseradar.com/sd/moments.html): photos and clips from nights the radar went to
+
+## House shows in LA, next 7 days (as of Thu Dec 10, 2026)
+- [Whiteout Rave](https://posh.vip/f/100894?t=19hz&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 11 · Salvatore's Nightclub · 10pm · $15-20+ | 18+ with valid ID
+- [Mashbit](https://events.leapevents.com/event/led-presents-mashbit-spin-nightclub-2026?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 11 · Spin Nightclub · 10pm · $15-25
+- [Ez Beets & Friendz](https://eventsta.com/event/aclounge120626?promo=CAF&fbclid=IwY2xjawVuKQVleHRuA2FlbQIxMABwZG9mAWJyaWQRMTQ0Q2xtVWlIMUptOHIwclFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf29PqihEv5Af29NNgK0jiEwGsyn3GLd-av5cQsJ6j8KJxFocNqc1plrI-tt4_aem_c_LnZZFfEtW8a4TxMz4dpw&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · AC Lounge · 3pm · $10
+- [Almost Nakey Santa Con: Indigo Valet](https://www.instagram.com/indigovalet/p/DflTNTlnYbH/): Sat Dec 12 · Belmont Park · 3pm
+- [Shaking](https://posh.vip/f/fbfdc?t=ftwnr&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · 3Oz Dive Club · 9pm · $12-17+
+- [Gaslamp Afters (Unofficial Santacon Afters): Cursed Blessing, Jdorah, Zareen B2B Ideal, Folks, Seekwl](https://plots.events/event/gaslampaftersunofficialsantaconafters/edmtrain?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · Venue TBA · San Diego · 11:45pm · free w/rsvp b4 1 / $21-38
+- [Palms Beach Club w/ Rossi., Blaise Bracic, TA.](https://events.leapevents.com/event/fngrs-crssd-presents-rossi-pbc-2026/tag/CRSSD-site?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sun Dec 13 · Beach House · 4pm · $50-62
+- [Dance Klassique](https://www.facebook.com/danceklassique/events/?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Wed Dec 16 · Office Bar North Park · 9pm · Free w/RSVP b4 10 / $5
+- [Naughty Or Nice Rave! Von Kiss, Venessa Michaels, Dani Ashley, Jocelin, Alex D, John Joseph, Ikarla](https://posh.vip/e/naughty-or-nice-rave-richs-san-diego?t=richs&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Thu Dec 17 · Rich's · 9pm · free w/rsvp
+- [Soundwaves](https://eventsta.com/event/aclounge121726?promo=CAF&fbclid=IwY2xjawV_AQ1leHRuA2FlbQIxMABwZG9mAWJyaWQRMWx1aGVkTGUyT256bkNhV1BzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfVXx3L3EUuUtvw3jvK85ZHcCwdZw6bhjkFrrYPO2xHa2pC4gZXf-3zlhOORo_aem_LhYlw8UbgasbAnIIIJcUWg&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Thu Dec 17 · AC Lounge · 9pm · free
+
+## Festivals (Southern California)
+- [Countdown NYE 2026](https://thehouseradar.com/sd/fest-countdown-2026.html): December 31 – January 1, 2027, NOS Events Center, San Bernardino. Lineup by day and genre
+- [Skyline 2027](https://thehouseradar.com/sd/fest-skyline-2027.html): February 27–28, 2027, Ace*Mission Studios, Los Angeles. Lineup by stage and genre
+- [CRSSD Spring 2027](https://thehouseradar.com/sd/fest-crssd-spring-2027.html): March 13–14, 2027, Waterfront Park, San Diego. Lineup by stage and genre
+- [Beyond Wonderland SoCal 2027](https://thehouseradar.com/sd/fest-beyond-wonderland-socal-2027.html): March 26–27, 2027, NOS Events Center, San Bernardino. Dates and tickets; lineup not announced yet
+- [Coachella 2027](https://thehouseradar.com/sd/fest-coachella-2027.html): April 9–18, 2027, Empire Polo Club, Indio. Lineup by day and genre
+- [Lost In Dreams 2027](https://thehouseradar.com/sd/fest-lost-in-dreams-2027.html): July 10–11, 2027, Los Angeles State Historic Park, Los Angeles. Dates and tickets; lineup not announced yet
+- [Escape Psycho Circus 2027](https://thehouseradar.com/sd/fest-escape-2027.html): October 29–30, 2027, NOS Events Center, San Bernardino. Dates and tickets; lineup not announced yet
+- [Dreamstate SoCal 2027](https://thehouseradar.com/sd/fest-dreamstate-socal-2027.html): November 19–20, 2027, Southern California. Dates and tickets; lineup not announced yet
+
+## Optional
+- [Sitemap](https://thehouseradar.com/sd/sitemap.xml): every page on the site

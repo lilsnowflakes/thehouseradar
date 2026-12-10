@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://thehouseradar.com/sitemap-root.xml
+Sitemap: https://thehouseradar.com/oc/sitemap.xml
+Sitemap: https://thehouseradar.com/sd/sitemap.xml

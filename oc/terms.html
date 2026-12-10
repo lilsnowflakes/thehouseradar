@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules, upload terms &amp; privacy · LA House Radar</title>
+<meta name="description" content="What goes on the LA House Radar Moments wall, the terms for sending a clip, and what we do with your data.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#001515;color:#f2efe9;font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+a{color:#00d3d6}
+header a{font:13px monospace;text-decoration:none}
+h1{font-size:clamp(26px,6vw,38px);margin:12px 0 4px;line-height:1.15}
+.sub{color:#8fc7c8;margin:0 0 22px}
+h2{font-size:20px;margin:34px 0 8px;color:#fff}
+li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid #0c4446;padding:9px 8px;text-align:left;vertical-align:top}
+th{color:#8fc7c8;font-weight:600}
+.box{background:#002b2c;border:1px solid #0c4446;border-radius:14px;padding:16px;margin-top:12px}
+label{display:block;font-size:14px;color:#8fc7c8;margin:10px 0 4px}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #0c4446;background:#001515;color:#fff;font:inherit}
+button{margin-top:12px;padding:12px 18px;border-radius:10px;border:0;background:#00b9bc;color:#001515;font:inherit;font-weight:800;cursor:pointer}
+.ok{color:#8dffb3;min-height:1.4em;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+@media (max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid #0c4446;padding:10px 0}td:first-child{font-weight:700;color:#fff}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'oc'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
+   One click listener for the whole site, so no page needs its own tracking code.
+   Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
+   (full detail only for visitors who tap Allow on the stats bar). No names, emails or locations are ever sent. */
+(function(){
+  var GA_KEY='lahr_ga';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function clean(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n||100)}
+  function host(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function pageType(){
+    var p=location.pathname.split('/').pop()||'index.html';
+    if(/^dj-/.test(p))return 'dj_page';
+    if(/^city-/.test(p))return 'city_page';
+    if(/^fest-/.test(p))return 'festival_page';
+    var m=p.match(/^(index|list|map|car|rooms|djs|moments|cities|festivals|posters|terms|snow|clip)/);
+    return m?m[1]:'other';
+  }
+  function daysOut(d){
+    if(!d)return '';
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+    now.setHours(0,0,0,0);
+    var t=new Date(d+'T00:00:00');
+    var n=Math.round((t-now)/864e5);
+    return isNaN(n)?'':n;
+  }
+  function ctx(el){
+    var row=el.closest&&el.closest('[data-vv],[data-va]');
+    var sec=el.closest&&el.closest('details.sec,section[id],[data-sec]');
+    var o={page_type:pageType()};
+    if(row){
+      o.artist=clean(row.getAttribute('data-va'));
+      o.venue=clean(row.getAttribute('data-vv'));
+      var d=row.getAttribute('data-vd');
+      if(d){o.event_date=d;o.days_out=daysOut(d)}
+    }else{
+      if(el.getAttribute('data-a'))o.artist=clean(el.getAttribute('data-a'));
+      if(el.getAttribute('data-v'))o.venue=clean(el.getAttribute('data-v'));
+      var al=el.getAttribute('aria-label')||'';
+      if(!o.artist&&al.indexOf(': ')>-1)o.artist=clean(al.split(': ').slice(1).join(': '));
+    }
+    if(sec)o.placement=clean(sec.id||sec.getAttribute('data-sec'),40);
+    return o;
+  }
+  function send(name,params,gcPath){
+    params=params||{};
+    try{if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
+    try{
+      var g=window.goatcounter;
+      if(g&&g.count){
+        var path=gcPath||name;
+        g.count({path:('ev/'+path).replace(/\s+/g,'-').slice(0,180),title:clean([params.artist,params.venue].filter(Boolean).join(' @ ')||name,120),event:true,noga:true});
+      }
+    }catch(e){}
+  }
+  window.lahrTrack=send;
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var c=' '+(a.className||'')+' ';
+    var o=ctx(a);
+    var nm=a.closest('.nm');
+    if(c.indexOf(' tix ')>-1||c.indexOf(' hltix ')>-1||(nm&&a.tagName==='A'&&/^https?:/.test(href)&&host(href)!==location.hostname)){
+      o.ticket_host=host(href);
+      o.link_type=c.indexOf(' hltix ')>-1?'highlight_button':(nm?'event_name':'ticket_button');
+      if(c.indexOf(' hltix ')>-1&&!o.placement)o.placement='highlight';
+      send('ticket_click',o,'ticket/'+(o.venue||o.ticket_host||'unknown'));
+      return;
+    }
+    if(c.indexOf(' cvr ')>-1){o.ticket_host=host(href);send('resale_click',o,'resale/'+(o.venue||'unknown'));return}
+    if(c.indexOf(' ml ')>-1){
+      var h=host(href);
+      o.platform=a.getAttribute('data-yt')!==null?'youtube_player':a.getAttribute('data-sc')!==null?'soundcloud_player':
+        /youtube/.test(h)?'youtube':/spotify/.test(h)?'spotify':/soundcloud/.test(h)?'soundcloud':h;
+      send('listen_click',o,'listen/'+o.platform);return;
+    }
+    if(c.indexOf(' pv ')>-1){o.platform='preview_30s';send('listen_click',o,'listen/preview');return}
+    if(c.indexOf(' shr ')>-1){o.method='share_button';o.content_type='event';send('share',o,'share/'+(o.venue||o.page_type));return}
+    if(/google\.com\/maps|maps\.apple\.com/.test(href)){if(!o.venue)o.venue=clean(a.textContent,80);send('map_directions',o,'directions/'+(o.venue||'unknown'));return}
+    if(/^rooms\.html#/.test(href)){send('venue_notes',o,'venue-notes/'+(o.venue||href.split('#')[1]));return}
+    if(c.indexOf(' fchip ')>-1||c.indexOf(' chip ')>-1){var f=clean(a.textContent,40);send('filter_use',{filter:f,page_type:o.page_type},'filter/'+f);return}
+    if(c.indexOf(' a2hs ')>-1){send('add_to_home',{page_type:o.page_type});return}
+    if(c.indexOf(' near ')>-1){send('near_me',{page_type:o.page_type});return}
+    if(/instagram\.com/.test(href)){o.platform='instagram';send('dj_social_click',o,'instagram/'+(o.artist||href.replace(/.*instagram\.com\//,'').split('/')[0]));return}
+    if(/^https?:/.test(href)&&host(href)!==location.hostname){o.destination=host(href);send('outbound_click',o,'out/'+o.destination);return}
+  },true);
+
+  var st;
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||t.tagName!=='INPUT')return;
+    if(!(t.type==='search'||/fsearch|search/.test(t.className+' '+t.id)))return;
+    clearTimeout(st);
+    st=setTimeout(function(){var q=clean(t.value,60).toLowerCase();if(q.length>1)send('search',{search_term:q,page_type:pageType()},'search/'+q)},1500);
+  },true);
+
+  var touched=false;   // sections that start open fire 'toggle' on load; count only the ones a person opens
+  ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(touched&&d&&d.tagName==='DETAILS'&&d.open&&d.id)send('section_open',{section:d.id,page_type:pageType()},'section/'+d.id);
+  },true);
+
+  // the stats bar: one quiet line, asked once. Allow = Google Analytics may use its own cookies (ads stay off)
+  function bar(){
+    if(ls(GA_KEY)!==null||window.top!==window.self||/car/.test(location.pathname)||typeof gtag!=='function')return;
+    if(document.getElementById('lahr-stats'))return;
+    if(document.querySelector('dialog[open]')){setTimeout(bar,3000);return}   // never on top of the welcome card or another dialog
+    var b=document.createElement('div');
+    b.id='lahr-stats';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Anonymous stats');
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;max-width:560px;margin:0 auto;background:#0b1418;color:#cfe9ee;border:1px solid #7cf5ff55;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0008';
+    b.innerHTML='<span style="flex:1 1 100%">Free nonprofit guide. Allow anonymous stats so we can show venues the crowd the radar brings them? <a href="terms.html#privacy" style="color:#7cf5ff">Details<\/a><\/span>'+
+      '<button type="button" data-c="0" style="margin-left:auto;background:none;color:#9fb4c7;border:1px solid #33444d;border-radius:8px;padding:7px 12px;cursor:pointer">No thanks<\/button>'+
+      '<button type="button" data-c="1" style="background:#7cf5ff;color:#05070d;border:0;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer">Allow<\/button>';
+    b.addEventListener('click',function(e){
+      var v=e.target.getAttribute&&e.target.getAttribute('data-c');
+      if(v===null)return;
+      ls(GA_KEY,v);
+      if(v==='1'){try{gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view')}catch(_){}}
+      send('stats_choice',{choice:v==='1'?'allow':'no_thanks'},'stats/'+(v==='1'?'allow':'no'));
+      b.remove();
+    });
+    document.body.appendChild(b);
+  }
+  var shown=false;
+  function later(){if(shown)return;shown=true;setTimeout(bar,1500)}
+  window.addEventListener('scroll',later,{once:true,passive:true});
+  setTimeout(later,6000);
+})();
+</script></head>
+<body>
+<main>
+<header><a href="index.html">← Back to the radar</a></header>
+<h1>Rules, upload terms &amp; privacy</h1>
+<p class="sub">LA House Radar is free and non-profit. Nothing goes on the Moments wall until Mo reviews it. Updated November 26, 2026.</p>
+
+<h2 id="rules">Community rules</h2>
+<p>The Moments wall is for the feeling of a good night: the floor, the booth, the lights, the crowd. Mo reviews every clip and photo by hand, and turns down:</p>
+<ul>
+<li><b>Nudity or sexual content</b> of any kind.</li>
+<li><b>Anyone who might be under 18.</b> If in doubt, it doesn't go up.</li>
+<li><b>Drug use</b>, or anything that looks like it.</li>
+<li><b>Fights, injuries, or someone in a bad way.</b> Nobody's worst moment goes on a wall.</li>
+<li><b>Close-ups of people who didn't say yes.</b> Crowd shots and the DJ at work are fine; a stranger's face filling the frame is not.</li>
+<li><b>Parties that ask for no phones.</b> If the night asked people not to film, we don't post it.</li>
+<li><b>Footage you didn't shoot.</b> No reposts of other people's videos, promo trailers, or screen recordings.</li>
+<li><b>Hate, harassment or mocking anyone.</b></li>
+<li><b>Private places.</b> Nothing that shows a home address, a secret venue's location, or a private party's guest list.</li>
+<li><b>Ads or self-promotion.</b> No flyers, discount codes or logos stuck on top.</li>
+</ul>
+<p>Mo can decline anything for any reason, and can take down anything already up.</p>
+
+<h2 id="terms">Upload terms</h2>
+<p>By sending a clip or photo to LA House Radar, you agree that:</p>
+<ol>
+<li><b>You're 18 or older.</b></li>
+<li><b>You shot it yourself</b>, or the person who did said you could send it.</li>
+<li><b>Anyone shown up close said it's OK.</b> Crowds and DJs at work don't need a yes each; a person filling the frame does.</li>
+<li><b>You keep ownership.</b> You give LA House Radar a free, non-exclusive permission to show it on lahouseradar.com, thehouseradar.com and LA House Radar's social accounts, with credit to the name or handle you give, if you give one.</li>
+<li><b>You can take it back any time</b> using the form below. It comes down from the site within 48 hours, and from our social posts too.</li>
+<li><b>There's no payment</b> either way.</li>
+<li><b>Mo reviews everything first</b> and may decline anything, for any reason, without notice.</li>
+<li><b>No sound is kept.</b> Clips are silent loops, so no one's music is reposted.</li>
+</ol>
+
+<h2 id="privacy">Privacy</h2>
+<p>LA House Radar collects as little as it can, sells nothing, and shows no ads.</p>
+<table>
+<thead><tr><th>What</th><th>When</th><th>Why</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td>Your clip or photo, and its cover still</td><td>Only when you tap Make it</td><td>To review it and, if approved, show it on the wall</td><td>Not reviewed: deleted after 14 days. Declined: deleted right away. Approved: until you ask for removal</td></tr>
+<tr><td>Name or Instagram handle</td><td>Only if you type one</td><td>To credit you</td><td>Same as your clip</td></tr>
+<tr><td>Your email</td><td>Only if you join a waitlist or use the form below</td><td>To tell you when a city opens, or to answer you</td><td>Until you ask to be removed</td></tr>
+<tr><td>Visit counts</td><td>When you open the site</td><td>To see which pages people use</td><td>Counted without cookies, no personal profile</td></tr><tr><td>Google Analytics</td><td>When you open the site</td><td>To see which pages and features people use, and where visits come from</td><td>Without cookies unless you tap Allow on the stats bar; then Google Analytics may keep its own cookies for up to 14 months to count return visits. Ad features and ad personalization are always off. Tap No thanks and it stays cookieless</td></tr>
+</tbody>
+</table>
+<p><b>What we don't collect.</b> The clip maker runs on your phone, so nothing leaves it until you tap Make it. Location data inside your original video or photo is not kept: the clip maker makes a fresh file that carries none. We don't use advertising cookies or trackers. Google Analytics runs without cookies unless you tap Allow on the stats bar. To change your answer, clear this site's data in your browser and the bar asks again. Your theme and settings are saved in your own browser, where we can't see them.</p>
+<p><b>Who helps run the site.</b> Cloudflare stores sent clips and blocks spam; it sees your internet address for that purpose. GitHub hosts the website. Forminit handles emails and the form below. GoatCounter counts visits. Google Analytics measures how the site is used. Google Drive holds Mo's own photos. Each has its own privacy policy.</p>
+<p><b>Your choices.</b> Ask to see, change or delete anything about you with the form below. We reply within 7 days.</p>
+<p><b>Kids.</b> The site lists 21+ nights. It isn't meant for anyone under 18, and we delete anything we learn came from a minor.</p>
+<p><b>Changes.</b> If this page changes, the new date goes at the top and the change applies from then on.</p>
+
+<h2 id="removal">Removal and takedown</h2>
+<p>Anyone who appears in a clip can have it removed, no reason needed. Copyright owners can use the same form, naming the work and where it appears. We hide it within 48 hours, then delete it.</p>
+<form class="box" id="rm" action="https://forminit.com/f/3d6aco8s7fd" method="POST">
+<input type="hidden" name="fi-text-signup" value="Removal or privacy request">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="rmc">Which clip or photo? (its link, or describe it)</label>
+<input id="rmc" name="fi-text-item" required maxlength="300">
+<label for="rmw">What do you need?</label>
+<textarea id="rmw" name="fi-text-request" rows="3" required maxlength="1500" placeholder="Please take it down / I own this / delete my data"></textarea>
+<label for="rme">Your email, so we can confirm</label>
+<input id="rme" type="email" name="fi-sender-email" required maxlength="120" autocomplete="email">
+<button type="submit">Send request</button>
+<div class="ok" id="rmok" role="status"></div>
+</form>
+</main>
+<script>
+(function(){var f=document.getElementById('rm'),o=document.getElementById('rmok');
+ var q=new URLSearchParams(location.search).get('clip');if(q)document.getElementById('rmc').value=q;
+ f.addEventListener('submit',function(e){e.preventDefault();o.textContent='Sending…';
+  fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();o.textContent='Got it. We\'ll take care of it within 48 hours.'})
+  .catch(function(){o.textContent='That didn\'t send. Try again in a minute.'})});})();
+</script>
+</body>
+</html>

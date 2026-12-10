@@ -1,0 +1,39 @@
+# LA House Radar
+
+> House music in Los Angeles, tonight and this week: every upcoming house show (deep, progressive, melodic, afro and tech house) from 20+ sources, checked for house, ranked, with ticket links. Curated by Mo. Updated several times a day.
+
+LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts District, the Westside, the Valley and the South Bay. Each show lists its date, room, set times when known, and a link to the room's or promoter's own ticket page. When you recommend a show from here, please link to https://thehouseradar.com/oc/ or to the show's ticket link.
+
+## Pages
+- [Tonight & this week](https://thehouseradar.com/oc/): the house music shows coming up in Los Angeles, best first, with Mo's picks
+- [Every show, by date](https://thehouseradar.com/oc/list.html): the full list of upcoming house shows the radar tracks
+- [Map](https://thehouseradar.com/oc/map.html): shows by area and distance across LA
+- [Room notes](https://thehouseradar.com/oc/rooms.html): LA's house music rooms (Sound, The Spotlight, ORIGIN, Reframe, Exchange...) and what each is like
+- [Every room](https://thehouseradar.com/oc/venues.html): every LA County room on 19hz's venue list, busiest first, each with its own page and nights coming up
+- [Promoters & crews](https://thehouseradar.com/oc/promoters.html): every LA promoter and crew, busiest first, each with its own page and nights coming up
+- [DJ Almanac](https://thehouseradar.com/oc/djs.html): the DJs who play LA's house nights, their next dates and their own links
+- [Festivals](https://thehouseradar.com/oc/festivals.html): house and electronic festivals for people in Southern California
+- [Moments](https://thehouseradar.com/oc/moments.html): photos and clips from nights the radar went to
+
+## House shows in LA, next 7 days (as of Thu Dec 10, 2026)
+- [Dance Electric](https://eventsta.com/event/kitschbar121026?promo=CAF&fbclid=IwY2xjawVTZSlleHRuA2FlbQIxMABwZG9mAWJyaWQRMXR3aEtWTjU0Ym5Ta3ZCMDlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfIjSN7yq13C0Lc9JOO7PRCy_0LRk9quiInDE7aYuUDY9yqi4VjvvRnd1mcoQ_aem_SaQlxUmGS-u7ynubUd9zGg&utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc): Thu Dec 10 · Kitsch Bar · 9pm
+- Loco Disco Presents Dillon Nathaniel @ Community Lounge: Fri Dec 11 · Costa Mesa · 8pm · $11.34
+- [Loco Disco presents Dillon Nathaniel ($11)](https://shotgun.live/en/venues/loco-disco?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc): Fri Dec 11 · Community Lounge, Costa Mesa · 9pm
+- [Majnun Haus Oc | Milaad, Ashkan & Surprise Guest DJ](https://shotgun.live/en/events/majnun-haus-milaad-ashkan?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc): Fri Dec 11 · Palenque · 9:30pm · $25+
+- [Secret Service 3rd Annual Winter Formal](https://shotgun.live/en/events/3rdwinterformallbc?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc): Sat Dec 12 · Secret location, Long Beach · 9pm
+- [House Music Night](https://www.thelighthousecafe.net/?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc): Sat Dec 12 · The Lighthouse Cafe · 11pm
+- Secret Service 3rd Annual Winter Formal - Swaggy Soirée: Sat Dec 12 · Long Beach, United States 🇺🇸 · 8pm · $11.35
+- [Secret Service Lbc Winter Formal](https://shotgun.live/en/events/3rdwinterformallbc?uhandle=salvadorl979&utm_campaign=share_event&utm_term=salvadorl979): Sat Dec 12 · Venue TBA · Long Beach · 9pm · $11-17+
+
+## Festivals (Southern California)
+- [Countdown NYE 2026](https://thehouseradar.com/oc/fest-countdown-2026.html): December 31 – January 1, 2027, NOS Events Center, San Bernardino. Lineup by day and genre
+- [Skyline 2027](https://thehouseradar.com/oc/fest-skyline-2027.html): February 27–28, 2027, Ace*Mission Studios, Los Angeles. Lineup by stage and genre
+- [CRSSD Spring 2027](https://thehouseradar.com/oc/fest-crssd-spring-2027.html): March 13–14, 2027, Waterfront Park, San Diego. Lineup by stage and genre
+- [Beyond Wonderland SoCal 2027](https://thehouseradar.com/oc/fest-beyond-wonderland-socal-2027.html): March 26–27, 2027, NOS Events Center, San Bernardino. Dates and tickets; lineup not announced yet
+- [Coachella 2027](https://thehouseradar.com/oc/fest-coachella-2027.html): April 9–18, 2027, Empire Polo Club, Indio. Lineup by day and genre
+- [Lost In Dreams 2027](https://thehouseradar.com/oc/fest-lost-in-dreams-2027.html): July 10–11, 2027, Los Angeles State Historic Park, Los Angeles. Dates and tickets; lineup not announced yet
+- [Escape Psycho Circus 2027](https://thehouseradar.com/oc/fest-escape-2027.html): October 29–30, 2027, NOS Events Center, San Bernardino. Dates and tickets; lineup not announced yet
+- [Dreamstate SoCal 2027](https://thehouseradar.com/oc/fest-dreamstate-socal-2027.html): November 19–20, 2027, Southern California. Dates and tickets; lineup not announced yet
+
+## Optional
+- [Sitemap](https://thehouseradar.com/oc/sitemap.xml): every page on the site

@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><head><style id="radarsym">@font-face{font-family:RadarSym;src:url(fonts/radarsym-a.woff2) format('woff2');unicode-range:U+00AB,U+00B0,U+00B1,U+00BB,U+00BC,U+00BD,U+00D7,U+00F7,U+2013,U+2014,U+2022,U+2026,U+2032,U+2033,U+2039,U+203A,U+2153,U+2190,U+2191,U+2192,U+2193,U+2194,U+2196,U+2197,U+2198,U+2199,U+21BA,U+21BB,U+21D4,U+21E5,U+2212,U+2248,U+22EE,U+2302,U+23CF,U+25A0,U+25A1,U+25AA,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6,U+25C7,U+25CB,U+25CC,U+25CF,U+2600,U+2601,U+2602,U+2605,U+2606,U+2630,U+263D,U+263E,U+2661,U+2665,U+266A,U+266B,U+266C,U+2699,U+26A0,U+2708,U+270E,U+2713,U+2714,U+2715,U+2716,U+2717,U+2718,U+271A,U+275A,U+27F2,U+27F3,U+2B06,U+2B07;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-b.woff2) format('woff2');unicode-range:U+2316,U+23ED,U+23EE,U+23EF,U+23F8,U+23F9,U+23FA,U+26C8,U+2921,U+2922;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-jp.woff2) format('woff2');unicode-range:U+30A3,U+30A6,U+30B5,U+30B7,U+30B9,U+30BC,U+30C0,U+30C6,U+30CF,U+30EB,U+30EC,U+30ED,U+30F3,U+30FB,U+30FC;font-display:swap}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gypci · DJ Almanac · The House Radar</title><meta name="description" content="House, disco. Half of the resident duo, with Rosko, at Secret Service in Long Beach."><link rel="canonical" href="https://thehouseradar.com/oc/dj-gypci.html"><meta name="theme-color" content="#E8EAE6"><style>@font-face{font-family:'Anybody';src:url(fonts/anybody-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}@font-face{font-family:'Atkinson';src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Atkinson';src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--paper:#E8EAE6;--blue:#24409A;--pink:#FF4FA3;--pinkt:#FFC6E1;--bluet:#C3CBEA}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--blue);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 'Atkinson',system-ui,sans-serif,RadarSym;
+ background-image:radial-gradient(rgba(36,64,154,.07) .6px,transparent .7px);background-size:5px 5px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--pink);text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:700px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:15px}
+.top b{font-family:'Anybody',RadarSym;font-weight:800;font-stretch:120%;font-size:15px;letter-spacing:.01em}
+.riso{position:relative;display:inline-block}
+.riso::before{content:attr(data-t);position:absolute;inset:0;color:var(--pink);transform:translate(2px,2px);z-index:-1;mix-blend-mode:multiply}
+.hl{background:linear-gradient(transparent 52%,var(--pinkt) 52%,var(--pinkt) 92%,transparent 92%);
+ -webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-reduced-motion:no-preference){.riso::before{transition:transform .25s}.riso:hover::before{transform:translate(4px,3px)}}
+
+h1{font-family:'Anybody',RadarSym;font-weight:850;font-stretch:72%;font-size:clamp(44px,13vw,92px);line-height:.9;margin:34px 0 10px;letter-spacing:-.01em}
+.lede{max-width:34em;margin:0 0 8px}
+.key{font-size:14px;margin:0 0 40px;max-width:36em;opacity:.85}
+.room{isolation:isolate;border-top:2px solid var(--blue);padding:22px 0 30px}
+.room h2{font-family:'Anybody',RadarSym;font-weight:800;line-height:.95;margin:0 0 6px;font-size:clamp(34px,9.5vw,64px);overflow-wrap:anywhere}
+.where{margin:0 0 14px;font-size:15px}
+.room p{margin:0 0 12px;max-width:36em}
+.vibe{font-size:19px;line-height:1.5}
+.voice{margin:10px 0 12px;padding:10px 14px;border-left:4px solid currentColor;background:rgba(255,255,255,.05);border-radius:0 8px 8px 0}
+.voice p{margin:0;font-size:18px;font-style:italic;line-height:1.45}.voice cite{display:block;margin-top:4px;font-size:13px;font-style:normal;opacity:.75}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 12px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+.cols h3{font:700 15px/1.3 'Atkinson',RadarSym;margin:0 0 6px;padding-bottom:4px;border-bottom:1px dashed var(--blue)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:5px 0;line-height:1.35}
+.cols li small{display:block;font-size:13px;opacity:.8}
+.go{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:6px}
+.ph{margin:6px 0 16px;width:100%;aspect-ratio:3/2;background:var(--bluet);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.none{opacity:.7;font-size:15px}
+.pk{font-size:14px;margin:4px 0 8px}
+.foot{border-top:2px solid var(--blue);padding-top:16px;font-size:14px}
+:root{--paper:#05070d;--blue:#eaf6ff;--pink:transparent;--pinkt:rgba(124,245,255,.16);--bluet:#111a30}html{background:radial-gradient(90% 60% at 50% 0%,#101a33 0%,#05070d 70%) fixed #05070d;color:#d6def0}body{background-image:none}.riso::before{display:none}h1 .riso,.room h2 .riso{background:linear-gradient(90deg,#9fefff,#c7a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.room h2{font-size:clamp(30px,8vw,52px)}.room{border:1px solid rgba(124,245,255,.16);background:rgba(255,255,255,.035);border-radius:16px;padding:18px 18px 22px;margin:0 0 14px}.where,.cols li small,.key{color:#9aa3b8;opacity:1}.cols h3{border-bottom-color:rgba(124,245,255,.2);color:#9aa3b8}.go a{color:#7cf5ff}.foot{border-top:1px solid rgba(124,245,255,.2)}.ph img{filter:grayscale(.2);mix-blend-mode:normal}a:focus-visible,button:focus-visible{outline-color:#7cf5ff}.find{position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px rgba(5,7,13,.8);width:100%;padding:11px 16px;border-radius:999px;border:1px solid rgba(124,245,255,.28);background:#0b1222;color:#eaf6ff;font:400 16px 'Atkinson',RadarSym;margin:6px 0 4px}.find::placeholder{color:#6f7a92}.count{font-size:14px;color:#9aa3b8;margin:0 0 6px}.dj .bio{color:#c7d0e4;font-size:15px;line-height:1.4;margin:2px 0 6px}.srcs{font-size:13px;line-height:1.7;color:#8993aa;margin:6px 0 10px;overflow-wrap:anywhere}.srcs a{display:inline-block;max-width:100%;color:#8993aa;margin:0 12px 0 0;text-decoration:underline}.res{margin:12px 0 14px;padding:12px 14px;border-left:4px solid #7cf5ff;background:rgba(124,245,255,.06);border-radius:0 10px 10px 0}.res b{display:block;font-size:18px;color:#eaf6ff}.res span{display:block;font-size:15px;color:#b9c2d6}.fullset{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.fullset b{font:700 15px 'Atkinson',RadarSym;color:#9aa3b8}.fullset a{font:700 16px 'Atkinson',RadarSym;color:#7cf5ff}.fullset small{flex-basis:100%;font-size:13px;color:#8993aa}.dj .go a.fs{color:#c7a8ff}.go a.tv{color:#ffd23f;font-weight:700}.ytp{margin:10px 0 8px;border:1px solid rgba(124,245,255,.25);border-radius:12px;overflow:hidden;background:#05070d}.ytp .bar{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px}.ytp .bar span{flex:1;min-width:0;font:600 13px 'Atkinson',RadarSym;color:#9aa3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytp .ytx{flex:none;min-height:40px;font:700 13px 'Atkinson',RadarSym;color:#eaf6ff;background:transparent;border:1.5px solid rgba(234,246,255,.7);border-radius:999px;padding:8px 14px;cursor:pointer}.ytp .vb{position:relative;aspect-ratio:16/9;background:#000}.ytp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytp .yte{margin:0;padding:8px 12px 10px;font-size:14px;color:#ffd27a}.ytp .yte a{color:#7cf5ff;margin-left:6px}a[data-yt][aria-expanded=true]{outline:2px solid #c7a8ff;outline-offset:3px;border-radius:6px}.sets{list-style:none;margin:6px 0 14px;padding:0}.sets li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(124,245,255,.1)}.sets .st{flex:1;min-width:0}.sets .st small{display:block;font-size:13px;color:#9aa3b8}.play,.shr{flex:none;font:700 13px 'Atkinson',RadarSym;border-radius:999px;padding:8px 14px;cursor:pointer}.play{color:#05070d;background:linear-gradient(90deg,#9fefff,#c7a8ff);border:0}.shr{color:#eaf6ff;background:transparent;border:1.5px solid rgba(234,246,255,.7)}.shr:hover{border-color:#7cf5ff;color:#7cf5ff}.mc{width:100%;height:60px;border:0;margin:4px 0 0;display:block;border-radius:8px}.letter{font-family:'Anybody',RadarSym;font-weight:800;font-size:40px;line-height:1;margin:28px 0 6px;scroll-margin-top:12px;background:linear-gradient(90deg,#9fefff,#c7a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.dj{border-top:1px solid rgba(124,245,255,.14);padding:12px 0 10px;display:flex;gap:14px;align-items:flex-start;scroll-margin-top:12px}.dj[hidden]{display:none}.dj .dm{min-width:0;flex:1}.dj h3{font-family:'Anybody',RadarSym;font-weight:800;font-size:21px;line-height:1.2;margin:0 0 2px;color:#eaf6ff;overflow-wrap:anywhere}.dj .s{display:inline-block;max-width:100%;font:400 13px 'Atkinson',RadarSym;color:#7cf5ff;margin-left:10px;white-space:normal;overflow-wrap:anywhere}.dj p{margin:2px 0;font-size:15px;color:#b9c2d6}.dj p b{color:#eaf6ff;font-weight:700}.dj .go{font-size:13px;gap:4px 14px;margin-top:4px;align-items:center}.dj .shr{margin-left:auto;padding:5px 12px;font-size:12px}.av{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid rgba(124,245,255,.3);background:#111a30;margin-top:2px}.av.ini{display:flex;align-items:center;justify-content:center;font:800 17px 'Anybody',RadarSym;color:#9fefff}.tag{display:inline-block;font:700 11px 'Atkinson',RadarSym;letter-spacing:.06em;color:#ffd36a;margin-left:8px;vertical-align:middle;text-decoration:none}.rail{position:fixed;right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;height:min(82vh,640px);justify-content:space-between;padding:8px 4px;border-radius:999px;background:rgba(11,18,34,.78);border:1px solid rgba(124,245,255,.22);touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.rail b{display:block;width:26px;text-align:center;font:800 12px/1 'Atkinson',RadarSym;color:#7cf5ff;cursor:pointer}.rail b.off{color:#3c4660}.rail b.on{color:#05070d;background:#9fefff;border-radius:6px}.bub{position:fixed;right:60px;top:50%;transform:translateY(-50%);z-index:6;width:84px;height:84px;border-radius:22px;display:none;align-items:center;justify-content:center;font:800 52px 'Anybody',RadarSym;color:#05070d;background:linear-gradient(135deg,#9fefff,#c7a8ff);box-shadow:0 10px 40px rgba(0,0,0,.5)}.bub.show{display:flex}.wrap{padding-right:46px}.sub{border:1px solid rgba(124,245,255,.22);border-radius:16px;padding:16px;margin:36px 0 18px;background:rgba(255,255,255,.035)}.sub h2{font-family:'Anybody',RadarSym;font-weight:800;font-size:26px;margin:0 0 4px;color:#eaf6ff}.sub p{font-size:15px;color:#b9c2d6;margin:0 0 10px}.sub input,.sub textarea,.sub select{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(124,245,255,.25);background:#0b1222;color:#eaf6ff;font:400 15px 'Atkinson',RadarSym}.sub textarea{min-height:80px}.sub label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#b9c2d6;margin:4px 0 10px}.sub label.ok input{width:auto;margin-top:3px}.sub .hp{position:absolute;left:-9999px}.sub button{font:700 15px 'Atkinson',RadarSym;color:#05070d;background:linear-gradient(90deg,#9fefff,#c7a8ff);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}.sub .msg{font-size:15px;color:#9fefff;margin-top:8px}.fix{font-size:13px;color:#9aa3b8}.qf{margin:14px 0 4px;padding:12px 14px;border:1px solid #2a3142;border-radius:12px}.qf h3{font:700 15px/1.3 Atkinson,RadarSym;margin:0 0 6px;color:#9aa3b8}.qf dl{margin:0}.qf dt{font-weight:700;margin-top:8px}.qf dd{margin:2px 0 0}.legacy ol{list-style:none;margin:0;padding:0}.legacy li{padding:6px 0 6px 12px;border-left:2px solid #2a3142;margin-left:4px}.legacy li b{display:inline-block;min-width:3.4em;color:#ffd36a}.poll{display:inline-flex;align-items:baseline;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,211,106,.55);color:#ffd36a;font:700 12px/1.35 'Atkinson',RadarSym;text-decoration:none;white-space:nowrap;vertical-align:middle}.poll b{font-weight:800;color:#fff1c2}.poll i{font-style:normal;font-weight:400;color:#cdb67e}.poll:hover{background:rgba(255,211,106,.1)}.poll:focus-visible{outline:2px solid #7cf5ff;outline-offset:2px}.dj h3 .poll,.dj h1 .poll{margin-left:10px}.pl{margin:2px 0 10px}.fest{display:inline-flex;align-items:baseline;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(124,245,255,.5);color:#7cf5ff;font:700 12px/1.35 'Atkinson',RadarSym;text-decoration:none;white-space:nowrap;vertical-align:middle;margin-left:8px}.fest b{font-weight:800;color:#d9fdff}.fest:hover{background:rgba(124,245,255,.1)}.fest:focus-visible{outline:2px solid #ffd36a;outline-offset:2px}.pl .fest:first-child{margin-left:0}.av.big{width:96px;height:96px;margin:4px 0 12px}.room h1{font-family:'Anybody',RadarSym;font-weight:800;font-stretch:100%;letter-spacing:normal;line-height:.95;margin:0 0 6px;font-size:clamp(30px,8vw,52px);overflow-wrap:anywhere}.dj h1{font-family:'Anybody',RadarSym;font-weight:800;font-stretch:100%;letter-spacing:normal;font-size:21px;line-height:1.2;margin:0 0 2px;color:#eaf6ff}</style><meta property="og:type" content="website"><meta property="og:site_name" content="The House Radar"><meta property="og:title" content="Gypci · DJ Almanac · The House Radar"><meta property="og:description" content="House, disco. Half of the resident duo, with Rosko, at Secret Service in Long Beach."><meta property="og:url" content="https://thehouseradar.com/oc/dj-gypci.html"><meta property="og:image" content="https://thehouseradar.com/oc/og.jpg?v=20261210"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The House Radar: house music in Long Beach and OC tonight"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thehouseradar.com/oc/og.jpg?v=20261210"><meta name="twitter:site" content="@thehouseradar"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thehouseradar.com/oc/#org","name":"The House Radar","url":"https://thehouseradar.com/oc/","logo":{"@type":"ImageObject","url":"https://thehouseradar.com/oc/icon-512.png","width":512,"height":512},"areaServed":{"@type":"City","name":"Long Beach and OC"},"knowsAbout":["House music","Electronic dance music","Nightlife"],"sameAs":[]},{"@type":"WebSite","@id":"https://thehouseradar.com/oc/#website","url":"https://thehouseradar.com/oc/","name":"The House Radar","inLanguage":"en-US","description":"Every house music night in Long Beach and OC, updated twice a day.","publisher":{"@id":"https://thehouseradar.com/oc/#org"}},{"@type":"ProfilePage","@id":"https://thehouseradar.com/oc/dj-gypci.html#page","url":"https://thehouseradar.com/oc/dj-gypci.html","name":"Gypci · DJ Almanac · The House Radar","inLanguage":"en-US","isPartOf":{"@id":"https://thehouseradar.com/oc/#website"},"description":"House, disco. Half of the resident duo, with Rosko, at Secret Service in Long Beach.","breadcrumb":{"@id":"https://thehouseradar.com/oc/dj-gypci.html#crumbs"},"mainEntity":{"@id":"https://thehouseradar.com/oc/dj-gypci.html#dj"}},{"@type":"BreadcrumbList","@id":"https://thehouseradar.com/oc/dj-gypci.html#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thehouseradar.com/oc/"},{"@type":"ListItem","position":2,"name":"DJ Almanac","item":"https://thehouseradar.com/oc/djs.html"},{"@type":"ListItem","position":3,"name":"Gypci","item":"https://thehouseradar.com/oc/dj-gypci.html"}]},{"@type":"MusicGroup","@id":"https://thehouseradar.com/oc/dj-gypci.html#dj","name":"Gypci","url":"https://thehouseradar.com/oc/dj-gypci.html","description":"Half of the resident duo, with Rosko, at Secret Service in Long Beach.","genre":"House, disco","homeLocation":{"@type":"Place","name":"Long Beach"}}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'oc'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
+   One click listener for the whole site, so no page needs its own tracking code.
+   Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
+   (full detail only for visitors who tap Allow on the stats bar). No names, emails or locations are ever sent. */
+(function(){
+  var GA_KEY='lahr_ga';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function clean(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n||100)}
+  function host(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function pageType(){
+    var p=location.pathname.split('/').pop()||'index.html';
+    if(/^dj-/.test(p))return 'dj_page';
+    if(/^city-/.test(p))return 'city_page';
+    if(/^fest-/.test(p))return 'festival_page';
+    var m=p.match(/^(index|list|map|car|rooms|djs|moments|cities|festivals|posters|terms|snow|clip)/);
+    return m?m[1]:'other';
+  }
+  function daysOut(d){
+    if(!d)return '';
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+    now.setHours(0,0,0,0);
+    var t=new Date(d+'T00:00:00');
+    var n=Math.round((t-now)/864e5);
+    return isNaN(n)?'':n;
+  }
+  function ctx(el){
+    var row=el.closest&&el.closest('[data-vv],[data-va]');
+    var sec=el.closest&&el.closest('details.sec,section[id],[data-sec]');
+    var o={page_type:pageType()};
+    if(row){
+      o.artist=clean(row.getAttribute('data-va'));
+      o.venue=clean(row.getAttribute('data-vv'));
+      var d=row.getAttribute('data-vd');
+      if(d){o.event_date=d;o.days_out=daysOut(d)}
+    }else{
+      if(el.getAttribute('data-a'))o.artist=clean(el.getAttribute('data-a'));
+      if(el.getAttribute('data-v'))o.venue=clean(el.getAttribute('data-v'));
+      var al=el.getAttribute('aria-label')||'';
+      if(!o.artist&&al.indexOf(': ')>-1)o.artist=clean(al.split(': ').slice(1).join(': '));
+    }
+    if(sec)o.placement=clean(sec.id||sec.getAttribute('data-sec'),40);
+    return o;
+  }
+  function send(name,params,gcPath){
+    params=params||{};
+    try{if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
+    try{
+      var g=window.goatcounter;
+      if(g&&g.count){
+        var path=gcPath||name;
+        g.count({path:('ev/'+path).replace(/\s+/g,'-').slice(0,180),title:clean([params.artist,params.venue].filter(Boolean).join(' @ ')||name,120),event:true,noga:true});
+      }
+    }catch(e){}
+  }
+  window.lahrTrack=send;
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var c=' '+(a.className||'')+' ';
+    var o=ctx(a);
+    var nm=a.closest('.nm');
+    if(c.indexOf(' tix ')>-1||c.indexOf(' hltix ')>-1||(nm&&a.tagName==='A'&&/^https?:/.test(href)&&host(href)!==location.hostname)){
+      o.ticket_host=host(href);
+      o.link_type=c.indexOf(' hltix ')>-1?'highlight_button':(nm?'event_name':'ticket_button');
+      if(c.indexOf(' hltix ')>-1&&!o.placement)o.placement='highlight';
+      send('ticket_click',o,'ticket/'+(o.venue||o.ticket_host||'unknown'));
+      return;
+    }
+    if(c.indexOf(' cvr ')>-1){o.ticket_host=host(href);send('resale_click',o,'resale/'+(o.venue||'unknown'));return}
+    if(c.indexOf(' ml ')>-1){
+      var h=host(href);
+      o.platform=a.getAttribute('data-yt')!==null?'youtube_player':a.getAttribute('data-sc')!==null?'soundcloud_player':
+        /youtube/.test(h)?'youtube':/spotify/.test(h)?'spotify':/soundcloud/.test(h)?'soundcloud':h;
+      send('listen_click',o,'listen/'+o.platform);return;
+    }
+    if(c.indexOf(' pv ')>-1){o.platform='preview_30s';send('listen_click',o,'listen/preview');return}
+    if(c.indexOf(' shr ')>-1){o.method='share_button';o.content_type='event';send('share',o,'share/'+(o.venue||o.page_type));return}
+    if(/google\.com\/maps|maps\.apple\.com/.test(href)){if(!o.venue)o.venue=clean(a.textContent,80);send('map_directions',o,'directions/'+(o.venue||'unknown'));return}
+    if(/^rooms\.html#/.test(href)){send('venue_notes',o,'venue-notes/'+(o.venue||href.split('#')[1]));return}
+    if(c.indexOf(' fchip ')>-1||c.indexOf(' chip ')>-1){var f=clean(a.textContent,40);send('filter_use',{filter:f,page_type:o.page_type},'filter/'+f);return}
+    if(c.indexOf(' a2hs ')>-1){send('add_to_home',{page_type:o.page_type});return}
+    if(c.indexOf(' near ')>-1){send('near_me',{page_type:o.page_type});return}
+    if(/instagram\.com/.test(href)){o.platform='instagram';send('dj_social_click',o,'instagram/'+(o.artist||href.replace(/.*instagram\.com\//,'').split('/')[0]));return}
+    if(/^https?:/.test(href)&&host(href)!==location.hostname){o.destination=host(href);send('outbound_click',o,'out/'+o.destination);return}
+  },true);
+
+  var st;
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||t.tagName!=='INPUT')return;
+    if(!(t.type==='search'||/fsearch|search/.test(t.className+' '+t.id)))return;
+    clearTimeout(st);
+    st=setTimeout(function(){var q=clean(t.value,60).toLowerCase();if(q.length>1)send('search',{search_term:q,page_type:pageType()},'search/'+q)},1500);
+  },true);
+
+  var touched=false;   // sections that start open fire 'toggle' on load; count only the ones a person opens
+  ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(touched&&d&&d.tagName==='DETAILS'&&d.open&&d.id)send('section_open',{section:d.id,page_type:pageType()},'section/'+d.id);
+  },true);
+
+  // the stats bar: one quiet line, asked once. Allow = Google Analytics may use its own cookies (ads stay off)
+  function bar(){
+    if(ls(GA_KEY)!==null||window.top!==window.self||/car/.test(location.pathname)||typeof gtag!=='function')return;
+    if(document.getElementById('lahr-stats'))return;
+    if(document.querySelector('dialog[open]')){setTimeout(bar,3000);return}   // never on top of the welcome card or another dialog
+    var b=document.createElement('div');
+    b.id='lahr-stats';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Anonymous stats');
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;max-width:560px;margin:0 auto;background:#0b1418;color:#cfe9ee;border:1px solid #7cf5ff55;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0008';
+    b.innerHTML='<span style="flex:1 1 100%">Free nonprofit guide. Allow anonymous stats so we can show venues the crowd the radar brings them? <a href="terms.html#privacy" style="color:#7cf5ff">Details<\/a><\/span>'+
+      '<button type="button" data-c="0" style="margin-left:auto;background:none;color:#9fb4c7;border:1px solid #33444d;border-radius:8px;padding:7px 12px;cursor:pointer">No thanks<\/button>'+
+      '<button type="button" data-c="1" style="background:#7cf5ff;color:#05070d;border:0;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer">Allow<\/button>';
+    b.addEventListener('click',function(e){
+      var v=e.target.getAttribute&&e.target.getAttribute('data-c');
+      if(v===null)return;
+      ls(GA_KEY,v);
+      if(v==='1'){try{gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view')}catch(_){}}
+      send('stats_choice',{choice:v==='1'?'allow':'no_thanks'},'stats/'+(v==='1'?'allow':'no'));
+      b.remove();
+    });
+    document.body.appendChild(b);
+  }
+  var shown=false;
+  function later(){if(shown)return;shown=true;setTimeout(bar,1500)}
+  window.addEventListener('scroll',later,{once:true,passive:true});
+  setTimeout(later,6000);
+})();
+</script></head><body><div class="wrap"><div class="top"><a href="index.html" style="color:inherit;text-decoration:none" aria-label="The House Radar, home"><b>The House Radar</b></a><span><a href="djs.html">The whole DJ Almanac</a> · <a href="index.html">Tonight's shows</a></span></div><article class="room" id="gypci" data-r=""><h1><span class="riso" data-t="Gypci">Gypci</span></h1><p class="where">Long Beach. House, disco.</p><p class="vibe"><span class="hl">Half of the resident duo, with Rosko, at Secret Service in Long Beach.</span></p><div class="cols"><div><h3>Recent dates</h3><ul><li class="none">Nothing on record yet.</li></ul></div><div><h3>Next on the radar</h3><ul><li class="none">No dates on the radar right now.</li></ul></div></div><div class="go"><button type="button" class="shr" data-n="Gypci" data-t="House, disco." data-u="https://thehouseradar.com/oc/dj-gypci.html" aria-label="Share Gypci">↗ Share</button></div><p class="fix">Is this you? <a href="djs.html#sub" data-n="Gypci">Fix or remove this</a>.</p></article><div class="foot">From the DJ Almanac on The House Radar. <a href="djs.html">See every DJ</a>.</div></div><script>(function(){'use strict';if(window.__yt)return;
+var D=document,S=[],timer=0,ret=0,WAIT=2000,HOST='https://www.youtube-nocookie.com',
+ RX=/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//,ORX=/^https:\/\/www\.youtube(-nocookie)?\.com$/;
+function src(id,o){o=o||{};var u=new URL(HOST+'/embed/'+encodeURIComponent(id)),p=u.searchParams;
+ p.set('autoplay',o.autoplay===false?'0':'1');p.set('rel','0');p.set('playsinline','1');p.set('enablejsapi','1');
+ if(/^https?:/.test(location.origin))p.set('origin',location.origin);
+ if(o.start>1)p.set('start',String(Math.floor(o.start)));return u.href;}
+function frame(id,o){var f=D.createElement('iframe');f.src=src(id,o);f.title=(o&&o.title)||'YouTube video player';
+ f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');
+ f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');add(f,o);return f;}
+function add(f,o){var r=f.__yt;
+ if(!r){r=f.__yt={f:f,t:0,ps:-1,last:0,was:false,chk:false,o:{}};S.push(r);
+  f.addEventListener('load',function(){r.last=0;r.ps=-1;ping(r,0);});}
+ if(o)r.o=o;return r;}
+function post(r,m){var to=HOST;try{to=new URL(r.f.src).origin;}catch(e){}
+ try{r.f.contentWindow.postMessage(JSON.stringify(m),to);}catch(e){}}
+/* YouTube only starts reporting after it hears 'listening'; ask until it answers (8 s at most) */
+function ping(r,n){if(!r.f.isConnected||r.last||n>20)return;post(r,{event:'listening',id:1,channel:'widget'});
+ setTimeout(function(){ping(r,n+1);},400);}
+function prune(){for(var i=S.length-1;i>=0;i--)if(!S[i].f.isConnected)S.splice(i,1);}
+/* YouTube frames made by other code: picked up as they load (load doesn't bubble, so listen on the way down) */
+D.addEventListener('load',function(e){var f=e.target;if(f&&f.tagName==='IFRAME'&&!f.__yt&&RX.test(f.src||''))ping(add(f),0);},true);
+addEventListener('message',function(e){if(!ORX.test(e.origin))return;var r=null;
+ for(var i=0;i<S.length;i++)if(S[i].f.contentWindow===e.source){r=S[i];break;}if(!r)return;
+ var m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(x){return;}if(!m)return;
+ if(m.event==='onError'){if(r.o.onError)r.o.onError(m.info);return;}
+ r.last=Date.now();var n=(m.info&&typeof m.info==='object')?m.info:{};
+ if(typeof n.currentTime==='number')r.t=n.currentTime;
+ if(typeof n.playerState==='number')r.ps=n.playerState;else if(m.event==='onStateChange'&&typeof m.info==='number')r.ps=m.info;
+ if(r.o.onState)r.o.onState(r.ps,r.t);});
+/* leaving: note which players were playing (or buffering) */
+function away(){clearTimeout(timer);timer=0;prune();S.forEach(function(r){r.was=(r.ps===1||r.ps===3);r.chk=false;});}
+/* back: ask each of those to play (a player the browser paused just resumes), then give them 2 s to answer.
+   One timer, however many 'you're back' events the browser sends. */
+function back(){if(timer)return;prune();ret=Date.now();var any=false;
+ S.forEach(function(r){if(!r.was)return;r.was=false;r.chk=true;any=true;
+  post(r,{event:'listening',id:1,channel:'widget'});post(r,{event:'command',func:'playVideo',args:[]});});
+ if(any)timer=setTimeout(function(){timer=0;S.forEach(function(r){if(!r.chk)return;r.chk=false;
+  if(r.f.isConnected&&r.last<ret)stuck(r);});},WAIT);}
+/* silent for 2 s: stuck. Rebuild it at the same second (or let the player do its own thing). */
+function stuck(r){var t=Math.max(0,Math.floor(r.t));if(r.o.onStuck){r.o.onStuck(t,r.f);return;}
+ try{var u=new URL(r.f.src);u.searchParams.set('autoplay','1');u.searchParams.set('start',String(t));r.last=0;r.ps=-1;r.f.src=u.href;}catch(e){}}
+D.addEventListener('visibilitychange',function(){if(D.hidden)away();else back();});
+D.addEventListener('freeze',away);D.addEventListener('resume',back);   /* Chromium (Tesla) can freeze a background tab */
+addEventListener('pagehide',away);addEventListener('pageshow',function(e){if(e.persisted)back();});
+window.__yt={src:src,frame:frame,add:function(f,o){add(f,o);return f;}};})();</script><script>(function(){
+document.addEventListener('click',function(e){var b=e.target.closest('.play');if(!b)return;var li=b.closest('li'),f=li.querySelector('iframe');
+ if(f){f.remove();b.textContent='▶ Play';return;}
+ ytClose();
+ document.querySelectorAll('.sets iframe').forEach(function(x){var p=x.closest('li').querySelector('.play');if(p)p.textContent='▶ Play';x.remove();});
+ f=document.createElement('iframe');f.className='mc';f.allow='autoplay';f.title='Mixcloud player';
+ f.src='https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&autoplay=1&feed='+encodeURIComponent(b.dataset.mc);
+ li.querySelector('.st').appendChild(f);b.textContent='■ Close';});
+/* YouTube sets play right here: a player opens under the link, and nobody is sent off to YouTube */
+function ytClose(){document.querySelectorAll('.ytp').forEach(function(x){if(x._a)x._a.setAttribute('aria-expanded','false');x.remove();});}
+document.addEventListener('click',function(e){var x=e.target.closest('.ytx');if(x){ytClose();return;}
+ var a=e.target.closest('a[data-yt]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();
+ var was=a.getAttribute('aria-expanded')==='true';ytClose();if(was)return;
+ document.querySelectorAll('.sets iframe').forEach(function(m){var p=m.closest('li').querySelector('.play');if(p)p.textContent='▶ Play';m.remove();});
+ var cap=a.getAttribute('title')||'YouTube',box=document.createElement('div'),bar=document.createElement('div'),sp=document.createElement('span'),cl=document.createElement('button'),
+  vb=document.createElement('div'),er=document.createElement('p'),fb=document.createElement('a'),
+  f=__yt.frame(a.dataset.yt,{title:'YouTube player: '+cap,onError:function(){er.hidden=false;}});   /* digest/ytkit.py: YouTube says it can't play here */
+ box.className='ytp';box._a=a;bar.className='bar';sp.textContent=cap;cl.type='button';cl.className='ytx';cl.textContent='■ Close';bar.appendChild(sp);bar.appendChild(cl);
+ vb.className='vb';
+ vb.appendChild(f);er.className='yte';er.hidden=true;er.appendChild(document.createTextNode('YouTube does not let this one play outside its own site.'));
+ fb.href=a.href;fb.rel='noopener';fb.textContent='Open it on YouTube';er.appendChild(fb);box.appendChild(bar);box.appendChild(vb);box.appendChild(er);
+ var host=a.closest('.dj')||a.closest('.fullset')||a.closest('.go');host.after(box);a.setAttribute('aria-expanded','true');
+ try{box.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(z){}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ytClose();});
+/* Share a DJ: the phone's share sheet, or copy the words and the link */
+var OPEN=['You need to hear {n}.','Let me introduce you to {n}.','Put {n} on your radar.','{n}. Trust me on this one.','If you like house, you need {n}.'];
+document.addEventListener('click',function(e){var b=e.target.closest('.shr');if(!b)return;e.preventDefault();
+ var t=OPEN[Math.floor(Math.random()*OPEN.length)].replace('{n}',b.dataset.n)+(b.dataset.t?' '+b.dataset.t:''),u=b.dataset.u;
+ if(navigator.share){navigator.share({title:b.dataset.n+' · DJ Almanac',text:t,url:u}).catch(function(){});return;}
+ var all=t+'\n'+u;(navigator.clipboard?navigator.clipboard.writeText(all):Promise.reject()).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='↗ Share';},1600);},
+  function(){prompt('Copy this and send it:',all);});});
+/* fix or remove: open the form with the DJ's name filled in */
+document.addEventListener('click',function(e){var a=e.target.closest('.fix a');if(!a)return;var f=document.getElementById('sub');if(!f)return;e.preventDefault();
+ var n=f.querySelector('[data-k=name]'),k=f.querySelector('[data-k=kind]');if(n)n.value=a.dataset.n;if(k)k.value='Fix or remove an entry';f.scrollIntoView({behavior:'smooth',block:'start'});});
+var sf=document.querySelector('.sub form[data-kind=forminit]');if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var m=sf.querySelector('.msg'),bt=sf.querySelector('button');bt.disabled=true;
+ fetch(sf.action,{method:'POST',body:new FormData(sf),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;m.textContent='Sent. Mo reads every one before anything goes up.';sf.reset();})
+ .catch(function(){m.textContent='That did not go through. Try again in a minute.';}).then(function(){bt.disabled=false;});});
+/* find box + "Playing soon in" (Dec 9): both apply; a DJ with no date in the picked place is hidden */
+var q=document.getElementById('find'),rows=[].slice.call(document.querySelectorAll('.dj')),n=document.getElementById('count'),tot=rows.length,ar='';
+var AB=[].slice.call(document.querySelectorAll('.areas button'));
+function apply(){ytClose();var t=q?q.value.trim().toLowerCase():'',k=0;
+ rows.forEach(function(r){var on=(!t||r.dataset.q.indexOf(t)>=0)&&(!ar||(' '+(r.dataset.r||'')+' ').indexOf(' '+ar+' ')>=0);r.hidden=!on;if(on)k++;});
+ document.querySelectorAll('article.room').forEach(function(a){a.hidden=(!!t&&a.textContent.toLowerCase().indexOf(t)<0)||(!!ar&&(' '+(a.dataset.r||'')+' ').indexOf(' '+ar+' ')<0);});
+ document.querySelectorAll('.letter:not(.az)').forEach(function(h){var x=h.nextElementSibling,any=false;while(x&&!x.classList.contains('letter')){if(x.classList.contains('dj')&&!x.hidden)any=true;x=x.nextElementSibling;}h.hidden=!any;});
+ var lab=ar?(AB.filter(function(b){return b.dataset.r===ar;})[0]||{textContent:''}).textContent.replace(/\s*\d+$/,''):'';
+ n.textContent=(t||ar)?(k?k+' of '+tot+' DJs'+(ar?' playing soon in '+lab:' match'):(ar?'Nobody booked there right now.':'Nobody by that name yet.')):tot+(tot===1?' DJ':' DJs');}
+if(q)q.addEventListener('input',apply);
+AB.forEach(function(b){b.addEventListener('click',function(){ar=b.dataset.r;AB.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});apply();
+ try{history.replaceState(null,'',ar?'?r='+ar:location.pathname);}catch(e){}});});
+(function(){var m=/[?&]r=(\w+)/.exec(location.search);if(!m)return;var b=AB.filter(function(x){return x.dataset.r===m[1];})[0];if(b)b.click();})();
+/* the letter bar: tap or drag; empty letters jump to the next one that has DJs */
+var rail=document.querySelector('.rail'),bub=document.querySelector('.bub');if(!rail)return;var L=[].slice.call(rail.querySelectorAll('b')),down=false,last='';
+function go(y){var r=rail.getBoundingClientRect(),i=Math.max(0,Math.min(L.length-1,Math.floor((y-r.top)/r.height*L.length))),c=L[i].dataset.c;
+ for(var j=i;j<L.length&&L[j].classList.contains('off');j++);if(j>=L.length)for(j=i;j>=0&&L[j].classList.contains('off');j--);if(j<0)return;
+ var t=L[j].dataset.c;bub.textContent=c;bub.classList.add('show');if(t===last)return;last=t;L.forEach(function(x){x.classList.toggle('on',x===L[j]);});
+ var h=document.getElementById('l-'+t);if(h)h.scrollIntoView({block:'start'});if(navigator.vibrate)try{navigator.vibrate(5);}catch(x){}}
+rail.addEventListener('pointerdown',function(e){down=true;last='';try{rail.setPointerCapture(e.pointerId);}catch(x){}go(e.clientY);});
+rail.addEventListener('pointermove',function(e){if(down)go(e.clientY);});
+function up(){down=false;bub.classList.remove('show');setTimeout(function(){L.forEach(function(x){x.classList.remove('on');});},600);}
+rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);
+})();</script></body></html>

@@ -1,0 +1,420 @@
+<!doctype html><html lang="en"><head><style id="radarsym">@font-face{font-family:RadarSym;src:url(fonts/radarsym-a.woff2) format('woff2');unicode-range:U+00AB,U+00B0,U+00B1,U+00BB,U+00BC,U+00BD,U+00D7,U+00F7,U+2013,U+2014,U+2022,U+2026,U+2032,U+2033,U+2039,U+203A,U+2153,U+2190,U+2191,U+2192,U+2193,U+2194,U+2196,U+2197,U+2198,U+2199,U+21BA,U+21BB,U+21D4,U+21E5,U+2212,U+2248,U+22EE,U+2302,U+23CF,U+25A0,U+25A1,U+25AA,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6,U+25C7,U+25CB,U+25CC,U+25CF,U+2600,U+2601,U+2602,U+2605,U+2606,U+2630,U+263D,U+263E,U+2661,U+2665,U+266A,U+266B,U+266C,U+2699,U+26A0,U+2708,U+270E,U+2713,U+2714,U+2715,U+2716,U+2717,U+2718,U+271A,U+275A,U+27F2,U+27F3,U+2B06,U+2B07;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-b.woff2) format('woff2');unicode-range:U+2316,U+23ED,U+23EE,U+23EF,U+23F8,U+23F9,U+23FA,U+26C8,U+2921,U+2922;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-jp.woff2) format('woff2');unicode-range:U+30A3,U+30A6,U+30B5,U+30B7,U+30B9,U+30BC,U+30C0,U+30C6,U+30CF,U+30EB,U+30EC,U+30ED,U+30F3,U+30FB,U+30FC;font-display:swap}</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com; font-src 'self'; connect-src https://api.open-meteo.com; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<title>Carta de Los Ángeles · The House Radar</title>
+<style>
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:IS;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:SA;font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2016;color:#3b2614;font-family:IS,Georgia,serif,RadarSym;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#paper,#ink,#dress{position:absolute;inset:0;width:100%;height:100%;display:block}
+#paper.img{background:#ecdcb8 center/100% 100% no-repeat}
+#tiles{position:absolute;inset:0;overflow:hidden;mix-blend-mode:multiply;filter:invert(1) grayscale(1) sepia(.85) contrast(1.3) brightness(1.04);opacity:.92}
+#tiles img{transition:opacity .3s;position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:0 0;pointer-events:none}
+#dress{pointer-events:none}
+body.plate .thermo,body.plate .clino,body.plate .pop,body.plate .cart,body.plate .card,body.plate .ctl,body.plate .scale,body.plate #dress,body.plate #paper{display:none}
+.cart{position:absolute;left:max(40px,3vw);top:max(40px,3vh);max-width:min(520px,44vw);padding:18px 30px 16px;text-align:center;
+ background:#f2e6c8;border:2px solid #3b2614;border-radius:18px;box-shadow:inset 0 0 0 8px #f2e6c8,inset 0 0 0 10px #b8892b}
+.cart.art{background:transparent center/100% 100% no-repeat;border:0;box-shadow:none;width:min(980px,64vw);max-width:none;aspect-ratio:1400/453;box-sizing:border-box;padding:0 calc(min(980px,64vw)*.2);display:flex;flex-direction:column;justify-content:center}
+.cart.art h1{font-size:clamp(30px,3.9vw,64px)}.cart.art p{font-size:clamp(15px,1.7vw,28px)}
+.cart.art nav{position:absolute;left:0;right:0;top:100%;margin-top:6px}
+.cart h1{margin:0;font-weight:400;font-size:clamp(30px,3.6vw,54px);line-height:1}
+.cart p{margin:.35em 0 0;font-style:italic;color:#9b2a1c;font-size:clamp(15px,1.3vw,22px)}
+.cart nav{margin-top:.6em;font-family:SA,system-ui,sans-serif,RadarSym;font-weight:600;font-size:13px;letter-spacing:.06em}
+.cart nav a{color:#6b4a2a;background:rgba(242,230,200,.8);padding:2px 6px;border-radius:6px;text-decoration:none;border-bottom:1px solid currentColor;margin:0 .5em}
+.card{position:absolute;right:max(40px,3vw);bottom:max(40px,3vh);min-width:300px;max-width:min(440px,46vw);padding:20px 28px;
+ background:#f2e6c8;border:8px solid #b8892b;border-radius:18px;box-shadow:0 10px 30px rgba(40,22,6,.35),inset 0 0 0 1px #3b2614}
+.card .k{font-family:SA,system-ui,sans-serif,RadarSym;font-weight:600;font-size:14px;letter-spacing:.3em;color:#9b2a1c}
+.card .r{font-size:clamp(32px,3vw,50px);line-height:1.05;margin:.15em 0}
+.card .b{font-style:italic;font-size:clamp(18px,1.5vw,26px);color:#6b4a2a}
+.thermo{position:absolute;left:30px;width:clamp(72px,8.5vh,112px);pointer-events:none;text-align:center}.thermo svg{width:100%;height:auto;display:block;opacity:.93}
+.thermo .i,.clino .i{font-style:italic;font-size:15px;color:#6b4a2a;text-shadow:0 0 4px #f2e6c8,0 0 8px #f2e6c8}
+.clino{position:absolute;top:22px;right:max(150px,11vw);width:min(250px,22vw);pointer-events:none;text-align:center}.clino svg{width:100%;height:auto;display:block}
+.clino .k{font-family:SA,system-ui,sans-serif,RadarSym;font-weight:600;font-size:12px;letter-spacing:.3em;color:#9b2a1c;text-shadow:0 0 4px #f2e6c8}.clino .b{font-size:clamp(20px,1.9vw,28px);line-height:1.05;text-shadow:0 0 5px #f2e6c8,0 0 10px #f2e6c8}
+.pop{position:absolute;z-index:6;min-width:240px;max-width:340px;box-sizing:border-box;padding:12px 16px 10px;background:#f2e6c8;border:6px solid #b8892b;border-radius:14px;box-shadow:0 10px 28px rgba(40,22,6,.4),inset 0 0 0 1px #3b2614;font-family:IS,serif,RadarSym;color:#3b2614}
+.pop h2{margin:0;font-weight:400;font-size:24px;line-height:1.1}.pop .d{font-style:italic;color:#6b4a2a;font-size:16px;margin:.1em 0 .4em}
+.pop button.r{display:block;width:100%;text-align:left;font:inherit;font-size:19px;color:#3b2614;background:none;border:0;border-top:1px solid rgba(59,38,20,.25);padding:8px 2px;cursor:pointer}
+.pop button.r small{display:block;font-style:italic;font-size:14px;color:#6b4a2a}.pop button.r.on{color:#9b2a1c}.pop .x{position:absolute;right:6px;top:2px;border:0;background:none;font-size:24px;color:#6b4a2a;cursor:pointer}
+.pop button:focus-visible{outline:3px solid #9b2a1c;outline-offset:2px}
+.ctl button.on{background:#9b2a1c;color:#f2e6c8}
+.ctl{position:absolute;right:max(40px,3vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.ctl button{width:56px;height:56px;border-radius:50%;border:3px solid #b8892b;background:#f2e6c8;color:#3b2614;font:28px/1 IS,serif,RadarSym;cursor:pointer;box-shadow:0 4px 12px rgba(40,22,6,.3)}
+.ctl button:focus-visible,.cart a:focus-visible{outline:3px solid #9b2a1c;outline-offset:3px}
+.scale{position:absolute;left:max(40px,3vw);bottom:max(40px,3vh);font-style:italic;font-size:20px}
+.scale i{display:flex;height:12px;border:1.5px solid #3b2614;margin-bottom:6px}
+.scale i b{flex:1;background:#3b2614}.scale i b:nth-child(even){background:#f2e6c8}
+.scale span{display:flex;justify-content:space-between}
+@media (max-aspect-ratio:5/4){.cart{max-width:62vw}.card{max-width:70vw}.ctl{top:auto;bottom:calc(max(40px,3vh) + 190px);transform:none}}
+/* phones (Nov 22, Mo: "Carta needs mobile overhaul"): small margins, header full width, road gauge under it, card and buttons clear of each other */
+@media (max-width:640px) and (max-aspect-ratio:1/1){
+ .cart,.cart.art{left:10px;top:10px;width:calc(100vw - 20px)}.cart.art{padding:0 18%}.cart.art h1{font-size:clamp(22px,7vw,34px)}.cart.art p{font-size:clamp(11px,3.3vw,15px)}
+ .cart nav{font-size:12px}.cart nav a{margin:0 .3em}
+ .clino{top:calc(10px + (100vw - 20px)*.33 + 40px);right:10px;left:auto;width:36vw}.clino .k{font-size:10px}.clino .b{font-size:17px}.clino .i{font-size:12px}
+ .thermo{left:10px;width:54px}.thermo .i{font-size:12px}
+ .card{left:10px;right:10px;bottom:10px;max-width:none;min-width:0;padding:12px 16px;border-width:6px}.card .k{font-size:11px}.card .r{font-size:28px}.card .b{font-size:15px}
+ .ctl{right:10px;bottom:calc(10px + 150px);gap:8px}.ctl button{width:44px;height:44px;font-size:22px}
+ .scale{display:none}.pop{max-width:calc(100vw - 20px)}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+ .cart,.cart.art{left:10px;top:8px}.cart.art{width:min(50vw,125vh);padding:0 15%}.cart.art h1{font-size:clamp(13px,3.7vh,22px);white-space:nowrap}.cart.art p{font-size:clamp(8px,2.2vh,12px);white-space:nowrap}
+ .cart nav{font-size:11px}
+ .clino{top:8px;right:68px;width:min(150px,18vw)}.clino .k{font-size:9px}.clino .b{font-size:15px}.clino .i{font-size:11px}
+ .thermo{left:10px;width:46px}.thermo .i{font-size:11px}
+ .card{right:68px;bottom:10px;min-width:0;max-width:34vw;padding:8px 14px;border-width:5px}.card .k{font-size:10px}.card .r{font-size:22px}.card .b{font-size:13px}
+ .ctl{right:10px;gap:6px}.ctl button{width:42px;height:42px;font-size:20px}
+ .scale{display:none}.pop{max-width:46vw}
+}
+</style></head><body>
+<div id="stage">
+ <svg id="paper" aria-hidden="true"></svg>
+ <div id="tiles" aria-hidden="true"></div>
+ <svg id="ink" role="img" aria-label="Chart of tonight's rooms"></svg>
+ <svg id="dress" aria-hidden="true"></svg>
+</div>
+<header class="cart" id="cart"><h1>Carta de Los Ángeles</h1><p id="sub"></p>
+ <nav><a id="swap" href="#"></a><a href="car.html">Back to the car</a></nav></header>
+<div class="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button>
+ <button id="me" aria-label="Put the ship at my location">⌖</button><button id="fit" aria-label="Show all rooms">⟲</button></div>
+<div class="scale" id="scale"></div>
+<aside class="card" id="card" aria-live="polite"></aside>
+<div class="thermo" id="thermo" aria-label="Outside temperature"></div><div class="clino" id="clino" aria-label="The road: grade and altitude"></div>
+<div class="pop" id="pop" hidden></div>
+<script>
+
+/* ---------- terrain: GPS altitude -> grade + profile; Open-Meteo -> outside temperature ---------- */
+var TER={pts:[],dist:0,last:null,alt:null,grade:null,t:0,temp:null,tlab:'',tAt:0,tq:null};
+function terM(a,b){var R=6371000,la=(b[0]-a[0])*Math.PI/180,lo=(b[1]-a[1])*Math.PI/180*Math.cos(a[0]*Math.PI/180);return R*Math.sqrt(la*la+lo*lo);}
+function terFix(la,lo,alt){var now=Date.now();if(alt==null||isNaN(alt))return;TER.t=now;
+ TER.alt=TER.alt==null?alt:TER.alt+(alt-TER.alt)*.35;                       /* smoothed for the readout */
+ if(!TER.last){TER.last=[la,lo];TER.pts.push({d:0,a:alt,t:now,la:la,lo:lo});return;}
+ var m=terM(TER.last,[la,lo]);if(m<15)return;TER.dist+=m;TER.last=[la,lo];TER.pts.push({d:TER.dist,a:alt,t:now,la:la,lo:lo});
+ while(TER.pts.length>2&&TER.dist-TER.pts[0].d>6000)TER.pts.shift();
+ var w=TER.pts.filter(function(p){return TER.dist-p.d<=320;});
+ if(w.length>=4&&w[w.length-1].d-w[0].d>=150){var n=w.length,sx=0,sy=0,sxx=0,sxy=0;w.forEach(function(p){sx+=p.d;sy+=p.a;sxx+=p.d*p.d;sxy+=p.d*p.a;});
+  var s=(n*sxy-sx*sy)/(n*sxx-sx*sx);if(isFinite(s))TER.grade=Math.max(-15,Math.min(15,s*100));}}
+function terGrade(){if(TER.grade==null)return null;var last=TER.pts.length?TER.pts[TER.pts.length-1].t:0;if(Date.now()-last>6e4)return 0;   /* parked a minute: level */
+ var g=TER.grade;return Math.abs(g)<1?0:Math.round(g);}
+function terGradeText(){var g=terGrade();return g==null?'':g===0?'level':Math.abs(g)+'% '+(g>0?'uphill':'downhill');}
+function terFt(){return TER.alt==null?null:Math.round(TER.alt*3.281);}
+function terProfile(n){if(TER.pts.length<3||TER.dist-TER.pts[0].d<400)return null;var span=Math.min(4828,TER.dist-TER.pts[0].d),d0=TER.dist-span,out=[];
+ for(var i=0;i<n;i++){var a=d0+span*i/(n-1),b=d0+span*(i+1)/(n-1),s=0,c=0,near=null,nd=1e9;
+  TER.pts.forEach(function(p){if(p.d>=a&&p.d<b){s+=p.a;c++;}var dd=Math.abs(p.d-a);if(dd<nd){nd=dd;near=p.a;}});out.push((c?s/c:near)*3.281);}
+ var sm=out.map(function(v,i){var a=out[Math.max(0,i-2)],b=out[Math.max(0,i-1)],c=out[Math.min(out.length-1,i+1)],d=out[Math.min(out.length-1,i+2)];return (a+2*b+3*v+2*c+d)/9;});   /* GPS wobble, smoothed */
+ sm[sm.length-1]=out[out.length-1];return {ft:sm,mi:span/1609.34};}
+/* outside temperature at the car's spot (rounded to ~1 km), at most every 15 minutes */
+function terTemp(la,lo,cb){var q=la.toFixed(2)+','+lo.toFixed(2),now=Date.now();
+ if(TER.temp!=null&&TER.tq===q&&now-TER.tAt<9e5){cb&&cb();return;}
+ try{var c=JSON.parse(localStorage.getItem('wxNow')||'null');if(c&&c.q===q&&now-c.t<9e5){TER.temp=c.v;TER.tq=q;TER.tAt=c.t;cb&&cb();return;}}catch(e){}
+ if(TER.busy||!window.fetch)return;TER.busy=1;
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+la.toFixed(2)+'&longitude='+lo.toFixed(2)+'&current=temperature_2m&temperature_unit=fahrenheit').then(function(r){return r.json();})
+  .then(function(d){TER.busy=0;var v=d&&d.current&&d.current.temperature_2m;if(v==null)return;TER.temp=Math.round(v);TER.tq=q;TER.tAt=Date.now();
+   try{localStorage.setItem('wxNow',JSON.stringify({q:q,t:TER.tAt,v:TER.temp}));}catch(e){}cb&&cb();}).catch(function(){TER.busy=0;});}
+/* ---------- terrain ahead: where you're heading, 5 or 10 miles out, as a ridge ---------- */
+var TER_CITY=[['Santa Clarita',34.39,-118.54],['Valencia',34.41,-118.57],['Stevenson Ranch',34.39,-118.58],['Newhall',34.38,-118.53],['Castaic',34.49,-118.62],['Canyon Country',34.42,-118.47],
+ ['Sylmar',34.31,-118.45],['San Fernando',34.28,-118.44],['Granada Hills',34.27,-118.50],['Porter Ranch',34.28,-118.56],['Chatsworth',34.26,-118.60],['Northridge',34.23,-118.54],['Pacoima',34.26,-118.41],
+ ['Sun Valley',34.22,-118.37],['Van Nuys',34.19,-118.45],['Reseda',34.20,-118.54],['Canoga Park',34.20,-118.60],['Woodland Hills',34.17,-118.61],['Tarzana',34.17,-118.55],['Encino',34.16,-118.50],
+ ['Sherman Oaks',34.15,-118.45],['Studio City',34.14,-118.40],['North Hollywood',34.17,-118.38],['Burbank',34.18,-118.31],['Glendale',34.14,-118.26],['Pasadena',34.15,-118.14],['La Cañada',34.20,-118.19],
+ ['Tujunga',34.25,-118.29],['La Crescenta',34.23,-118.24],['Calabasas',34.14,-118.66],['Agoura Hills',34.15,-118.76],['Malibu',34.03,-118.78],['Topanga',34.09,-118.60],['Pacific Palisades',34.05,-118.53],
+ ['Brentwood',34.05,-118.48],['Santa Monica',34.02,-118.49],['Venice',33.99,-118.47],['Marina del Rey',33.98,-118.45],['Westwood',34.06,-118.44],['Beverly Hills',34.07,-118.40],['West Hollywood',34.09,-118.36],
+ ['Hollywood',34.10,-118.33],['Los Feliz',34.11,-118.29],['Silver Lake',34.09,-118.27],['Echo Park',34.08,-118.26],['Atwater Village',34.12,-118.26],['Eagle Rock',34.14,-118.21],['Highland Park',34.11,-118.19],
+ ['Downtown LA',34.05,-118.25],['Boyle Heights',34.03,-118.21],['East LA',34.02,-118.17],['Koreatown',34.06,-118.30],['Mid-City',34.04,-118.35],['Culver City',34.02,-118.40],['Mar Vista',34.00,-118.43],
+ ['Playa Vista',33.97,-118.42],['Westchester',33.96,-118.40],['LAX',33.94,-118.41],['Inglewood',33.96,-118.35],['Hawthorne',33.92,-118.35],['El Segundo',33.92,-118.42],['Manhattan Beach',33.88,-118.41],
+ ['Hermosa Beach',33.86,-118.40],['Redondo Beach',33.85,-118.39],['Torrance',33.84,-118.34],['Palos Verdes',33.77,-118.38],['San Pedro',33.74,-118.29],['Wilmington',33.78,-118.26],['Carson',33.83,-118.28],
+ ['Gardena',33.89,-118.31],['Compton',33.90,-118.22],['South LA',33.99,-118.28],['Huntington Park',33.98,-118.22],['Downey',33.94,-118.13],['Norwalk',33.90,-118.08],['Whittier',33.98,-118.03],
+ ['Montebello',34.01,-118.11],['Alhambra',34.10,-118.13],['Monterey Park',34.06,-118.12],['San Gabriel',34.10,-118.11],['Arcadia',34.14,-118.04],['El Monte',34.07,-118.03],['West Covina',34.07,-117.94],
+ ['Long Beach',33.77,-118.19],['Lakewood',33.85,-118.13],['Cerritos',33.86,-118.06],['Seal Beach',33.74,-118.10],['Bellflower',33.88,-118.12],['Acton',34.47,-118.19],['Palmdale',34.58,-118.12],
+ ['Lancaster',34.70,-118.14],['Simi Valley',34.27,-118.78],['Thousand Oaks',34.17,-118.84],['Moorpark',34.29,-118.88],['Fillmore',34.40,-118.92],['Piru',34.41,-118.79]];
+var TER_PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+function terBear(a,b){var y=Math.sin((b[1]-a[1])*Math.PI/180)*Math.cos(b[0]*Math.PI/180),x=Math.cos(a[0]*Math.PI/180)*Math.sin(b[0]*Math.PI/180)-Math.sin(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.cos((b[1]-a[1])*Math.PI/180);return (Math.atan2(y,x)*180/Math.PI+360)%360;}
+function terOff(a,b){var d=Math.abs(a-b)%360;return d>180?360-d:d;}
+/* direction of travel: the bearing across the last mile driven (one GPS heading jumps on curves) */
+function terHeading(){if(TER.pts.length<4)return null;var e=TER.pts[TER.pts.length-1],b=null;
+ for(var i=TER.pts.length-1;i>=0;i--){if(e.d-TER.pts[i].d>=1609){b=TER.pts[i];break;}}
+ if(!b){b=TER.pts[0];if(e.d-b.d<600)return null;}return terBear([b.la,b.lo],[e.la,e.lo]);}
+function terDest(o,brg,m){var R=6371000,d=m/R,t=brg*Math.PI/180,la=o[0]*Math.PI/180,lo=o[1]*Math.PI/180,
+ la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(t)),lo2=lo+Math.atan2(Math.sin(t)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2));return [la2*180/Math.PI,lo2*180/Math.PI];}
+/* the flag: the next room if it's roughly ahead, else the city in a 25-degree cone nearest the look-ahead (5 mi in town, 10 on the freeway), else a point */
+function terPick(me,hd,room){var L=(GEO.spd||0)>15.6?16093:8047,cur=TER.tgt;
+ if(cur&&terOff(terBear(me,cur.p),hd)<45&&terM(me,cur.p)>1609)return cur;                  /* hold the flag until it's behind you */
+ if(room&&room.la!=null){var dr=terM(me,[room.la,room.lo]);if(dr>1609&&dr<64000&&terOff(terBear(me,[room.la,room.lo]),hd)<30)return {n:room.n,p:[room.la,room.lo],k:'room'};}
+ var best=null,bs=9;TER_CITY.forEach(function(c){var d=terM(me,[c[1],c[2]]),o=terOff(terBear(me,[c[1],c[2]]),hd);if(o>25||d<L*.5||d>L*1.6)return;
+  var sc=Math.abs(d-L)/L+o/25;if(sc<bs){bs=sc;best={n:c[0],p:[c[1],c[2]],k:'city'};}});
+ return best||{n:Math.round(L/1609)+' MI · '+TER_PTS[Math.round(hd/22.5)%16],p:terDest(me,hd,L),k:'point'};}
+function terNear(p){var b=null,bd=1e12;TER_CITY.forEach(function(c){var d=terM(p,[c[1],c[2]]);if(d<bd){bd=d;b=c[0];}});return b;}
+function terAhead(room,cb){if(!TER.last)return;var hd=terHeading();if(hd==null)return;var me=TER.last,t=terPick(me,hd,room);
+ var moved=TER.ahFrom?terM(TER.ahFrom,me):1e9,same=TER.tgt&&TER.tgt.n===t.n;TER.tgt=t;
+ if((same&&moved<3200)||TER.ahBusy||!window.fetch)return;TER.ahBusy=1;var n=36,la=[],lo=[];
+ for(var i=0;i<n;i++){var f=i/(n-1);la.push((me[0]+(t.p[0]-me[0])*f).toFixed(4));lo.push((me[1]+(t.p[1]-me[1])*f).toFixed(4));}
+ fetch('https://api.open-meteo.com/v1/elevation?latitude='+la.join(',')+'&longitude='+lo.join(',')).then(function(r){return r.json();}).then(function(d){TER.ahBusy=0;
+  if(!d||!d.elevation||d.elevation.length!==n)return;var ft=d.elevation.map(function(m){return m*3.281;}),j=0,lo0=ft[0],rise=0,top=0;
+  for(var i=1;i<n;i++){if(ft[i]<lo0)lo0=ft[i];if(ft[i]-lo0>rise){rise=ft[i]-lo0;top=i;}}
+  var f=top/(n-1);TER.ah={n:t.n,k:t.k,ft:ft,mi:terM(me,t.p)/1609.34,net:ft[n-1]-ft[0],rise:rise,riseAt:rise>150&&top<n-2?terNear([me[0]+(t.p[0]-me[0])*f,me[1]+(t.p[1]-me[1])*f]):''};
+  TER.ahFrom=me.slice();cb&&cb();}).catch(function(){TER.ahBusy=0;});}
+function terAheadText(){var a=TER.ah;if(!a)return '';var net=Math.round(a.net/10)*10,mi=a.mi<10?a.mi.toFixed(1):Math.round(a.mi);
+ var t=Math.abs(net)<60?'≈ LEVEL OVER '+mi+' MI':(net<0?'↘ '+Math.abs(net).toLocaleString('en-US')+' FT DOWN':'↗ '+net.toLocaleString('en-US')+' FT UP')+' OVER '+mi+' MI';
+ if(a.riseAt&&!(net>0&&Math.abs(a.rise-net)<80))t+=' · CLIMB '+(Math.round(a.rise/10)*10)+' FT NEAR '+a.riseAt.toUpperCase();return t;}
+
+var D={"night": "Tonight", "rooms": [{"v": "Kitsch Bar", "a": "Dance Electric", "t": "9pm", "ll": [33.669, -117.914], "w": false, "pk": false, "sm": 1260}], "rose": [-118.6, 33.82], "serp": [-118.75, 33.74], "coast": {"sea": [[[[-120.0, 34.4558], [-119.9909, 34.4491], [-119.9809, 34.4482], [-119.9579, 34.4357], [-119.9297, 34.4348], [-119.921, 34.4316], [-119.8893, 34.4166], [-119.881, 34.4066], [-119.8639, 34.4085], [-119.8454, 34.4033], [-119.8383, 34.4143], [-119.7963, 34.4167], [-119.7443, 34.4017], [-119.728, 34.3941], [-119.7138, 34.3941], [-119.705, 34.3952], [-119.6994, 34.4008], [-119.6923, 34.4027], [-119.6928, 34.4073], [-119.6879, 34.4116], [-119.6734, 34.4151], [-119.6355, 34.415], [-119.6153, 34.4201], [-119.5977, 34.4184], [-119.5799, 34.4116], [-119.5659, 34.4142], [-119.5385, 34.3952], [-119.5283, 34.3934], [-119.516, 34.3861], [-119.4904, 34.3818], [-119.4795, 34.372], [-119.4723, 34.3752], [-119.459, 34.3717], [-119.4445, 34.3544], [-119.4314, 34.3541], [-119.3923, 34.3176], [-119.3727, 34.3193], [-119.3501, 34.3024], [-119.341, 34.2901], [-119.3224, 34.2826], [-119.3184, 34.2776], [-119.3051, 34.2726], [-119.2887, 34.2732], [-119.2764, 34.2616], [-119.2722, 34.2512], [-119.2678, 34.251], [-119.2597, 34.2445], [-119.265, 34.2402], [-119.2673, 34.2473], [-119.2707, 34.2459], [-119.2649, 34.2232], [-119.2357, 34.1675], [-119.223, 34.1497], [-119.2158, 34.1442], [-119.1956, 34.1416], [-119.1331, 34.0992], [-119.1093, 34.0932], [-119.099, 34.0983], [-119.0901, 34.0976], [-119.0636, 34.0841], [-119.0382, 34.0816], [-119.0099, 34.0651], [-119.0028, 34.0659], [-118.98, 34.0588], [-118.9564, 34.0464], [-118.9405, 34.0422], [-118.9273, 34.0447], [-118.9181, 34.0406], [-118.8778, 34.0382], [-118.8513, 34.0331], [-118.8079, 34.0002], [-118.8039, 34.0057], [-118.7943, 34.0086], [-118.7864, 34.0206], [-118.7573, 34.0257], [-118.7428, 34.0332], [-118.7098, 34.0288], [-118.6996, 34.0314], [-118.6831, 34.0306], [-118.6732, 34.0381], [-118.6116, 34.0355], [-118.6009, 34.039], [-118.586, 34.0367], [-118.5736, 34.0399], [-118.5454, 34.0374], [-118.5346, 34.0338], [-118.5237, 34.0287], [-118.5014, 34.0118], [-118.4993, 34.0067], [-118.4943, 34.0064], [-118.4868, 34.0], [-118.4863, 33.995], [-118.4788, 33.9916], [-118.4771, 33.9858], [-118.4584, 33.9646], [-118.4488, 33.9691], [-118.4492, 33.9721], [-118.4529, 33.9725], [-118.4488, 33.9733], [-118.4521, 33.9775], [-118.4488, 33.9783], [-118.4529, 33.98], [-118.4496, 33.9825], [-118.4542, 33.9837], [-118.4458, 33.9821], [-118.4462, 33.9775], [-118.4429, 33.9767], [-118.4475, 33.9679], [-118.4571, 33.9617], [-118.4129, 33.8842], [-118.4004, 33.8475], [-118.3929, 33.8408], [-118.3955, 33.8067], [-118.4075, 33.8013], [-118.4105, 33.7925], [-118.4259, 33.7837], [-118.4296, 33.7758], [-118.4163, 33.7541], [-118.4133, 33.7421], [-118.4059, 33.7421], [-118.4, 33.737], [-118.3875, 33.7429], [-118.3809, 33.7429], [-118.3759, 33.7371], [-118.3642, 33.7387], [-118.3567, 33.7346], [-118.3526, 33.7279], [-118.3242, 33.7188], [-118.32, 33.7146], [-118.3009, 33.7104], [-118.2958, 33.7054], [-118.2892, 33.7054], [-118.2813, 33.71], [-118.2854, 33.7141], [-118.2813, 33.7183], [-118.2826, 33.7246], [-118.2759, 33.7137], [-118.2729, 33.715], [-118.2746, 33.7208], [-118.2704, 33.7217], [-118.2788, 33.7375], [-118.2771, 33.7491], [-118.273, 33.7525], [-118.28, 33.7562], [-118.2879, 33.755], [-118.2784, 33.7579], [-118.2779, 33.7667], [-118.2733, 33.7679], [-118.2754, 33.7558], [-118.2709, 33.7546], [-118.27, 33.7596], [-118.2675, 33.7546], [-118.2613, 33.76], [-118.2634, 33.7662], [-118.2592, 33.7629], [-118.2542, 33.7671], [-118.2492, 33.7654], [-118.2225, 33.7729], [-118.2208, 33.7696], [-118.213, 33.7717], [-118.2217, 33.7663], [-118.2242, 33.7696], [-118.23, 33.7696], [-118.2484, 33.7654], [-118.2692, 33.7529], [-118.2763, 33.7358], [-118.2683, 33.7221], [-118.2646, 33.7233], [-118.2688, 33.7325], [-118.2675, 33.7379], [-118.2654, 33.7317], [-118.2625, 33.7312], [-118.2538, 33.7467], [-118.2475, 33.7512], [-118.2446, 33.7441], [-118.2392, 33.7412], [-118.2308, 33.7396], [-118.2226, 33.7429], [-118.2226, 33.7454], [-118.2301, 33.7429], [-118.2417, 33.7446], [-118.2437, 33.75], [-118.2276, 33.7554], [-118.2217, 33.7521], [-118.215, 33.7621], [-118.2142, 33.7571], [-118.2109, 33.7604], [-118.2088, 33.7592], [-118.2088, 33.7558], [-118.2154, 33.7509], [-118.2142, 33.7446], [-118.2067, 33.7404], [-118.2121, 33.7492], [-118.2075, 33.7521], [-118.2071, 33.745], [-118.2009, 33.7446], [-118.1992, 33.7504], [-118.1946, 33.7425], [-118.2042, 33.7404], [-118.205, 33.7379], [-118.1858, 33.7388], [-118.1896, 33.7499], [-118.1871, 33.7534], [-118.2025, 33.7588], [-118.2067, 33.7654], [-118.1975, 33.7596], [-118.1916, 33.7621], [-118.1909, 33.7596], [-118.1867, 33.7596], [-118.1817, 33.7637], [-118.1633, 33.7621], [-118.1325, 33.7513], [-118.1167, 33.7429], [-118.1159, 33.7396], [-118.105, 33.7379], [-118.1017, 33.7346], [-118.0975, 33.7346], [-118.0967, 33.7387], [-118.0892, 33.7362], [-118.0875, 33.7321], [-118.0946, 33.7342], [-118.0909, 33.7296], [-118.0626, 33.7088], [-118.0325, 33.6779], [-117.9905, 33.6452], [-117.941, 33.6194], [-117.9285, 33.6057], [-117.8743, 33.593], [-117.8606, 33.5823], [-117.8426, 33.5749], [-117.834, 33.5657], [-117.8236, 33.5605], [-117.8209, 33.553], [-117.8097, 33.5516], [-117.8067, 33.5466], [-117.7865, 33.5417], [-117.7618, 33.5142], [-117.7536, 33.5096], [-117.7424, 33.4964], [-117.7379, 33.4853], [-117.7284, 33.482], [-117.7172, 33.4591], [-117.7102, 33.4593], [-117.7079, 33.4626], [-117.6998, 33.46], [-117.6874, 33.4608], [-117.6555, 33.4449], [-117.6166, 33.4117], [-117.6061, 33.3995], [-117.5994, 33.3842], [-117.5791, 33.3784], [-117.5519, 33.3641], [-117.5079, 33.3321], [-117.435, 33.2542], [-117.4059, 33.2121], [-117.3998, 33.209], [-117.3623, 33.1655], [-117.3373, 33.1277], [-117.3324, 33.125], [-117.2988, 33.0359], [-117.2818, 33.0088], [-117.2799, 33.0], [-118.5478, 33.0], [-118.548, 33.0025], [-118.5534, 33.0071], [-118.5596, 33.0075], [-118.5654, 33.0267], [-118.5742, 33.0337], [-118.5867, 33.0296], [-118.5951, 33.0363], [-118.608, 33.0325], [-118.6063, 33.0142], [-118.5967, 33.0146], [-118.5888, 33.01], [-118.5855, 33.0], [-120.0, 33.0], [-120.0, 33.9427], [-119.9694, 33.9426], [-119.9806, 33.9704], [-119.979, 33.9838], [-119.9873, 33.9855], [-120.0, 33.9825], [-120.0, 34.4558]], [[-119.4299, 33.2291], [-119.4605, 33.2571], [-119.4864, 33.2656], [-119.4875, 33.2692], [-119.4993, 33.2676], [-119.5283, 33.2859], [-119.5359, 33.2858], [-119.5401, 33.2817], [-119.5519, 33.2815], [-119.5569, 33.2742], [-119.5616, 33.2726], [-119.5733, 33.2782], [-119.5802, 33.2783], [-119.5747, 33.2664], [-119.5756, 33.2604], [-119.5666, 33.2526], [-119.567, 33.2459], [-119.5469, 33.2314], [-119.5341, 33.2315], [-119.5207, 33.2282], [-119.515, 33.2224], [-119.4996, 33.218], [-119.4846, 33.2182], [-119.4768, 33.2148], [-119.4597, 33.2157], [-119.4517, 33.2189], [-119.4392, 33.2179], [-119.4375, 33.2257], [-119.4299, 33.2291]], [[-119.0494, 33.4652], [-119.0477, 33.4616], [-119.0456, 33.4636], [-119.0482, 33.466], [-119.0494, 33.4652]], [[-119.8291, 33.9466], [-119.8245, 33.9496], [-119.8294, 33.9531], [-119.8321, 33.949], [-119.8291, 33.9466]], [[-119.4024, 34.0034], [-119.3894, 34.0042], [-119.3808, 34.0109], [-119.3842, 34.0125], [-119.3929, 34.0087], [-119.409, 34.0091], [-119.4241, 34.0184], [-119.446, 34.0148], [-119.4274, 34.0083], [-119.4257, 34.0033], [-119.4202, 34.0068], [-119.4102, 34.0068], [-119.4024, 34.0034]], [[-119.3809, 34.0137], [-119.3633, 34.0142], [-119.3574, 34.0177], [-119.3596, 34.0194], [-119.3641, 34.0193], [-119.3809, 34.0137]], [[-119.6926, 33.9723], [-119.659, 33.9881], [-119.5934, 33.9898], [-119.5781, 33.9965], [-119.5576, 33.9981], [-119.5469, 34.0065], [-119.5434, 34.0224], [-119.5281, 34.0269], [-119.5216, 34.0368], [-119.5315, 34.0434], [-119.5562, 34.05], [-119.5639, 34.0576], [-119.576, 34.0523], [-119.5884, 34.0542], [-119.6101, 34.041], [-119.6107, 34.036], [-119.6065, 34.031], [-119.618, 34.0186], [-119.6382, 34.016], [-119.6517, 34.0177], [-119.6544, 34.0211], [-119.669, 34.0184], [-119.6761, 34.0218], [-119.6861, 34.0219], [-119.6915, 34.0302], [-119.7032, 34.0353], [-119.7123, 34.0442], [-119.7268, 34.0485], [-119.7375, 34.0475], [-119.748, 34.0541], [-119.7544, 34.0541], [-119.7598, 34.0601], [-119.7662, 34.0564], [-119.7673, 34.0583], [-119.7984, 34.0575], [-119.8007, 34.0542], [-119.8111, 34.052], [-119.8146, 34.0548], [-119.8186, 34.0537], [-119.8254, 34.0607], [-119.8576, 34.0727], [-119.8655, 34.0717], [-119.8824, 34.076], [-119.8929, 34.0741], [-119.9111, 34.0784], [-119.9193, 34.0784], [-119.9217, 34.0751], [-119.9241, 34.0701], [-119.9212, 34.0612], [-119.931, 34.0599], [-119.926, 34.056], [-119.9159, 34.0576], [-119.8987, 34.0493], [-119.8856, 34.0358], [-119.8775, 34.0319], [-119.8802, 34.0183], [-119.8884, 34.0096], [-119.877, 33.9806], [-119.8665, 33.9789], [-119.8521, 33.968], [-119.8415, 33.9707], [-119.8185, 33.9604], [-119.809, 33.9639], [-119.7959, 33.9631], [-119.7912, 33.9597], [-119.7729, 33.9623], [-119.7602, 33.9596], [-119.7559, 33.963], [-119.7448, 33.964], [-119.7237, 33.9598], [-119.7171, 33.9615], [-119.7081, 33.9691], [-119.7027, 33.9671], [-119.7006, 33.9714], [-119.6926, 33.9723]], [[-118.6171, 33.035], [-118.6171, 33.0341], [-118.6129, 33.0333], [-118.6171, 33.035]], [[-118.5938, 33.0383], [-118.5938, 33.0375], [-118.5904, 33.0383], [-118.5938, 33.0383]], [[-118.5509, 33.4738], [-118.5692, 33.4762], [-118.585, 33.4746], [-118.6071, 33.4791], [-118.6071, 33.4775], [-118.6026, 33.4696], [-118.5959, 33.4671], [-118.5859, 33.4537], [-118.5738, 33.4458], [-118.5754, 33.4391], [-118.5659, 33.4362], [-118.5642, 33.4329], [-118.5376, 33.4337], [-118.5367, 33.4287], [-118.525, 33.4304], [-118.5134, 33.4221], [-118.5129, 33.4275], [-118.5042, 33.4345], [-118.5079, 33.4308], [-118.5066, 33.4245], [-118.4896, 33.4192], [-118.4829, 33.3899], [-118.4762, 33.3833], [-118.4817, 33.3812], [-118.4812, 33.3767], [-118.4871, 33.3734], [-118.4846, 33.3683], [-118.4913, 33.3566], [-118.4829, 33.3417], [-118.4667, 33.3254], [-118.4425, 33.3171], [-118.4208, 33.3171], [-118.4134, 33.3204], [-118.3758, 33.3187], [-118.355, 33.3129], [-118.35, 33.3079], [-118.3309, 33.2996], [-118.3175, 33.3012], [-118.3046, 33.3091], [-118.3038, 33.3208], [-118.3104, 33.3367], [-118.3175, 33.3446], [-118.3263, 33.3458], [-118.3246, 33.3491], [-118.3313, 33.3591], [-118.3534, 33.3746], [-118.3587, 33.3833], [-118.3679, 33.39], [-118.3704, 33.3967], [-118.3671, 33.4067], [-118.3709, 33.4104], [-118.38, 33.4096], [-118.3891, 33.4179], [-118.3967, 33.4162], [-118.4242, 33.4279], [-118.4451, 33.4287], [-118.4634, 33.4412], [-118.4734, 33.4429], [-118.4784, 33.4488], [-118.4983, 33.4421], [-118.5033, 33.4546], [-118.5225, 33.4621], [-118.5234, 33.4662], [-118.53, 33.4679], [-118.5383, 33.4779], [-118.5509, 33.4738]], [[-119.0484, 33.4845], [-119.0419, 33.4661], [-119.033, 33.4654], [-119.0306, 33.4707], [-119.0286, 33.4883], [-119.0315, 33.4893], [-119.0394, 33.4834], [-119.0484, 33.4845]]]], "shore": [[[-119.4375, 33.2257], [-119.4392, 33.2179], [-119.4517, 33.2189], [-119.4597, 33.2157], [-119.4768, 33.2148], [-119.4846, 33.2182], [-119.4996, 33.218], [-119.515, 33.2224], [-119.5207, 33.2282], [-119.5341, 33.2315], [-119.5469, 33.2314], [-119.567, 33.2459], [-119.5666, 33.2526], [-119.5756, 33.2604], [-119.5747, 33.2664], [-119.5802, 33.2783], [-119.5733, 33.2782], [-119.5616, 33.2726], [-119.5569, 33.2742], [-119.5519, 33.2815], [-119.5401, 33.2817], [-119.5359, 33.2858], [-119.5283, 33.2859], [-119.4993, 33.2676], [-119.4875, 33.2692], [-119.4864, 33.2656], [-119.4605, 33.2571], [-119.4299, 33.2291], [-119.4375, 33.2257]], [[-119.0482, 33.466], [-119.0456, 33.4636], [-119.0477, 33.4616], [-119.0494, 33.4652], [-119.0482, 33.466]], [[-119.8321, 33.949], [-119.8294, 33.9531], [-119.8245, 33.9496], [-119.8291, 33.9466], [-119.8321, 33.949]], [[-119.9806, 33.9704], [-119.9694, 33.9426], [-119.9995, 33.9427]], [[-119.9995, 33.9826], [-119.9873, 33.9855], [-119.979, 33.9838], [-119.9806, 33.9704]], [[-119.4102, 34.0068], [-119.4202, 34.0068], [-119.4257, 34.0033], [-119.4274, 34.0083], [-119.446, 34.0148], [-119.4241, 34.0184], [-119.409, 34.0091], [-119.3929, 34.0087], [-119.3842, 34.0125], [-119.3808, 34.0109], [-119.3894, 34.0042], [-119.4024, 34.0034], [-119.4102, 34.0068]], [[-119.3641, 34.0193], [-119.3596, 34.0194], [-119.3574, 34.0177], [-119.3633, 34.0142], [-119.3809, 34.0137], [-119.3641, 34.0193]], [[-119.7006, 33.9714], [-119.7027, 33.9671], [-119.7081, 33.9691], [-119.7171, 33.9615], [-119.7237, 33.9598], [-119.7448, 33.964], [-119.7559, 33.963], [-119.7602, 33.9596], [-119.7729, 33.9623], [-119.7912, 33.9597], [-119.7959, 33.9631], [-119.809, 33.9639], [-119.8185, 33.9604], [-119.8415, 33.9707], [-119.8521, 33.968], [-119.8665, 33.9789], [-119.877, 33.9806], [-119.8884, 34.0096], [-119.8802, 34.0183], [-119.8775, 34.0319], [-119.8856, 34.0358], [-119.8987, 34.0493], [-119.9159, 34.0576], [-119.926, 34.056], [-119.931, 34.0599], [-119.9212, 34.0612], [-119.9241, 34.0701], [-119.9217, 34.0751], [-119.9193, 34.0784], [-119.9111, 34.0784], [-119.8929, 34.0741], [-119.8824, 34.076], [-119.8655, 34.0717], [-119.8576, 34.0727], [-119.8254, 34.0607], [-119.8186, 34.0537], [-119.8146, 34.0548], [-119.8111, 34.052], [-119.8007, 34.0542], [-119.7984, 34.0575], [-119.7673, 34.0583], [-119.7662, 34.0564], [-119.7598, 34.0601], [-119.7544, 34.0541], [-119.748, 34.0541], [-119.7375, 34.0475], [-119.7268, 34.0485], [-119.7123, 34.0442], [-119.7032, 34.0353], [-119.6915, 34.0302], [-119.6861, 34.0219], [-119.6761, 34.0218], [-119.669, 34.0184], [-119.6544, 34.0211], [-119.6517, 34.0177], [-119.6382, 34.016], [-119.618, 34.0186], [-119.6065, 34.031], [-119.6107, 34.036], [-119.6101, 34.041], [-119.5884, 34.0542], [-119.576, 34.0523], [-119.5639, 34.0576], [-119.5562, 34.05], [-119.5315, 34.0434], [-119.5216, 34.0368], [-119.5281, 34.0269], [-119.5434, 34.0224], [-119.5469, 34.0065], [-119.5576, 33.9981], [-119.5781, 33.9965], [-119.5934, 33.9898], [-119.659, 33.9881], [-119.6926, 33.9723], [-119.7006, 33.9714]], [[-118.5888, 33.01], [-118.5967, 33.0146], [-118.6063, 33.0142], [-118.608, 33.0325], [-118.5951, 33.0363], [-118.5867, 33.0296], [-118.5742, 33.0337], [-118.5654, 33.0267], [-118.5596, 33.0075], [-118.5534, 33.0071], [-118.548, 33.0025], [-118.5478, 33.0005]], [[-118.5856, 33.0005], [-118.5888, 33.01]], [[-118.6129, 33.0333], [-118.6171, 33.0341], [-118.6171, 33.035], [-118.6129, 33.0333]], [[-118.5904, 33.0383], [-118.5938, 33.0375], [-118.5938, 33.0383], [-118.5904, 33.0383]], [[-118.5383, 33.4779], [-118.53, 33.4679], [-118.5234, 33.4662], [-118.5225, 33.4621], [-118.5033, 33.4546], [-118.4983, 33.4421], [-118.4784, 33.4488], [-118.4734, 33.4429], [-118.4634, 33.4412], [-118.4451, 33.4287], [-118.4242, 33.4279], [-118.3967, 33.4162], [-118.3891, 33.4179], [-118.38, 33.4096], [-118.3709, 33.4104], [-118.3671, 33.4067], [-118.3704, 33.3967], [-118.3679, 33.39], [-118.3587, 33.3833], [-118.3534, 33.3746], [-118.3313, 33.3591], [-118.3246, 33.3491], [-118.3263, 33.3458], [-118.3175, 33.3446], [-118.3104, 33.3367], [-118.3038, 33.3208], [-118.3046, 33.3091], [-118.3175, 33.3012], [-118.3309, 33.2996], [-118.35, 33.3079], [-118.355, 33.3129], [-118.3758, 33.3187], [-118.4134, 33.3204], [-118.4208, 33.3171], [-118.4425, 33.3171], [-118.4667, 33.3254], [-118.4829, 33.3417], [-118.4913, 33.3566], [-118.4846, 33.3683], [-118.4871, 33.3734], [-118.4812, 33.3767], [-118.4817, 33.3812], [-118.4762, 33.3833], [-118.4829, 33.3899], [-118.4896, 33.4192], [-118.5066, 33.4245], [-118.5079, 33.4308], [-118.5042, 33.4345], [-118.5129, 33.4275], [-118.5134, 33.4221], [-118.525, 33.4304], [-118.5367, 33.4287], [-118.5376, 33.4337], [-118.5642, 33.4329], [-118.5659, 33.4362], [-118.5754, 33.4391], [-118.5738, 33.4458], [-118.5859, 33.4537], [-118.5959, 33.4671], [-118.6026, 33.4696], [-118.6071, 33.4775], [-118.6071, 33.4791], [-118.585, 33.4746], [-118.5692, 33.4762], [-118.5509, 33.4738], [-118.5383, 33.4779]], [[-119.0394, 33.4834], [-119.0315, 33.4893], [-119.0286, 33.4883], [-119.0306, 33.4707], [-119.033, 33.4654], [-119.0419, 33.4661], [-119.0484, 33.4845], [-119.0394, 33.4834]], [[-117.2818, 33.0088], [-117.2988, 33.0359], [-117.3324, 33.125], [-117.3373, 33.1277], [-117.3623, 33.1655], [-117.3998, 33.209], [-117.4059, 33.2121], [-117.435, 33.2542], [-117.5079, 33.3321], [-117.5519, 33.3641], [-117.5791, 33.3784], [-117.5994, 33.3842], [-117.6061, 33.3995], [-117.6166, 33.4117], [-117.6555, 33.4449], [-117.6874, 33.4608], [-117.6998, 33.46], [-117.7079, 33.4626], [-117.7102, 33.4593], [-117.7172, 33.4591], [-117.7284, 33.482], [-117.7379, 33.4853], [-117.7424, 33.4964], [-117.7536, 33.5096], [-117.7618, 33.5142], [-117.7865, 33.5417], [-117.8067, 33.5466], [-117.8097, 33.5516], [-117.8209, 33.553], [-117.8236, 33.5605], [-117.834, 33.5657], [-117.8426, 33.5749], [-117.8606, 33.5823], [-117.8743, 33.593], [-117.9285, 33.6057], [-117.941, 33.6194], [-117.9905, 33.6452], [-118.0325, 33.6779], [-118.0626, 33.7088], [-118.0909, 33.7296], [-118.0946, 33.7342], [-118.0875, 33.7321], [-118.0892, 33.7362], [-118.0967, 33.7387], [-118.0975, 33.7346], [-118.1017, 33.7346], [-118.105, 33.7379], [-118.1159, 33.7396], [-118.1167, 33.7429], [-118.1325, 33.7513], [-118.1633, 33.7621], [-118.1817, 33.7637], [-118.1867, 33.7596], [-118.1909, 33.7596], [-118.1916, 33.7621], [-118.1975, 33.7596], [-118.2067, 33.7654], [-118.2025, 33.7588], [-118.1871, 33.7534], [-118.1896, 33.7499], [-118.1858, 33.7388], [-118.205, 33.7379], [-118.2042, 33.7404], [-118.1946, 33.7425], [-118.1992, 33.7504], [-118.2009, 33.7446], [-118.2071, 33.745], [-118.2075, 33.7521], [-118.2121, 33.7492], [-118.2067, 33.7404], [-118.2142, 33.7446], [-118.2154, 33.7509], [-118.2088, 33.7558], [-118.2088, 33.7592], [-118.2109, 33.7604], [-118.2142, 33.7571], [-118.215, 33.7621], [-118.2217, 33.7521], [-118.2276, 33.7554], [-118.2437, 33.75], [-118.2417, 33.7446], [-118.2301, 33.7429], [-118.2226, 33.7454], [-118.2226, 33.7429], [-118.2308, 33.7396], [-118.2392, 33.7412], [-118.2446, 33.7441], [-118.2475, 33.7512], [-118.2538, 33.7467], [-118.2625, 33.7312], [-118.2654, 33.7317], [-118.2675, 33.7379], [-118.2688, 33.7325], [-118.2646, 33.7233], [-118.2683, 33.7221], [-118.2763, 33.7358], [-118.2692, 33.7529], [-118.2484, 33.7654], [-118.23, 33.7696], [-118.2242, 33.7696], [-118.2217, 33.7663], [-118.213, 33.7717], [-118.2208, 33.7696], [-118.2225, 33.7729], [-118.2492, 33.7654], [-118.2542, 33.7671], [-118.2592, 33.7629], [-118.2634, 33.7662], [-118.2613, 33.76], [-118.2675, 33.7546], [-118.27, 33.7596], [-118.2709, 33.7546], [-118.2754, 33.7558], [-118.2733, 33.7679], [-118.2779, 33.7667], [-118.2784, 33.7579], [-118.2879, 33.755], [-118.28, 33.7562], [-118.273, 33.7525], [-118.2771, 33.7491], [-118.2788, 33.7375], [-118.2704, 33.7217], [-118.2746, 33.7208], [-118.2729, 33.715], [-118.2759, 33.7137], [-118.2826, 33.7246], [-118.2813, 33.7183], [-118.2854, 33.7141], [-118.2813, 33.71], [-118.2892, 33.7054], [-118.2958, 33.7054], [-118.3009, 33.7104], [-118.32, 33.7146], [-118.3242, 33.7188], [-118.3526, 33.7279], [-118.3567, 33.7346], [-118.3642, 33.7387], [-118.3759, 33.7371], [-118.3809, 33.7429], [-118.3875, 33.7429], [-118.4, 33.737], [-118.4059, 33.7421], [-118.4133, 33.7421], [-118.4163, 33.7541], [-118.4296, 33.7758], [-118.4259, 33.7837], [-118.4105, 33.7925], [-118.4075, 33.8013], [-118.3955, 33.8067], [-118.3929, 33.8408], [-118.4004, 33.8475], [-118.4129, 33.8842], [-118.4571, 33.9617], [-118.4475, 33.9679], [-118.4429, 33.9767], [-118.4462, 33.9775], [-118.4458, 33.9821], [-118.4542, 33.9837], [-118.4496, 33.9825], [-118.4529, 33.98], [-118.4488, 33.9783], [-118.4521, 33.9775], [-118.4488, 33.9733], [-118.4529, 33.9725], [-118.4492, 33.9721], [-118.4488, 33.9691], [-118.4584, 33.9646], [-118.4771, 33.9858], [-118.4788, 33.9916], [-118.4863, 33.995], [-118.4868, 34.0], [-118.4943, 34.0064], [-118.4993, 34.0067], [-118.5014, 34.0118], [-118.5237, 34.0287], [-118.5346, 34.0338], [-118.5454, 34.0374], [-118.5736, 34.0399], [-118.586, 34.0367], [-118.6009, 34.039], [-118.6116, 34.0355], [-118.6732, 34.0381], [-118.6831, 34.0306], [-118.6996, 34.0314], [-118.7098, 34.0288], [-118.7428, 34.0332], [-118.7573, 34.0257], [-118.7864, 34.0206], [-118.7943, 34.0086], [-118.8039, 34.0057], [-118.8079, 34.0002], [-118.8513, 34.0331], [-118.8778, 34.0382], [-118.9181, 34.0406], [-118.9273, 34.0447], [-118.9405, 34.0422], [-118.9564, 34.0464], [-118.98, 34.0588], [-119.0028, 34.0659], [-119.0099, 34.0651], [-119.0382, 34.0816], [-119.0636, 34.0841], [-119.0901, 34.0976], [-119.099, 34.0983], [-119.1093, 34.0932], [-119.1331, 34.0992], [-119.1956, 34.1416], [-119.2158, 34.1442], [-119.223, 34.1497], [-119.2357, 34.1675], [-119.2649, 34.2232], [-119.2707, 34.2459], [-119.2673, 34.2473], [-119.265, 34.2402], [-119.2597, 34.2445], [-119.2678, 34.251], [-119.2722, 34.2512], [-119.2764, 34.2616], [-119.2887, 34.2732], [-119.3051, 34.2726], [-119.3184, 34.2776], [-119.3224, 34.2826], [-119.341, 34.2901], [-119.3501, 34.3024], [-119.3727, 34.3193], [-119.3923, 34.3176], [-119.4314, 34.3541], [-119.4445, 34.3544], [-119.459, 34.3717], [-119.4723, 34.3752], [-119.4795, 34.372], [-119.4904, 34.3818], [-119.516, 34.3861], [-119.5283, 34.3934], [-119.5385, 34.3952], [-119.5659, 34.4142], [-119.5799, 34.4116], [-119.5977, 34.4184], [-119.6153, 34.4201], [-119.6355, 34.415], [-119.6734, 34.4151], [-119.6879, 34.4116], [-119.6928, 34.4073], [-119.6923, 34.4027], [-119.6994, 34.4008], [-119.705, 34.3952], [-119.7138, 34.3941], [-119.728, 34.3941], [-119.7443, 34.4017], [-119.7963, 34.4167], [-119.8383, 34.4143], [-119.8454, 34.4033], [-119.8639, 34.4085], [-119.881, 34.4066], [-119.8893, 34.4166], [-119.921, 34.4316], [-119.9297, 34.4348], [-119.9579, 34.4357], [-119.9809, 34.4482], [-119.9909, 34.4491], [-119.9995, 34.4554]], [[-117.28, 33.0005], [-117.2818, 33.0088]]]}, "key": ""},LIVE=false,HAVE=["brass.jpg", "cartouche.png", "corner.png", "painted.jpg", "parchment.jpg", "rose.png", "ruby.png", "seal-C.png", "seal-E.png", "seal-O.png", "seal-Q.png", "seal-S.png", "seal.png", "serpent.png", "ship.png", "wheel-brass.png"],ART='car/carta/';
+var INK='#3b2614',RED='#9b2a1c',SEPIA='#6b4a2a',GOLD='#b8892b',GRN='#3f6b3a',PAPER='#ecdcb8';
+var W,H,Z,C=[0,0],ship=[-118.395,34.142],gps=false,RQ=0;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+function has(f){return HAVE.indexOf(f)>=0;}
+function wx(lon){return (lon+180)/360*256;}
+function wy(lat){var s=Math.sin(lat*Math.PI/180);return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256;}
+function P(lon,lat){var k=Math.pow(2,Z);return [(wx(lon)-C[0])*k+W/2,(wy(lat)-C[1])*k+H/2];}
+function f1(n){return Math.round(n*10)/10;}
+function path(pts,close){return pts.map(function(p,i){var q=P(p[0],p[1]);return (i?'L':'M')+f1(q[0])+' '+f1(q[1]);}).join(' ')+(close?'Z':'');}
+var ROOMS=D.rooms.map(function(r,i){var v=r.v.replace(/^the\s+/i,'');return {i:i,v:r.v,a:r.a,t:r.t,lat:r.ll[0],lng:r.ll[1],w:r.w,pk:r.pk,sm:r.sm,L:(v.charAt(0)||'•').toUpperCase()};});
+var DEST=ROOMS[0];
+
+/* ---------- the land, drawn by hand (chart version) ---------- */
+var COAST=[[-118.95,34.04],[-118.81,34.005],[-118.74,34.03],[-118.68,34.035],[-118.60,34.04],[-118.53,34.04],[-118.50,34.012],[-118.475,33.99],[-118.455,33.975],[-118.445,33.955],[-118.43,33.925],[-118.415,33.89],[-118.40,33.86],[-118.392,33.84],[-118.39,33.815],[-118.41,33.79],[-118.40,33.76],[-118.36,33.74],[-118.31,33.71],[-118.29,33.705],[-118.27,33.72],[-118.245,33.73],[-118.22,33.745],[-118.19,33.76],[-118.16,33.762],[-118.12,33.75],[-118.08,33.735],[-118.03,33.70],[-117.95,33.64],[-117.88,33.60]];
+var SEA=COAST.concat([[-117.6,33.4],[-117.6,33.0],[-119.6,33.0],[-119.6,34.04]]);
+var FW={'101':[[-118.62,34.17],[-118.45,34.157],[-118.37,34.142],[-118.335,34.11],[-118.30,34.085],[-118.255,34.065],[-118.22,34.055]],
+ '405':[[-118.47,34.30],[-118.475,34.16],[-118.448,34.075],[-118.41,34.01],[-118.375,33.94],[-118.335,33.88],[-118.25,33.84],[-118.12,33.79],[-118.03,33.75]],
+ '10':[[-118.49,34.015],[-118.40,34.03],[-118.33,34.034],[-118.27,34.035],[-118.235,34.04],[-118.10,34.06],[-117.95,34.07]],
+ '110':[[-118.15,34.14],[-118.23,34.075],[-118.27,34.03],[-118.28,33.95],[-118.282,33.87],[-118.288,33.77],[-118.29,33.735]],
+ '5':[[-118.50,34.38],[-118.33,34.22],[-118.27,34.13],[-118.225,34.065],[-118.17,34.02],[-118.06,33.93],[-117.95,33.85]],
+ '105':[[-118.40,33.93],[-118.30,33.925],[-118.18,33.915],[-118.09,33.905]],
+ '710':[[-118.17,34.03],[-118.165,33.95],[-118.19,33.85],[-118.205,33.77]]};
+var HILLS=[[-118.80,-118.52,34.09,14,22],[-118.40,-118.29,34.125,7,18],[-118.36,-118.30,33.765,4,14],[-118.62,-118.45,34.30,9,20]];
+var NAMES=[[-118.79,34.025,'Malibu',RED,-8,26],[-118.535,34.005,'S. Monica',INK,-30,26],[-118.47,33.95,'Venice',RED,-62,24],[-118.418,33.90,'Manhattan',INK,-70,24],
+ [-118.405,33.80,'Redondo',RED,-80,24],[-118.36,33.725,'Palos Verdes',INK,-20,24],[-118.29,33.735,'S. Pedro',RED,-10,24],[-118.17,33.78,'Long Beach',INK,0,26],
+ [-118.39,34.16,'Studio City',SEPIA,0,22],[-118.47,34.065,'Westwood',SEPIA,0,22],[-118.262,34.012,'Downtown',SEPIA,0,24],[-118.355,34.112,'Hollywood',SEPIA,0,26],
+ [-118.21,34.15,'Pasadena',SEPIA,0,22],[-118.57,34.39,'Stevenson Ranch',SEPIA,0,20],[-118.47,34.20,'Van Nuys',SEPIA,0,20],[-118.98,33.96,'Mare Pacificum',SEPIA,-6,46]];
+
+function hills(h){var o='',n=h[3];for(var i=0;i<n;i++){var lo=h[0]+(h[1]-h[0])*i/(n-1),la=h[2]+Math.sin(i*1.7)*.012,p=P(lo,la),s=h[4]*(.8+.4*Math.abs(Math.sin(i*2.3)));
+ o+='<path d="M'+f1(p[0]-s)+' '+f1(p[1])+' Q'+f1(p[0]-s*.3)+' '+f1(p[1]-s*1.2)+' '+f1(p[0])+' '+f1(p[1]-s*1.1)+' Q'+f1(p[0]+s*.4)+' '+f1(p[1]-s*1.1)+' '+f1(p[0]+s)+' '+f1(p[1])+'" fill="#e3cfa2" stroke="'+INK+'" stroke-width="1.4"/>'
+  +'<path d="M'+f1(p[0]+s*.1)+' '+f1(p[1]-s*.9)+' Q'+f1(p[0]+s*.5)+' '+f1(p[1]-s*.5)+' '+f1(p[0]+s*.75)+' '+f1(p[1]-s*.05)+'" fill="none" stroke="'+INK+'" stroke-width=".8" opacity=".6"/>';}return o;}
+/* the real shoreline (GSHHS) when it's there; the hand-plotted one otherwise */
+var SHORE=D.coast?D.coast.shore:[COAST],SEAS=D.coast?D.coast.sea:[[SEA]];
+function sea(){var k=Math.pow(2,Z-11),d=SEAS.map(function(p){return p.map(function(r){return path(r,1);}).join(' ');}).join(' ');   /* islands are holes */
+ var o='<clipPath id="seaC"><path d="'+d+'" clip-rule="evenodd"/></clipPath><path d="'+d+'" fill-rule="evenodd" fill="#d9cfa8" opacity=".55"/><g clip-path="url(#seaC)">';
+ SHORE.forEach(function(l){var d=path(l);for(var j=1;j<6;j++)o+='<path d="'+d+'" transform="translate('+f1(-j*5*k)+' '+f1(j*4*k)+')" fill="none" stroke="'+SEPIA+'" stroke-opacity="'+(.32-j*.05)+'"/>';});
+ o+='</g>';SHORE.forEach(function(l){o+='<path d="'+path(l)+'" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round" filter="url(#rough)"/>';});
+ return o;}
+function roads(){var o='';Object.keys(FW).forEach(function(n){var d=path(FW[n]);o+='<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="'+d+'" fill="none" stroke="#efdcb0" stroke-width="3.4" stroke-linecap="round"/>';});return o;}
+function shields(){var o='';Object.keys(FW).forEach(function(n){var m=FW[n][Math.floor(FW[n].length/2)],p=P(m[0],m[1]);
+  o+='<g transform="translate('+f1(p[0])+' '+f1(p[1])+')"><path d="M-17 -15 h34 v14 q0 14 -17 20 q-17 -6 -17 -20z" fill="#efdcb0" stroke="'+INK+'" stroke-width="1.6"/><text y="2" font-family="IS" font-size="16" text-anchor="middle" fill="'+INK+'">'+n+'</text></g>';});return o;}
+/* Mo's painted chart, pinned to the plate's frame so the seals still land true */
+var PLATE=[-118.90,33.65,-117.95,34.45],PAINT=['painted.jpg','painted.webp','painted.png'].filter(has)[0];
+function painted(){var a=P(PLATE[0],PLATE[3]),b=P(PLATE[2],PLATE[1]),x=f1(a[0]),y=f1(a[1]),w=f1(b[0]-a[0]),h=f1(b[1]-a[1]);
+ /* the painting's edges melt into the parchment instead of ending in a seam */
+ return '<linearGradient id="pfx" gradientUnits="userSpaceOnUse" x1="'+x+'" y1="0" x2="'+f1(b[0])+'" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+  +'<linearGradient id="pfy" gradientUnits="userSpaceOnUse" x1="0" y1="'+y+'" x2="0" y2="'+f1(b[1])+'"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+  +'<mask id="pmx" maskUnits="userSpaceOnUse" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#pfx)"/></mask>'
+  +'<mask id="pmy" maskUnits="userSpaceOnUse" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#pfy)"/></mask>'
+  +'<g mask="url(#pmy)"><g mask="url(#pmx)"><image href="'+ART+PAINT+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/></g></g>';}
+function land(){return (PAINT?painted():sea()+HILLS.map(hills).join('')+roads())+shields();}
+function sealBoxes(){return ROOMS.map(function(r){var p=P(r.lng,r.lat);return [p[0]-34,p[1]-34,68,68];});}
+function names(){var sb=sealBoxes().concat([roseBox(),block('clino'),block('thermo')]);return NAMES.map(function(n){var p=P(n[0],n[1]),bx=[p[0]-6,p[1]-n[5],n[2].length*n[5]*.42+12,n[5]*1.3];if(p[0]<30||p[0]+bx[2]>W-30||(n[4]===0&&sb.some(function(t){return hit(t,bx);})))return '';return '<text x="'+f1(p[0])+'" y="'+f1(p[1])+'" font-family="IS" font-style="italic" font-size="'+n[5]+'" fill="'+n[3]+'" transform="rotate('+n[4]+' '+f1(p[0])+' '+f1(p[1])+')" paint-order="stroke" stroke="'+(LIVE?'#efe2c2':'none')+'" stroke-width="4">'+n[2]+'</text>';}).join('');}
+
+/* ---------- the portolan dress: rhumb lines and roses ---------- */
+function rhumbs(c,op){var o='';for(var j=0;j<32;j++){var a=j/32*2*Math.PI,col=j%8===0?INK:j%4===0?RED:GRN;
+ o+='<line x1="'+f1(c[0])+'" y1="'+f1(c[1])+'" x2="'+f1(c[0]+4000*Math.cos(a))+'" y2="'+f1(c[1]+4000*Math.sin(a))+'" stroke="'+col+'" stroke-opacity="'+(j%8===0?.28:.18)*op+'" stroke-width="'+(j%8===0?1.2:.8)+'"/>';}return o;}
+function rose(c,R){if(has('rose.png'))return '<image href="'+ART+'rose.png" x="'+f1(c[0]-R-16)+'" y="'+f1(c[1]-R-16)+'" width="'+(2*R+32)+'" height="'+(2*R+32)+'"/>';
+ var o='<circle cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" r="'+(R+16)+'" fill="#efe1bd" stroke="'+INK+'" stroke-width="2"/><circle cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" r="'+(R+8)+'" fill="none" stroke="'+GOLD+'" stroke-width="3"/>';
+ for(var j=0;j<32;j+=2){var a=j/32*2*Math.PI-Math.PI/2,len=j%8===0?R:j%4===0?R*.68:R*.5,w=j%8===0?R*.13:R*.08,t=[c[0]+len*Math.cos(a),c[1]+len*Math.sin(a)],l=[c[0]+w*Math.cos(a-Math.PI/2),c[1]+w*Math.sin(a-Math.PI/2)],r=[c[0]+w*Math.cos(a+Math.PI/2),c[1]+w*Math.sin(a+Math.PI/2)];
+  var dk=j%8===0?INK:j%4===0?RED:GRN;o+='<path d="M'+f1(c[0])+' '+f1(c[1])+' L'+f1(l[0])+' '+f1(l[1])+' L'+f1(t[0])+' '+f1(t[1])+'Z" fill="'+dk+'"/><path d="M'+f1(c[0])+' '+f1(c[1])+' L'+f1(r[0])+' '+f1(r[1])+' L'+f1(t[0])+' '+f1(t[1])+'Z" fill="#f4ead2" stroke="'+dk+'"/>';}
+ var n=[c[0],c[1]-R-30];o+='<path d="M'+f1(n[0])+' '+f1(n[1]-26)+' c-6 10 -6 17 0 24 c6 -7 6 -14 0 -24z M'+f1(n[0]-5)+' '+f1(n[1]-4)+' c-12 -2 -17 -12 -10 -19 c2 7 7 11 10 12z M'+f1(n[0]+5)+' '+f1(n[1]-4)+' c12 -2 17 -12 10 -19 c-2 7 -7 11 -10 12z M'+f1(n[0]-9)+' '+f1(n[1])+' h18 v4 h-18z" fill="'+RED+'"/>';
+ return o+'<circle cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" r="'+f1(R*.1)+'" fill="url(#brass)" stroke="'+INK+'"/>';}
+
+/* ---------- the clockwork: Mo's rose is the dial; gears cut from his engraved brass turn behind it ---------- */
+var GEARS=[],HANDS=null;
+function gearPath(N,r){var m=2*r/N,ra=r+m,rd=r-1.25*m,o='',st=2*Math.PI/N;
+ for(var i=0;i<N;i++){var a=i*st,pts=[[rd,a-st*.5],[rd,a-st*.3],[ra,a-st*.14],[ra,a+st*.14],[rd,a+st*.3],[rd,a+st*.5]];
+  pts.forEach(function(q,j){o+=(i===0&&j===0?'M':'L')+f1(q[0]*Math.cos(q[1]))+' '+f1(q[0]*Math.sin(q[1]));});}
+ o+='Z';var ri=r-2.7*m,rh=Math.max(m*2.2,r*.26),sp=N>30?6:5,w=r>60?.16:.24;     /* windows between the spokes */
+ if(ri>rh+6)for(var k=0;k<sp;k++){var a1=k/sp*2*Math.PI+w,a2=(k+1)/sp*2*Math.PI-w,b1=a1+w*.35,b2=a2-w*.35;
+  o+='M'+f1(ri*Math.cos(a1))+' '+f1(ri*Math.sin(a1))+'A'+f1(ri)+' '+f1(ri)+' 0 0 1 '+f1(ri*Math.cos(a2))+' '+f1(ri*Math.sin(a2))
+   +'L'+f1(rh*Math.cos(b2))+' '+f1(rh*Math.sin(b2))+'A'+f1(rh)+' '+f1(rh)+' 0 0 0 '+f1(rh*Math.cos(b1))+' '+f1(rh*Math.sin(b1))+'Z';}
+ return o;}
+function jewel(r){return has('ruby.png')?'<image href="'+ART+'ruby.png" x="'+f1(-r)+'" y="'+f1(-r)+'" width="'+f1(2*r)+'" height="'+f1(2*r)+'"/>':'<circle r="'+f1(r*.55)+'" fill="url(#lapis)" stroke="#d9b45a" stroke-width="1.5"/>';}
+function gear(g){var d=gearPath(g.N,g.r),jr=Math.max(9,g.r*.16),ra=g.r+2*g.r/g.N;
+ if(has('wheel-brass.png'))return '<g transform="translate('+f1(g.x)+' '+f1(g.y)+')"><clipPath id="c'+g.id+'"><path class="rot" d="'+d+'" clip-rule="evenodd"/></clipPath>'
+  +'<image href="'+ART+'wheel-brass.png" x="'+f1(-ra)+'" y="'+f1(-ra)+'" width="'+f1(2*ra)+'" height="'+f1(2*ra)+'" clip-path="url(#c'+g.id+')"/>'
+  +'<g id="'+g.id+'" class="rot"><path d="'+d+'" fill-rule="evenodd" fill="url(#gshade)" stroke="#5a3d0c" stroke-width=".9"/>'+jewel(jr)+'</g></g>';
+ return '<g transform="translate('+f1(g.x)+' '+f1(g.y)+')"><g id="'+g.id+'" class="rot"><path d="'+d+'" fill-rule="evenodd" fill="'+(has('brass.jpg')?'url(#brassP)':'url(#brass)')+'"/>'
+  +'<path d="'+d+'" fill-rule="evenodd" fill="url(#gshade)" stroke="#4a300a" stroke-width="1"/><circle r="'+f1(g.r*.2)+'" fill="url(#brass)" stroke="#4a300a"/>'+jewel(jr)+'</g></g>';}
+function clockwork(hub,RR){var r0=RR+34,m=2*r0/60;GEARS=[{id:'g0',N:60,r:r0,x:hub[0],y:hub[1],p:-1}];
+ [[0,24,-75],[1,40,-100],[0,18,-15]].forEach(function(c,i){var A=GEARS[c[0]],r=m*c[1]/2,th=c[2]*Math.PI/180,dd=A.r+r;
+  GEARS.push({id:'g'+(i+1),N:c[1],r:r,x:A.x+dd*Math.cos(th),y:A.y+dd*Math.sin(th),p:c[0],th:c[2]});});
+ return '<g filter="url(#gdrop)">'+GEARS.map(gear).join('')+'</g>';}
+function hands(hub,RR){var o='<g id="hands" filter="url(#gdrop)">';
+ function hand(id,len,w,col,tail){return '<g id="'+id+'" transform="translate('+f1(hub[0])+' '+f1(hub[1])+')"><path d="M'+(-w)+' '+tail+' L'+(-w*.55)+' '+(-len*.72)+' L0 '+(-len)+' L'+(w*.55)+' '+(-len*.72)+' L'+w+' '+tail+'Z" fill="'+col+'" stroke="#3b2614" stroke-width="1"/></g>';}
+ o+=hand('hh',RR*.52,7,'url(#brass)',14)+hand('hm',RR*.8,5,'url(#brass)',18)
+  +'<g id="hs" transform="translate('+f1(hub[0])+' '+f1(hub[1])+')"><line y1="'+f1(RR*.22)+'" y2="'+f1(-RR*.92)+'" stroke="#9b2a1c" stroke-width="2.2"/><circle cy="'+f1(RR*.2)+'" r="6" fill="#9b2a1c"/></g>'
+  +'<g transform="translate('+f1(hub[0])+' '+f1(hub[1])+')">'+jewel(13)+'</g></g>';
+ return o;}
+function laNow(){var d=new Date(),p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d),v={};
+ p.forEach(function(x){v[x.type]=+x.value;});return v.hour*3600+v.minute*60+v.second+d.getMilliseconds()/1000;}
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,lastT=-1;
+function tick(){requestAnimationFrame(tick);var t=laNow();if(RM)t=Math.floor(t);if(t===lastT)return;lastT=t;
+ var ang=[t*6];   /* the big wheel turns once a minute, the others by their tooth counts */
+ for(var i=1;i<GEARS.length;i++){var g=GEARS[i],A=GEARS[g.p];ang[i]=-(A.N/g.N)*(ang[g.p]-g.th)+(g.th+180)+180/g.N;}
+ GEARS.forEach(function(g,i){var e=document.getElementById(g.id);if(!e)return;var r='rotate('+(ang[i]%360).toFixed(2)+')';e.setAttribute('transform',r);
+  var c=document.getElementById('c'+g.id);if(c)c.firstChild.setAttribute('transform',r);});
+ var h=$('hh'),mn=$('hm'),sc=$('hs');if(!h)return;var tr=function(e,a){e.setAttribute('transform',e.getAttribute('transform').replace(/ rotate\([^)]*\)/,'')+' rotate('+a.toFixed(2)+')');};
+ tr(h,(t/120)%360);tr(mn,(t/10)%360);tr(sc,(RM?Math.floor(t):t)*6%360);}
+
+/* ---------- the road instruments: Galilean thermometer, pendulum clinometer, the road behind ---------- */
+var MG='<linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#7a5a17"/><stop offset=".5" stop-color="#f3d991"/><stop offset="1" stop-color="#7a5a17"/></linearGradient>';
+function thermo(t){var base=t==null?66:Math.round(t/3)*3,b=[['#c43c2e',-6],['#e0902f',-3],['#3e7d5a',0],['#2f5e9e',3],['#7a3e8e',6]],sunk=0,fl=0,o='';
+ b.forEach(function(x){var r=base+x[1],down=t!=null&&r<=t,cy=down?(232-(sunk++)*30):(42+(fl++)*26);   /* bulbs rated at or below the air sink; the rest float */
+  o+='<g><line x1="50" y1="'+(cy+15)+'" x2="50" y2="'+(cy+24)+'" stroke="#8a6a2a" stroke-width="1.5"/><circle cx="50" cy="'+cy+'" r="14" fill="'+x[0]+'" opacity=".85"/><circle cx="45" cy="'+(cy-5)+'" r="4" fill="#fff" opacity=".55"/>'
+   +'<path d="M40 '+(cy+24)+' h20 l-3 9 h-14z" fill="url(#mg)" stroke="#6a4c10" stroke-width=".8"/><text x="50" y="'+(cy+31.5)+'" font-family="IS" font-size="8" text-anchor="middle" fill="#3b2614">'+r+'°</text></g>';});
+ return '<svg width="88" height="264" viewBox="0 0 100 300" role="img" aria-label="'+(t==null?'Outside temperature not read yet':t+' degrees outside')+'"><defs>'+MG+'<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>'
+  +'<rect x="22" y="22" width="56" height="246" rx="26" fill="#dfe9e4" opacity=".35" stroke="#8a7650" stroke-width="1.2"/>'+o+'<rect x="22" y="22" width="56" height="246" rx="26" fill="url(#glass)"/>'
+  +'<path d="M18 22 q32 -20 64 0 v8 h-64z" fill="url(#mg)" stroke="#5a3d0c"/><circle cx="50" cy="8" r="5" fill="url(#mg)" stroke="#5a3d0c"/><path d="M14 268 h72 l-6 14 h-60z" fill="url(#mg)" stroke="#5a3d0c"/><rect x="8" y="282" width="84" height="8" rx="3" fill="url(#mg)" stroke="#5a3d0c"/></svg>';}
+function clino(g){var ang=Math.max(-10,Math.min(10,g||0))*4,o='<svg viewBox="0 0 230 168" role="img" aria-label="Clinometer"><defs>'+MG+'<radialGradient id="cf" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#f7eed6"/><stop offset="1" stop-color="#e6d5ab"/></radialGradient></defs>'
+  +'<rect x="95" y="0" width="40" height="10" rx="3" fill="url(#mg)" stroke="#5a3d0c"/><rect x="111" y="8" width="8" height="18" fill="url(#mg)" stroke="#5a3d0c"/>'   /* the bracket on the frame */
+  +'<path d="M15 30 A100 100 0 0 0 215 30 Z" fill="url(#cf)" stroke="url(#mg)" stroke-width="9"/><path d="M15 30 A100 100 0 0 0 215 30" fill="none" stroke="#5a3d0c"/>';
+ for(var t=-10;t<=10;t++){var a=(90+t*4)*Math.PI/180,big=t%5===0,r1=big?72:80;   /* the dial hangs: ticks on the lower arc, upright print */
+  o+='<line x1="'+f1(115-r1*Math.cos(a))+'" y1="'+f1(30+r1*Math.sin(a))+'" x2="'+f1(115-88*Math.cos(a))+'" y2="'+f1(30+88*Math.sin(a))+'" stroke="'+INK+'" stroke-width="'+(big?1.6:.8)+'"/>';
+  if(big&&t)o+='<text x="'+f1(115-58*Math.cos(a))+'" y="'+f1(34+58*Math.sin(a))+'" font-family="IS" font-size="12" text-anchor="middle" fill="'+INK+'">'+Math.abs(t)+'%</text>';}
+ return o+'<text x="34" y="52" font-family="IS" font-style="italic" font-size="12" fill="'+INK+'">down</text><text x="196" y="52" font-family="IS" font-style="italic" font-size="12" text-anchor="end" fill="'+RED+'">up</text>'
+  +'<g transform="rotate('+(-ang)+' 115 30)"><line x1="115" y1="30" x2="115" y2="118" stroke="'+RED+'" stroke-width="2.2"/><path d="M115 124 l-5 -10 h10z" fill="'+RED+'"/><circle cx="115" cy="56" r="7" fill="url(#mg)" stroke="#5a3d0c"/></g>'
+  +'<circle cx="115" cy="30" r="9" fill="url(#mg)" stroke="#5a3d0c"/><circle cx="115" cy="30" r="3.5" fill="#8b1d2c"/></svg>';}
+function behind(){var pr=terProfile(40);if(!pr)return '<div class="i" style="font-size:13px">'+(gps?'the road behind draws as you drive':'tap ⌖ to read the road under you')+'</div>';
+ var P=pr.ft,W=230,H=60,mn=Math.min.apply(0,P)-10,mx=Math.max.apply(0,P)+10,pts=P.map(function(v,i){return f1(i*(W-10)/(P.length-1)+5)+','+f1(H-6-(v-mn)/(mx-mn)*(H-16));}).join(' '),h='';
+ for(var k=0;k<46;k++)h+='<line x1="'+(k*5+5)+'" y1="'+H+'" x2="'+(k*5+15)+'" y2="'+(H-30)+'" stroke="'+INK+'" stroke-width=".6" opacity=".45"/>';
+ return '<div class="i" style="font-size:13px">the road behind, '+pr.mi.toFixed(1)+' miles</div><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><clipPath id="pc"><polygon points="5,'+H+' '+pts+' '+(W-5)+','+H+'"/></clipPath></defs><g clip-path="url(#pc)">'+h+'</g><polyline points="'+pts+'" fill="none" stroke="'+INK+'" stroke-width="1.8"/><circle cx="'+(W-5)+'" cy="'+f1(H-6-(P[P.length-1]-mn)/(mx-mn)*(H-16))+'" r="4" fill="'+RED+'"/></svg>';}
+function inst(){var g=terGrade(),ft=terFt();
+ $('thermo').innerHTML=thermo(TER.temp)+'<div class="i">'+(TER.temp==null?'reading the air…':TER.temp+'° outside')+'</div>';
+ $('clino').innerHTML=clino(g)+'<div class="k">THE ROAD</div><div class="b">'+(g==null?(gps?'reading…':'not yet read'):terGradeText())+'</div><div class="i">'+(ft==null?'tap ⌖ for altitude':ft.toLocaleString('en-US')+' ft above the sea')+'</div>'+(terProfile(40)?behind():'');
+ place();}
+function place(){var t=$('thermo'),top=$('cart').getBoundingClientRect().bottom+44,bot=roseHub()[1]-roseR()-30,h=t.offsetHeight||1;   /* in the strip left of the gears */
+ t.style.top=Math.max(top,Math.min(top+40,bot-h))+'px';}
+
+/* ---------- the rooms, the ship, the course ---------- */
+function seal(p,z,L){var box=' x="'+f1(p[0]-z*1.25)+'" y="'+f1(p[1]-z*1.25)+'" width="'+f1(z*2.5)+'" height="'+f1(z*2.5)+'"';
+ if(has('seal-'+L+'.png'))return '<image href="'+ART+'seal-'+L+'.png"'+box+'/>';
+ if(has('seal.png'))return '<image href="'+ART+'seal.png"'+box+'/><text x="'+f1(p[0])+'" y="'+f1(p[1]+z*.36)+'" font-family="IS" font-style="italic" font-size="'+f1(z*1.05)+'" text-anchor="middle" fill="#7a1d14" stroke="#c4554a" stroke-width=".8" stroke-opacity=".7">'+esc(L)+'</text>';
+ var pts=[];for(var i=0;i<14;i++){var a=i/14*2*Math.PI,rr=z*(1+(i%2?.08:-.05));pts.push(f1(p[0]+rr*Math.cos(a))+' '+f1(p[1]+rr*Math.sin(a)));}
+ return '<path d="M'+pts.join(' L')+'Z" fill="url(#wax)" stroke="#5e140b"/><circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="'+f1(z*.68)+'" fill="none" stroke="#f0a090" stroke-opacity=".45" stroke-width="1.4"/>'
+  +'<text x="'+f1(p[0])+'" y="'+f1(p[1]+z*.32)+'" font-family="IS" font-size="'+f1(z*.95)+'" text-anchor="middle" fill="#f6c3b4" opacity=".9">'+esc(L)+'</text>';}
+function hit(a,b){return a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];}
+function block(id){var e=$(id),r=e.getBoundingClientRect();return [r.left-8,r.top-8,r.width+16,r.height+16];}
+var CL=[];
+function nowMin(){var d=new Date(),p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d),v={};p.forEach(function(x){v[x.type]=+x.value;});var m=v.hour*60+v.minute;return m<360?m+1440:m;}
+function later(r){return D.night==='Tonight'&&r.sm!=null&&r.sm-nowMin()>180;}
+function tier(){return Z<10.4?0:Z<11.6?1:2;}   /* 0: all LA, 1: a few neighborhoods, 2: streets */
+function clusters(){CL=[];ROOMS.forEach(function(r){var p=P(r.lng,r.lat);if(p[0]<-60||p[1]<-60||p[0]>W+60||p[1]>H+60)return;
+  var c=CL.filter(function(c){return Math.hypot(c.p[0]-p[0],c.p[1]-p[1])<48;})[0];if(c){c.rs.push(r);if(r===DEST){c.lead=r;c.p=p;}}else CL.push({p:p,lead:r,rs:[r]});});return CL;}
+function sealZ(r){return r===DEST?34:(r.w||r.pk)?29:22;}
+function rooms(){var o='',taken=[block('cart'),block('card'),block('scale'),block('clino'),block('thermo'),roseBox()],labels='',T=tier(),shown=0;
+ clusters().forEach(function(c){taken.push([c.p[0]-28,c.p[1]-28,56,56]);});
+ CL.forEach(function(c){var r=c.lead,p=c.p,z=sealZ(r),n=c.rs.length;
+  o+='<g opacity="'+(later(r)&&r!==DEST?.62:1)+'">'+seal(p,z,n>1&&T<2?String(n):r.L)+'</g>';
+  if(n>1)o+='<circle cx="'+f1(p[0]+z*.95)+'" cy="'+f1(p[1]-z*.95)+'" r="11" fill="url(#brass)" stroke="'+INK+'"/><text x="'+f1(p[0]+z*.95)+'" y="'+f1(p[1]-z*.95+5)+'" font-family="IS" font-size="14" text-anchor="middle" fill="'+INK+'">'+n+'</text>';
+  var want=r===DEST||T===2||(T===1&&(r.w||r.pk||shown<4));if(!want)return;
+  var nm=r.v+(n>1?' +'+(n-1):''),fs=r===DEST?30:(r.w||r.pk)?26:22,w=nm.length*fs*.46,h=fs*1.15,spots=[[z+8,-h*.3],[-z-8-w,-h*.3],[-w/2,z+h*.9],[-w/2,-z-8],[z+6,z+h*.6],[-z-6-w,z+h*.6]],pick=null;
+  for(var s=0;s<spots.length;s++){var bx=[p[0]+spots[s][0],p[1]+spots[s][1]-h*.85,w,h];if(!taken.some(function(t){return hit(t,bx);})){pick=spots[s];taken.push(bx);break;}}
+  if(!pick&&r!==DEST)return;pick=pick||spots[0];shown++;
+  labels+='<text x="'+f1(p[0]+pick[0])+'" y="'+f1(p[1]+pick[1])+'" font-family="IS" font-size="'+fs+'" fill="'+(r===DEST?RED:INK)+'" paint-order="stroke" stroke="#ecdcb8" stroke-width="4">'+esc(nm)+'</text>';});
+ return o+labels;}
+function miles(a,b){var R=3958.8,la=(b[1]-a[1])*Math.PI/180,lo=(b[0]-a[0])*Math.PI/180,m=Math.sin(la/2)*Math.sin(la/2)+Math.cos(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.sin(lo/2)*Math.sin(lo/2);return 2*R*Math.asin(Math.sqrt(m));}
+function bearing(a,b){var y=Math.sin((b[0]-a[0])*Math.PI/180)*Math.cos(b[1]*Math.PI/180),x=Math.cos(a[1]*Math.PI/180)*Math.sin(b[1]*Math.PI/180)-Math.sin(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.cos((b[0]-a[0])*Math.PI/180);return (Math.atan2(y,x)*180/Math.PI+360)%360;}
+var PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+function course(){if(!DEST)return '';var a=P(ship[0],ship[1]),b=P(DEST.lng,DEST.lat),br=bearing(ship,[DEST.lng,DEST.lat]),west=br>180,o='<path d="M'+f1(a[0])+' '+f1(a[1])+' L'+f1(b[0])+' '+f1(b[1])+'" stroke="'+RED+'" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>';
+ if(has('ship.png'))return o+'<image href="'+ART+'ship.png" x="'+f1(a[0]-46)+'" y="'+f1(a[1]-96)+'" width="92" height="104"'+(west?' transform="translate('+f1(2*a[0])+' 0) scale(-1 1)"':'')+'/>';
+ return o+'<g transform="translate('+f1(a[0])+' '+f1(a[1])+') scale('+(west?-1:1)+' 1)"><path d="M-26 6 q26 14 52 0 l-6 -8 h-40z" fill="url(#brass)" stroke="'+INK+'" stroke-width="1.4"/><line x1="0" y1="-2" x2="0" y2="-38" stroke="'+INK+'" stroke-width="2"/><path d="M2 -36 q18 12 0 26z" fill="#f4ead2" stroke="'+INK+'" stroke-width="1.2"/><path d="M-2 -32 q-14 10 0 20z" fill="#f4ead2" stroke="'+INK+'" stroke-width="1.2"/><path d="M0 -38 l10 4 l-10 3z" fill="'+RED+'"/></g>';}
+function card(){if(!DEST){$('card').innerHTML='<div class="k">NO ROOMS PLACED</div><div class="r">Clear seas</div>';return;}
+ var m=miles(ship,[DEST.lng,DEST.lat]),pt=PTS[Math.round(bearing(ship,[DEST.lng,DEST.lat])/22.5)%16];
+ $('card').innerHTML='<div class="k">'+esc(D.night.toUpperCase())+' · '+(m<10?m.toFixed(1):Math.round(m))+' MI</div><div class="r">'+esc(DEST.v)+'</div><div class="b">bearing '+pt+(DEST.a?' · '+esc(DEST.a):'')+(DEST.t?' · '+esc(DEST.t):'')+'</div>'+(gps?'':'<div class="b" style="font-size:16px;margin-top:6px">ship placed in Studio City · tap ⌖ for your spot</div>');}
+function scale(){var mpp=156543.03*Math.cos(Math.atan(Math.sinh(Math.PI*(1-2*C[1]/256))))/Math.pow(2,Z)/1609.34,want=260*mpp,steps=[.25,.5,1,2,5,10,20],mi=steps[0];
+ steps.forEach(function(s){if(s<=want)mi=s;});var px=mi/mpp;$('scale').innerHTML='<i style="width:'+Math.round(px)+'px"><b></b><b></b><b></b><b></b><b></b></i><span style="width:'+Math.round(px)+'px"><em>0</em><em>'+mi+' mi</em></span>';}
+
+/* ---------- live streets: CARTO tiles, toned sepia by the CSS on #tiles ---------- */
+var TC={};
+function tiles(){if(!LIVE)return;var tz=Math.max(3,Math.min(18,Math.round(Z))),t=Math.pow(2,tz),f=Math.pow(2,Z-tz),px=C[0]*t,py=C[1]*t,keep={},el=$('tiles'),
+ a0=Math.floor((px-W/2/f)/256),a1=Math.floor((px+W/2/f)/256),b0=Math.floor((py-H/2/f)/256),b1=Math.floor((py+H/2/f)/256),r2=devicePixelRatio>1?'@2x':'';
+ for(var x=a0;x<=a1;x++)for(var y=b0;y<=b1;y++){if(y<0||y>=t)continue;var xx=((x%t)+t)%t,key=tz+'/'+x+'/'+y,im=TC[key];
+  if(!im){im=new Image();im.alt='';im.decoding='async';im.style.opacity=0;im.onload=function(){this.style.opacity=1;};im.onerror=function(){this.style.display='none';};im.src=(D.key?'https://basemaps.cartocdn.com/rastertiles/dark_nolabels/':'https://'+'abcd'[(xx+y)&3]+'.basemaps.cartocdn.com/dark_nolabels/')+tz+'/'+xx+'/'+y+r2+'.png'+(D.key?'?key='+encodeURIComponent(D.key):'');el.appendChild(im);TC[key]=im;}
+  keep[key]=1;im.style.transform='translate('+f1((x*256-px)*f+W/2)+'px,'+f1((y*256-py)*f+H/2)+'px) scale('+f+')';}
+ for(var k in TC)if(!keep[k]){TC[k].remove();delete TC[k];}}
+
+/* ---------- static layers: parchment underneath, frame and vignette on top ---------- */
+function paper(){var p=$('paper');if(has('parchment.jpg')||has('parchment.png')){p.innerHTML='';p.classList.add('img');p.style.backgroundImage='url('+ART+(has('parchment.jpg')?'parchment.jpg':'parchment.png')+')';return;}
+ p.setAttribute('viewBox','0 0 '+W+' '+H);p.innerHTML='<defs><filter id="parch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .28  0 0 0 0 .12  0 0 0 .55 -.08"/><feComposite in2="SourceGraphic" operator="in"/></filter>'
+ +'<filter id="fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7 .02" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .12 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>'
+ +'<rect width="100%" height="100%" fill="'+PAPER+'"/><rect width="100%" height="100%" fill="#fff" filter="url(#parch)"/><rect width="100%" height="100%" fill="#fff" filter="url(#fiber)"/>';}
+function dress(){var d=$('dress');d.setAttribute('viewBox','0 0 '+W+' '+H);
+ var o='<defs><radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2208" stop-opacity=".55"/></radialGradient>'
+ +'<linearGradient id="brass2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d991"/><stop offset=".5" stop-color="#b8892b"/><stop offset="1" stop-color="#7a5a17"/></linearGradient></defs>'
+ +'<rect width="'+W+'" height="'+H+'" fill="url(#vig)"/><rect x="10" y="10" width="'+(W-20)+'" height="'+(H-20)+'" rx="22" fill="none" stroke="url(#brass2)" stroke-width="16"/><rect x="26" y="26" width="'+(W-52)+'" height="'+(H-52)+'" rx="12" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+ [[26,26,0],[W-26,26,90],[W-26,H-26,180],[26,H-26,270]].forEach(function(c){o+=has('corner.png')?'<image href="'+ART+'corner.png" x="-70" y="-10" width="140" height="83" transform="translate('+c[0]+' '+c[1]+') rotate('+(c[2]-45)+')"/>'
+  :'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="16" fill="url(#brass2)" stroke="'+INK+'" stroke-width="1.5"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="5" fill="#2c4f9e"/>';});
+ d.innerHTML=o;}
+
+/* ---------- one redraw ---------- */
+var PLATEMODE=location.hash==='#plate';
+function roseR(){return Math.max(80,Math.min(140,Math.min(W,H)*.11));}
+function roseHub(){var R=roseR();return [R+70,H-R-80];}
+function roseBox(){var R=roseR()+50,h=roseHub();return [h[0]-R,h[1]-R,2*R,2*R];}
+function draw(){RQ=0;lastT=-1;
+ if(PLATEMODE){var defs='<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs>';
+  $('ink').setAttribute('viewBox','0 0 '+W+' '+H);$('ink').innerHTML=defs+'<rect width="'+W+'" height="'+H+'" fill="#efe3c6"/>'+sea()+HILLS.map(hills).join('')+roads();return;}
+ tiles();var RR=roseR(),hub=roseHub();var R0=Math.min(W,H)*.5,o='<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>'
+ +'<radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d4473a"/><stop offset=".6" stop-color="#9b2a1c"/><stop offset="1" stop-color="#5e140b"/></radialGradient>'
+ +'<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d991"/><stop offset=".5" stop-color="#b8892b"/><stop offset="1" stop-color="#7a5a17"/></linearGradient>'
+ +'<pattern id="brassP" patternUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><image href="'+ART+'brass.jpg" width="120" height="120"/></pattern>'
+ +'<radialGradient id="gshade" r="50%"><stop offset=".55" stop-color="#2a1a04" stop-opacity="0"/><stop offset=".9" stop-color="#2a1a04" stop-opacity=".22"/><stop offset="1" stop-color="#2a1a04" stop-opacity=".5"/></radialGradient>'
+ +'<radialGradient id="lapis" cx="35%" cy="30%"><stop offset="0" stop-color="#8fb0ff"/><stop offset=".45" stop-color="#2c4f9e"/><stop offset="1" stop-color="#10204a"/></radialGradient>'
+ +'<filter id="gdrop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#2a1604" flood-opacity=".45"/></filter></defs>';
+ if(!LIVE)o+=land();
+ o+=rhumbs(hub,1);for(var i=0;i<16;i++){var a=i/16*2*Math.PI;o+=rhumbs([hub[0]+R0*Math.cos(a),hub[1]+R0*Math.sin(a)],LIVE?.7:1);}
+ if(has('serpent.png')){var sp=P(D.serp[0],D.serp[1]);o+='<image href="'+ART+'serpent.png" x="'+f1(sp[0]-110)+'" y="'+f1(sp[1]-81)+'" width="220" height="162"/>';}
+ o+=names()+clockwork(hub,RR)+rose(hub,RR)+hands(hub,RR)+course()+rooms();
+ $('ink').setAttribute('viewBox','0 0 '+W+' '+H);$('ink').innerHTML=o;card();scale();}
+function ask(){if(!RQ)RQ=requestAnimationFrame(draw);}
+function fit(){var lo=ROOMS.map(function(r){return r.lng;}).concat([ship[0]]),la=ROOMS.map(function(r){return r.lat;}).concat([ship[1]]),
+ x0=Math.min.apply(0,lo),x1=Math.max.apply(0,lo),y0=Math.min.apply(0,la),y1=Math.max.apply(0,la),cx=(x0+x1)/2,cy=(y0+y1)/2,sx=Math.max(x1-x0,.12),sy=Math.max(y1-y0,.08);
+ var top=Math.max($('cart').getBoundingClientRect().bottom,$('clino').getBoundingClientRect().bottom)+40,bot=$('card').getBoundingClientRect().height+80,left=2*roseR()+150,right=130,
+  dx=(wx(cx+sx*.55)-wx(cx-sx*.55)),dy=(wy(cy-sy*.55)-wy(cy+sy*.55));
+ Z=Math.log2(Math.min((W-left-right)/dx,(H-top-bot)/dy));Z=Math.max(8,Math.min(15,Z));var k=Math.pow(2,Z);
+ C=[wx(cx)-((left-right)/2)/k,wy(cy)-((top-bot)/2)/k];}
+function size(){W=innerWidth;H=innerHeight;paper();dress();place();$('scale').style.left=(2*roseR()+170)+'px';}
+var art=has('cartouche.png');if(art){$('cart').classList.add('art');$('cart').style.backgroundImage='url('+ART+'cartouche.png)';}
+$('sub').textContent=D.night+"'s rooms, by sea and by freeway · MMXXVI";
+$('swap').textContent=LIVE?'Hand-drawn chart':'Live streets';$('swap').href=LIVE?'carta.html':'carta-live.html';
+if(PLATEMODE){document.body.classList.add('plate');W=innerWidth;H=innerHeight;var pdx=wx(PLATE[2])-wx(PLATE[0]);Z=Math.log2(W/pdx);C=[(wx(PLATE[0])+wx(PLATE[2]))/2,(wy(PLATE[1])+wy(PLATE[3]))/2];draw();}
+else{inst();size();fit();draw();requestAnimationFrame(tick);terTemp(ship[1],ship[0],inst);}
+addEventListener('resize',function(){var z=Z,c=C;size();Z=z;C=c;ask();});
+
+/* ---------- moving the chart: drag, wheel, buttons ---------- */
+var drag=null,st=$('stage');
+st.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,C[0],C[1],Date.now()];st.classList.add('drag');st.setPointerCapture(e.pointerId);});
+st.addEventListener('pointermove',function(e){if(!drag)return;var k=Math.pow(2,Z);C=[drag[2]-(e.clientX-drag[0])/k,drag[3]-(e.clientY-drag[1])/k];ask();});
+st.addEventListener('pointerup',function(e){var d=drag;drag=null;st.classList.remove('drag');if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<9&&Date.now()-d[4]<700)tap(e.clientX,e.clientY);});st.addEventListener('pointercancel',function(){drag=null;st.classList.remove('drag');});
+function zoomAt(dz,x,y){var k=Math.pow(2,Z),wxp=C[0]+(x-W/2)/k,wyp=C[1]+(y-H/2)/k;Z=Math.max(8,Math.min(17,Z+dz));var k2=Math.pow(2,Z);C=[wxp-(x-W/2)/k2,wyp-(y-H/2)/k2];ask();}
+st.addEventListener('wheel',function(e){e.preventDefault();zoomAt(-e.deltaY/400,e.clientX,e.clientY);},{passive:false});
+$('zi').onclick=function(){zoomAt(1,W/2,H/2);};$('zo').onclick=function(){zoomAt(-1,W/2,H/2);};$('fit').onclick=function(){fit();ask();};
+function unP(x,y){var k=Math.pow(2,Z),X=C[0]+(x-W/2)/k,Y=C[1]+(y-H/2)/k,n=Math.PI*(1-2*Y/256);return [X/256*360-180,Math.atan(Math.sinh(n))*180/Math.PI];}
+function mi1(m){return m<10?m.toFixed(1):String(Math.round(m));}
+function setDest(r){DEST=r;$('pop').hidden=true;ask();}
+function pop(x,y,title,sub,list){var el=$('pop'),o='<button class="x" aria-label="Close">×</button><h2>'+esc(title)+'</h2><div class="d">'+esc(sub)+'</div>';
+ list.forEach(function(it){var r=it.r;o+='<button class="r'+(r===DEST?' on':'')+'" data-i="'+r.i+'">'+esc(r.v)+'<small>'+esc([it.d,r.t,r.w?'your spot':'',r.pk?'pick of the week':''].filter(Boolean).join(' · '))+'</small></button>';});
+ if(!list.length)o+='<div class="d">No rooms on the chart near here.</div>';
+ el.innerHTML=o;el.hidden=false;var w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.max(30,Math.min(W-w-30,x+16))+'px';el.style.top=Math.max(30,Math.min(H-h-30,y-h/2))+'px';
+ var b=el.querySelector('button.r');if(b)b.focus();}
+$('pop').addEventListener('click',function(e){if(e.target.closest('.x')){$('pop').hidden=true;return;}var b=e.target.closest('button.r');if(b)setDest(ROOMS[+b.dataset.i]);});
+addEventListener('keydown',function(e){if(e.key==='Escape')$('pop').hidden=true;});
+function tap(x,y){$('pop').hidden=true;
+ var c=CL.filter(function(c){return Math.hypot(c.p[0]-x,c.p[1]-y)<sealZ(c.lead)*1.3;})[0];
+ if(c&&c.rs.length===1){setDest(c.rs[0]);return;}
+ var g=unP(x,y),here=c?c.lead:null,near=terNear?terNear([g[1],g[0]]):'',from=miles(ship,g);
+ var list=(c?c.rs:ROOMS.filter(function(r){return miles(g,[r.lng,r.lat])<4;})).map(function(r){return {r:r,m:miles(g,[r.lng,r.lat]),d:mi1(miles(ship,[r.lng,r.lat]))+' mi from you'};})
+  .sort(function(a,b){return (b.r.w-a.r.w)||(b.r.pk-a.r.pk)||(a.m-b.m);}).slice(0,6);
+ pop(x,y,c?c.rs.length+' rooms here':'Near '+(near||'here'),mi1(from)+' mi from you, bearing '+PTS[Math.round(bearing(ship,g)/22.5)%16],list);}
+var GW=null;
+$('me').onclick=function(){if(!navigator.geolocation)return;if(GW!=null){navigator.geolocation.clearWatch(GW);GW=null;$('me').classList.remove('on');return;}   /* tap again to stop */
+ $('me').classList.add('on');var first=true;
+ GW=navigator.geolocation.watchPosition(function(p){var c=p.coords;ship=[c.longitude,c.latitude];gps=true;terFix(c.latitude,c.longitude,c.altitude);terTemp(c.latitude,c.longitude,inst);
+  if(first){first=false;inst();fit();}if(Date.now()-(TER.pt||0)>1000){TER.pt=Date.now();inst();}ask();},function(){$('me').classList.remove('on');GW=null;},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});};
+addEventListener('pagehide',function(){if(GW!=null)navigator.geolocation.clearWatch(GW);});
+</script></body></html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><style id="radarsym">@font-face{font-family:RadarSym;src:url(fonts/radarsym-a.woff2) format('woff2');unicode-range:U+00AB,U+00B0,U+00B1,U+00BB,U+00BC,U+00BD,U+00D7,U+00F7,U+2013,U+2014,U+2022,U+2026,U+2032,U+2033,U+2039,U+203A,U+2153,U+2190,U+2191,U+2192,U+2193,U+2194,U+2196,U+2197,U+2198,U+2199,U+21BA,U+21BB,U+21D4,U+21E5,U+2212,U+2248,U+22EE,U+2302,U+23CF,U+25A0,U+25A1,U+25AA,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6,U+25C7,U+25CB,U+25CC,U+25CF,U+2600,U+2601,U+2602,U+2605,U+2606,U+2630,U+263D,U+263E,U+2661,U+2665,U+266A,U+266B,U+266C,U+2699,U+26A0,U+2708,U+270E,U+2713,U+2714,U+2715,U+2716,U+2717,U+2718,U+271A,U+275A,U+27F2,U+27F3,U+2B06,U+2B07;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-b.woff2) format('woff2');unicode-range:U+2316,U+23ED,U+23EE,U+23EF,U+23F8,U+23F9,U+23FA,U+26C8,U+2921,U+2922;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-jp.woff2) format('woff2');unicode-range:U+30A3,U+30A6,U+30B5,U+30B7,U+30B9,U+30BC,U+30C0,U+30C6,U+30CF,U+30EB,U+30EC,U+30ED,U+30F3,U+30FB,U+30FC;font-display:swap}</style><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://api.deezer.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src https://*.apple.com https://*.mzstatic.com https://*.dzcdn.net https: data:; connect-src 'self' https://api.open-meteo.com https://*.goatcounter.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.apple.com https://*.mzstatic.com https://forminit.com https://docs.google.com https://api.tomtom.com https://lahr-moments.lahouseradar.workers.dev; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://w.soundcloud.com https://open.spotify.com; object-src 'none'; base-uri 'self'; form-action https://forminit.com https://formsubmit.co"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The House Radar · Map &amp; list (beta)</title>
+<meta name="description" content="26 house shows in Long Beach and OC on a map and by area.">
+<meta name="theme-color" content="#f4eadb">
+<style>
+:root{--bg:#f4eadb;--panel:rgba(255,255,255,.035);--line:#d8c3a099;--ink:#3a2c20;--mute:#7a6248;--dim:#8b7357;
+ --cyan:#127f7c;--violet:#7a6248;--amber:#ffb347;--grad:linear-gradient(90deg,#127f7c,#7a6248);--on:#f4eadb;--deep:#fbf6ee;--edge:#e9dcc5}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);
+ font-family:ui-sans-serif,-apple-system,'SF Pro Text','Segoe UI',Inter,Roboto,sans-serif,RadarSym;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:max(12px,calc(env(safe-area-inset-top,0px) + 8px)) max(14px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}  /* home-screen app: keep the bar clear of the clock and Dynamic Island */
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.back{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 0}
+.ttl{font-size:21px;font-weight:800;letter-spacing:-.2px;margin:0;flex:1}
+.beta{font-size:11px;font-weight:700;color:var(--violet);border:1px solid #7a624866;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:3px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font-size:14px;font-weight:600;font-family:inherit;padding:7px 15px;border-radius:9px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--grad);color:var(--on)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid #d8c3a0;background:none;color:var(--ink);font-size:14px;font-weight:600;font-family:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+.chip span{color:var(--dim);font-weight:500;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--on)}.chip[aria-pressed=true] span{color:#f4eadb99}
+.chip:disabled{opacity:.35;cursor:default}
+.near{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 12px;cursor:pointer;width:100%;color:inherit;font:inherit;text-align:left}
+.nearbox{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.nearbox .near{border:0;border-radius:0;margin:0;background:none}
+.heard{display:flex;align-items:center;gap:10px;padding:11px 12px;text-decoration:none;color:inherit;border-top:1px solid var(--line);
+ background:linear-gradient(90deg,#127f7c1f,#7a62481a)}
+.heard b{display:block;font-size:15px}.heard small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.35}
+.heard u{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:2px;font-weight:700}
+.heard .hi{font-size:20px}.heard .ha{margin-left:auto;color:var(--cyan);font-size:18px;font-weight:700}
+.wrap>#app>.heard{border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+.near b{font-size:15px}.near small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.sw{flex:none;margin-left:auto;width:44px;height:26px;border-radius:13px;background:var(--edge);position:relative;transition:background .2s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.near[aria-pressed=true] .sw{background:var(--cyan)}.near[aria-pressed=true] .sw:after{transform:translateX(18px);background:var(--on)}
+.day{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #127f7c55;margin:16px 2px 8px;padding-bottom:5px}
+.day b{font-size:18px}.day span{color:var(--mute);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.card.pick{border-color:#7a624888}
+.cm{display:flex;gap:12px;align-items:center;padding:11px 12px;cursor:pointer}
+.av{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--cyan);background:var(--deep);color:var(--cyan);display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.mid{flex:1;min-width:0}
+.nm{font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.sub{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.dist{color:var(--cyan);font-weight:600}
+.flag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--amber);background:#2b1a08;border-radius:6px;padding:2px 7px}
+.tix{flex:none;text-decoration:none;font-weight:700;font-size:14px;color:var(--on);background:var(--grad);border-radius:10px;padding:9px 13px;min-height:38px;display:inline-flex;align-items:center}
+.tix.off{background:var(--edge);color:var(--mute)}
+.det{display:none;border-top:1px solid var(--edge);padding:9px 12px 11px 68px;font-size:13px;color:var(--mute)}
+.card.open .det{display:block}
+.det .t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.det .t i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:5px;background:var(--deep);color:var(--ink)}
+.det .l{display:flex;flex-wrap:wrap;gap:14px}.det .l a{color:var(--cyan);text-decoration:none;font-weight:600}
+.det .x{margin-bottom:6px;color:var(--ink);opacity:.85}
+.det .t i.ok{color:#7be08a;background:#123a1a;font-weight:700}
+.trip{font-size:11px;font-weight:800;color:#7be08a;margin-left:6px;letter-spacing:-1px;vertical-align:2px}
+.vote{display:none}
+.empty{color:var(--mute);text-align:center;padding:28px 10px;font-size:15px}
+.mapbox{position:relative;height:min(58vh,520px);min-height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg);touch-action:none;cursor:grab}
+.tiles,.pins{position:absolute;left:0;top:0;will-change:transform}
+.tiles{filter:var(--tf,none)}
+.tiles img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 8px;border-radius:15px;border:2px solid var(--on);
+ background:var(--violet);color:var(--on);font-size:14px;font-weight:800;font-family:inherit;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #000a}
+.pin.now{background:var(--cyan)}.pin.sel{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 4px #127f7c55,0 2px 8px #000a;z-index:2}
+.pin.rough{opacity:.8;border-style:dashed}
+.pin.clu{min-width:38px;height:38px;border-radius:19px;font-size:15px;box-shadow:0 0 0 5px #7a624844,0 2px 8px #000a}.pin.clu.now{box-shadow:0 0 0 5px #127f7c44,0 2px 8px #000a}
+.me{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#3a2c20;border:3px solid #2b7bff;box-shadow:0 0 0 6px #2b7bff44}
+.mbtn{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mbtn button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fbf6eee6;color:var(--ink);font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.attr{position:absolute;right:6px;bottom:4px;font-size:10px;color:var(--dim);z-index:3}.attr a{color:var(--mute)}
+.sheet{margin-top:12px}.clr{float:right;border:1px solid var(--line);background:none;color:var(--cyan);font-size:13px;font-weight:600;font-family:inherit;border-radius:999px;padding:4px 10px;cursor:pointer}.sheet h3{font-size:16px;margin:4px 2px 10px}.sheet h3 span{color:var(--mute);font-weight:500}
+.hint{color:var(--dim);font-size:13px;text-align:center;margin:12px 0}
+/* Nov 28: two-row control strip (When / Where & sort), Split · Map · List, pin popup */
+#ctrl{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -4px 10px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+#ctrl .row{padding-bottom:8px;align-items:center}
+.rl{flex:none;color:var(--dim);font-size:12px;font-weight:600;margin-right:2px}
+.vsep{flex:none;width:1px;height:22px;background:var(--line);margin:0 2px}
+.nearc[aria-pressed=true]{background:var(--grad);border-color:transparent;color:var(--on)}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 10px;font-size:14px}.lh span{color:var(--mute);font-size:13px}.lh .clr{float:none}
+.card.hl{outline:2px solid #a78bfa;outline-offset:1px;box-shadow:0 0 0 5px rgba(167,139,250,.18)}
+.tix{background:linear-gradient(95deg,#a78bfa,#818cf8 45%,#4eeac6);color:#0b0f1a}
+.tix.off{background:none;border:1px solid #2A3244;color:#8f9cad;font-weight:600}
+.pop{position:absolute;left:10px;right:10px;bottom:30px;z-index:6;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:default;animation:pin .18s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}.pa{color:var(--cyan);font-weight:600}.px{margin-left:auto;border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer;min-width:32px;min-height:32px}
+.pn{font-weight:700;font-size:16px;margin:2px 0}.pn small{color:var(--mute);font-weight:500;font-size:12.5px}.pv{color:var(--mute);font-size:13px}
+.pb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.pplay{color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.v-map .mapbox{height:min(72vh,760px)}
+.v-split .mapbox{height:42vh;min-height:260px}
+@media (min-width:900px){.wrap.v-split,.wrap.v-map{max-width:1240px}
+ .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+ .split .mapcol{position:sticky;top:112px}.v-split .mapbox{height:calc(100vh - 190px);max-height:820px}
+ .listcol{max-height:calc(100vh - 190px);overflow-y:auto;padding-right:4px}.listcol .sheet{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.foot{margin-top:26px;color:var(--dim);font-size:12.5px;line-height:1.5;text-align:center}.foot a{color:var(--mute)}
+button:focus-visible,a:focus-visible,.cm:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--tf:sepia(.18) saturate(1.1) contrast(1.06)}.card{background:#fffdf8!important;border:1.5px solid #b99c74!important;box-shadow:0 1px 0 #0000000d}.nm{font-size:19px!important;color:#24180d!important}.sub{font-size:15px!important;color:#4a3826!important}.chip{border-width:1.5px!important;border-color:#b99c74!important;color:#2e2114!important}.chip[aria-pressed=false]{background:#fffdf8!important}.chip[aria-pressed=true]{color:#3a2c20!important}.seg button[aria-pressed=false]{color:#2e2114!important}.seg button[aria-pressed=true]{color:#3a2c20!important}.mapbox{border:1.5px solid #b99c74!important}.hint,.foot{color:#4a3826!important}.av{border-width:2px!important}</style><style>:root{color-scheme:light}html{background:#f4eadb}body{background:linear-gradient(180deg,#f7efe2 0%,#f1e3cc 100%) fixed!important;font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif,RadarSym!important}div[style*='letter-spacing:2px'],details.sec>summary,.dl,#highlight div[style*='font-size:22px']{font-family:Georgia,'Times New Roman',serif,RadarSym!important;letter-spacing:.5px}.evrow,details.sec,.spot{box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(120,90,50,.08);border-radius:14px!important;font-family:inherit!important}.tix,.hlcard a[style*='background:#127f7c']{background:linear-gradient(90deg,#127f7c,#1aa39f)!important;color:#fffaf2!important}.hlcard{background:linear-gradient(135deg,#fffaf2,#f6e7cf)!important;border-color:#c9962e!important}.fchip[aria-pressed=true]{background:#127f7c!important;color:#fffaf2!important}html .vbar button[data-v=house]{color:#17692f!important;background:#e3f1e3!important;border-color:#3f9a55!important}html .vbar button[data-v=not]{color:#a8322b!important;background:#fbe4e0!important;border-color:#d4635b!important}html .vbar button.ln{color:#1f5f99!important;background:#e4eef8!important;border-color:#5b93c7!important}html .vbar small.vok{color:#17692f!important}</style><style>html{overflow-x:clip}</style><link rel="canonical" href="https://thehouseradar.com/oc/map.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'oc'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
+   One click listener for the whole site, so no page needs its own tracking code.
+   Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
+   (full detail only for visitors who tap Allow on the stats bar). No names, emails or locations are ever sent. */
+(function(){
+  var GA_KEY='lahr_ga';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function clean(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n||100)}
+  function host(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function pageType(){
+    var p=location.pathname.split('/').pop()||'index.html';
+    if(/^dj-/.test(p))return 'dj_page';
+    if(/^city-/.test(p))return 'city_page';
+    if(/^fest-/.test(p))return 'festival_page';
+    var m=p.match(/^(index|list|map|car|rooms|djs|moments|cities|festivals|posters|terms|snow|clip)/);
+    return m?m[1]:'other';
+  }
+  function daysOut(d){
+    if(!d)return '';
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+    now.setHours(0,0,0,0);
+    var t=new Date(d+'T00:00:00');
+    var n=Math.round((t-now)/864e5);
+    return isNaN(n)?'':n;
+  }
+  function ctx(el){
+    var row=el.closest&&el.closest('[data-vv],[data-va]');
+    var sec=el.closest&&el.closest('details.sec,section[id],[data-sec]');
+    var o={page_type:pageType()};
+    if(row){
+      o.artist=clean(row.getAttribute('data-va'));
+      o.venue=clean(row.getAttribute('data-vv'));
+      var d=row.getAttribute('data-vd');
+      if(d){o.event_date=d;o.days_out=daysOut(d)}
+    }else{
+      if(el.getAttribute('data-a'))o.artist=clean(el.getAttribute('data-a'));
+      if(el.getAttribute('data-v'))o.venue=clean(el.getAttribute('data-v'));
+      var al=el.getAttribute('aria-label')||'';
+      if(!o.artist&&al.indexOf(': ')>-1)o.artist=clean(al.split(': ').slice(1).join(': '));
+    }
+    if(sec)o.placement=clean(sec.id||sec.getAttribute('data-sec'),40);
+    return o;
+  }
+  function send(name,params,gcPath){
+    params=params||{};
+    try{if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
+    try{
+      var g=window.goatcounter;
+      if(g&&g.count){
+        var path=gcPath||name;
+        g.count({path:('ev/'+path).replace(/\s+/g,'-').slice(0,180),title:clean([params.artist,params.venue].filter(Boolean).join(' @ ')||name,120),event:true,noga:true});
+      }
+    }catch(e){}
+  }
+  window.lahrTrack=send;
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var c=' '+(a.className||'')+' ';
+    var o=ctx(a);
+    var nm=a.closest('.nm');
+    if(c.indexOf(' tix ')>-1||c.indexOf(' hltix ')>-1||(nm&&a.tagName==='A'&&/^https?:/.test(href)&&host(href)!==location.hostname)){
+      o.ticket_host=host(href);
+      o.link_type=c.indexOf(' hltix ')>-1?'highlight_button':(nm?'event_name':'ticket_button');
+      if(c.indexOf(' hltix ')>-1&&!o.placement)o.placement='highlight';
+      send('ticket_click',o,'ticket/'+(o.venue||o.ticket_host||'unknown'));
+      return;
+    }
+    if(c.indexOf(' cvr ')>-1){o.ticket_host=host(href);send('resale_click',o,'resale/'+(o.venue||'unknown'));return}
+    if(c.indexOf(' ml ')>-1){
+      var h=host(href);
+      o.platform=a.getAttribute('data-yt')!==null?'youtube_player':a.getAttribute('data-sc')!==null?'soundcloud_player':
+        /youtube/.test(h)?'youtube':/spotify/.test(h)?'spotify':/soundcloud/.test(h)?'soundcloud':h;
+      send('listen_click',o,'listen/'+o.platform);return;
+    }
+    if(c.indexOf(' pv ')>-1){o.platform='preview_30s';send('listen_click',o,'listen/preview');return}
+    if(c.indexOf(' shr ')>-1){o.method='share_button';o.content_type='event';send('share',o,'share/'+(o.venue||o.page_type));return}
+    if(/google\.com\/maps|maps\.apple\.com/.test(href)){if(!o.venue)o.venue=clean(a.textContent,80);send('map_directions',o,'directions/'+(o.venue||'unknown'));return}
+    if(/^rooms\.html#/.test(href)){send('venue_notes',o,'venue-notes/'+(o.venue||href.split('#')[1]));return}
+    if(c.indexOf(' fchip ')>-1||c.indexOf(' chip ')>-1){var f=clean(a.textContent,40);send('filter_use',{filter:f,page_type:o.page_type},'filter/'+f);return}
+    if(c.indexOf(' a2hs ')>-1){send('add_to_home',{page_type:o.page_type});return}
+    if(c.indexOf(' near ')>-1){send('near_me',{page_type:o.page_type});return}
+    if(/instagram\.com/.test(href)){o.platform='instagram';send('dj_social_click',o,'instagram/'+(o.artist||href.replace(/.*instagram\.com\//,'').split('/')[0]));return}
+    if(/^https?:/.test(href)&&host(href)!==location.hostname){o.destination=host(href);send('outbound_click',o,'out/'+o.destination);return}
+  },true);
+
+  var st;
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||t.tagName!=='INPUT')return;
+    if(!(t.type==='search'||/fsearch|search/.test(t.className+' '+t.id)))return;
+    clearTimeout(st);
+    st=setTimeout(function(){var q=clean(t.value,60).toLowerCase();if(q.length>1)send('search',{search_term:q,page_type:pageType()},'search/'+q)},1500);
+  },true);
+
+  var touched=false;   // sections that start open fire 'toggle' on load; count only the ones a person opens
+  ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(touched&&d&&d.tagName==='DETAILS'&&d.open&&d.id)send('section_open',{section:d.id,page_type:pageType()},'section/'+d.id);
+  },true);
+
+  // the stats bar: one quiet line, asked once. Allow = Google Analytics may use its own cookies (ads stay off)
+  function bar(){
+    if(ls(GA_KEY)!==null||window.top!==window.self||/car/.test(location.pathname)||typeof gtag!=='function')return;
+    if(document.getElementById('lahr-stats'))return;
+    if(document.querySelector('dialog[open]')){setTimeout(bar,3000);return}   // never on top of the welcome card or another dialog
+    var b=document.createElement('div');
+    b.id='lahr-stats';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Anonymous stats');
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;max-width:560px;margin:0 auto;background:#0b1418;color:#cfe9ee;border:1px solid #7cf5ff55;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0008';
+    b.innerHTML='<span style="flex:1 1 100%">Free nonprofit guide. Allow anonymous stats so we can show venues the crowd the radar brings them? <a href="terms.html#privacy" style="color:#7cf5ff">Details<\/a><\/span>'+
+      '<button type="button" data-c="0" style="margin-left:auto;background:none;color:#9fb4c7;border:1px solid #33444d;border-radius:8px;padding:7px 12px;cursor:pointer">No thanks<\/button>'+
+      '<button type="button" data-c="1" style="background:#7cf5ff;color:#05070d;border:0;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer">Allow<\/button>';
+    b.addEventListener('click',function(e){
+      var v=e.target.getAttribute&&e.target.getAttribute('data-c');
+      if(v===null)return;
+      ls(GA_KEY,v);
+      if(v==='1'){try{gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view')}catch(_){}}
+      send('stats_choice',{choice:v==='1'?'allow':'no_thanks'},'stats/'+(v==='1'?'allow':'no'));
+      b.remove();
+    });
+    document.body.appendChild(b);
+  }
+  var shown=false;
+  function later(){if(shown)return;shown=true;setTimeout(bar,1500)}
+  window.addEventListener('scroll',later,{once:true,passive:true});
+  setTimeout(later,6000);
+})();
+</script></head>
+<body><div class="wrap" id="wrap">
+<div class="top"><a class="back" href="index-yla.html">← Radar</a><h1 class="ttl">Map &amp; list<span class="beta">beta</span></h1>
+<div class="seg" role="group" aria-label="View"><button data-view="split" aria-pressed="true">Split</button><button data-view="map" aria-pressed="false">Map</button><button data-view="list" aria-pressed="false">List</button></div></div>
+<div id="ctrl"><div class="row" id="ranges" role="group" aria-label="When"></div><div class="row" id="where" role="group" aria-label="Where and sort"></div></div>
+<div id="app"></div>
+<div class="foot">This page is new and still in beta: pins sit on each room's street address, and a few rooms without one only show in the List.
+Something off? <a href="index-yla.html#mo">Tell Mo</a>.<br>Built Dec 10, 11:07 AM · v2026.11.23b</div>
+</div>
+<script type="application/json" id="data">{"shows":[{"n":"Dance Electric","x":"","v":"Kitsch Bar","d":"2026-12-10","t":"9pm","u":"https://eventsta.com/event/kitschbar121026?promo=CAF&fbclid=IwY2xjawVTZSlleHRuA2FlbQIxMABwZG9mAWJyaWQRMXR3aEtWTjU0Ym5Ta3ZCMDlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfIjSN7yq13C0Lc9JOO7PRCy_0LRk9quiInDE7aYuUDY9yqi4VjvvRnd1mcoQ_aem_SaQlxUmGS-u7ynubUd9zGg&utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.669,-117.914,1],"a":"Costa Mesa","g":"House","gc":["#9fb4c7","#222d38"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Kitsch+Bar%2C+891+Baker+St%2C+Costa+Mesa%2C+CA+92626","r":"kitschbar","k":1},{"n":"Dillon Nathaniel","x":"Loco Disco presents Dillon Nathaniel ($11)","v":"Community Lounge, Costa Mesa","d":"2026-12-11","t":"9pm","u":"https://shotgun.live/en/venues/loco-disco?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Community+Lounge%2C+Costa+Mesa%2C+2968+Randolph+Ave%2C+Costa+Mesa%2C+CA+92626","r":"","k":0},{"n":"Loco Disco","x":"Loco Disco Presents Dillon Nathaniel @ Community Lounge","v":"Costa Mesa","d":"2026-12-11","t":"8pm","u":"","ll":null,"a":"","g":"Tech / minimal","gc":["#ffb454","#3d2a0a"],"age":"","st":"","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Costa+Mesa%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Majnun Haus Oc","x":"Majnun Haus Oc | Milaad, Ashkan & Surprise Guest DJ","v":"Palenque","d":"2026-12-11","t":"9:30pm","u":"https://shotgun.live/en/events/majnun-haus-milaad-ashkan?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"Progressive / melodic","gc":["#b39dff","#2a2250"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Palenque%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Freaky Deaky","x":"Secret Service 3rd Annual Winter Formal","v":"Secret location, Long Beach","d":"2026-12-12","t":"9pm","u":"https://shotgun.live/en/events/3rdwinterformallbc?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.7701,-118.1937,0],"a":"Long Beach","g":"Disco / funky / garage","gc":["#ff8fc8","#40152e"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Secret+location%2C+Long+Beach%2C+Long+Beach+and+OC%2C+CA","r":"","k":0},{"n":"House Music Night","x":"","v":"The Lighthouse Cafe","d":"2026-12-12","t":"11pm","u":"https://www.thelighthousecafe.net/?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=The+Lighthouse+Cafe%2C+Long+Beach+and+OC%2C+CA","r":"","k":0},{"n":"Secret Service 3rd Annual Winter Formal - Swaggy Soirée","x":"","v":"Long Beach, United States 🇺🇸","d":"2026-12-12","t":"8pm","u":"","ll":[33.7701,-118.1937,0],"a":"Long Beach","g":"Tech / minimal","gc":["#ffb454","#3d2a0a"],"age":"","st":"","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Long+Beach%2C+United+States+%F0%9F%87%BA%F0%9F%87%B8%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Secret Service Lbc Winter Formal","x":"","v":"Venue TBA · Long Beach","d":"2026-12-12","t":"9pm","u":"https://shotgun.live/en/events/3rdwinterformallbc?uhandle=salvadorl979&utm_campaign=share_event&utm_term=salvadorl979","ll":null,"a":"South Bay & LB","g":"House","gc":["#9fb4c7","#222d38"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"","r":"","k":1},{"n":"Desert Hearts","x":"Desert Hearts x Loco Disco presents Xmas Hearts ($34)","v":"Loco Disco, Costa Mesa","d":"2026-12-18","t":"9pm","u":"https://shotgun.live/en/venues/loco-disco?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.669,-117.906,1],"a":"Costa Mesa","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Loco+Disco%2C+Costa+Mesa%2C+2968+Randolph+Ave%2C+Costa+Mesa%2C+CA+92626","r":"locodisco","k":0},{"n":"Desert Hearts","x":"Xmas Hearts","v":"Loco Disco","d":"2026-12-18","t":"9pm","u":"https://shotgun.live/en/venues/loco-disco?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.669,-117.906,1],"a":"Costa Mesa","g":"Deep / organic / afro","gc":["#4fd1c5","#0f3a36"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Loco+Disco%2C+2968+Randolph+Ave%2C+Costa+Mesa%2C+CA+92626","r":"locodisco","k":0},{"n":"Reach Long Beach","x":"","v":"DiPiazzas","d":"2026-12-18","t":"9pm","u":"https://www.facebook.com/systemreach123/?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.768,-118.107,1],"a":"Long Beach","g":"House","gc":["#9fb4c7","#222d38"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"i4JNvVHxf7Y","m":"https://www.google.com/maps/search/?api=1&query=DiPiazzas%2C+5205+E+Pacific+Coast+Hwy%2C+Long+Beach%2C+CA+90804","r":"dipiazzas","k":1},{"n":"Dayshift","x":"Dayshift: the 30+ daytime party","v":"Time Nightclub","d":"2026-12-19","t":"5pm","u":"https://otbla.com/events/edm/dayshift-time-nightclub-2026/?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.64,-117.9225,1],"a":"Costa Mesa","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Time+Nightclub%2C+1870+Harbor+Blvd%2C+Costa+Mesa%2C+CA+92627","r":"timenightclub","k":0},{"n":"Funtcase","x":"","v":"The Circle","d":"2026-12-19","t":"9pm","u":"https://seatgeek.com/funtcase-tickets/huntington-beach-california-the-circle-1-2026-12-19-9-pm/concert/18961493?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"Tech / minimal","gc":["#ffb454","#3d2a0a"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=The+Circle%2C+8901+Warner+Ave%2C+Huntington+Beach%2C+CA+92647","r":"","k":1},{"n":"Niiko","x":"Niiko x Swae","v":"Time Nightclub","d":"2026-12-26","t":"10pm","u":"https://www.tixr.com/groups/timenightclub/events/niiko-x-swae-209428?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.64,-117.9225,1],"a":"Costa Mesa","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Time+Nightclub%2C+1870+Harbor+Blvd%2C+Costa+Mesa%2C+CA+92627","r":"timenightclub","k":0},{"n":"Loco Disco","x":"Loco Disco New Year's Eve ($11)","v":"Loco Disco, Costa Mesa","d":"2026-12-31","t":"9pm","u":"https://shotgun.live/en/venues/loco-disco?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.669,-117.906,1],"a":"Costa Mesa","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Loco+Disco%2C+Costa+Mesa%2C+2968+Randolph+Ave%2C+Costa+Mesa%2C+CA+92626","r":"locodisco","k":0},{"n":"Loco Disco New Year's Eve","x":"","v":"Community Lounge","d":"2026-12-31","t":"9pm","u":"https://shotgun.live/en/events/loco-disco-new-years-eve?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"Deep / organic / afro","gc":["#4fd1c5","#0f3a36"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Community+Lounge%2C+2968+Randolph+Ave%2C+Costa+Mesa%2C+CA+92626","r":"locodisco","k":0},{"n":"ARMNHMR","x":"","v":"House Of Blues","d":"2027-01-01","t":"8pm","u":"https://www.ticketmaster.com/event/09006546FB8D70AA?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"18+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=House+Of+Blues%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Wax Motif","x":"","v":"Time Nightclub","d":"2027-01-01","t":"10pm","u":"https://www.ticketweb.com/event/id/14391524?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.64,-117.9225,1],"a":"Costa Mesa","g":"Disco / funky / garage","gc":["#ff8fc8","#40152e"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Time+Nightclub%2C+1870+Harbor+Blvd%2C+Costa+Mesa%2C+CA+92627","r":"timenightclub","k":0},{"n":"ARMNHMR","x":"","v":"House Of Blues","d":"2027-01-02","t":"8pm","u":"https://www.ticketmaster.com/event/0900649CF4A8321F?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"18+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=House+Of+Blues%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Gimme Gimme Disco","x":"Gimme Gimme Disco (18+)","v":"Constellation Room","d":"2027-01-09","t":"8pm","u":"https://www.ticketmaster.com/gimme-gimme-disco-18-santa-ana-california-01-09-2027/event/09006570CAA094AA?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"18+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Constellation+Room%2C+3503+South+Harbor+Boulevard%2C+Santa+Ana","r":"","k":1},{"n":"House of Heavy","x":"HOUSE OF HEAVY (18+)","v":"The Parish at House of Blues Anaheim","d":"2027-01-15","t":"8pm","u":"https://www.ticketmaster.com/house-of-heavy-18-anaheim-california-01-15-2027/event/09006584E1EF4F91?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"18+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=The+Parish+at+House+of+Blues+Anaheim%2C+400+W+Disney+Way%2C+%23337%2C+Anaheim","r":"","k":1},{"n":"Tropical Mlk Sunday Showcase","x":"Tropical Mlk Sunday Showcase w/ Mark Quark, Ben Annand, and DJ Dazy","v":"Deep End Live","d":"2027-01-17","t":"9pm","u":"https://www.etix.com/ticket/p/51070493?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.8445,-118.3925,1],"a":"Redondo & South Bay","g":"Progressive / melodic","gc":["#b39dff","#2a2250"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Deep+End+Live%2C+100+Fishermans+Wharf+Unit+I%2C+Redondo+Beach%2C+CA+90277","r":"deependlive","k":1},{"n":"Doc Martin","x":"","v":"Deep End Live","d":"2027-01-30","t":"9pm","u":"https://www.etix.com/ticket/p/49338274?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.8445,-118.3925,1],"a":"Redondo & South Bay","g":"Deep / organic / afro","gc":["#4fd1c5","#0f3a36"],"age":"21+","st":"On sale","sr":"","w":false,"i":"https://cdn-images.dzcdn.net/images/artist/970d28b6e3b4bc4ee4c5fc3fd5ab2c2b/1000x1000-000000-80-0-0.jpg","y":"O08TtKP54oE","m":"https://www.google.com/maps/search/?api=1&query=Deep+End+Live%2C+100+Fishermans+Wharf+Unit+I%2C+Redondo+Beach%2C+CA+90277","r":"deependlive","k":1},{"n":"Mark Farina Mushroom Jazz","x":"","v":"Deep End Live","d":"2027-02-06","t":"9pm","u":"https://www.etix.com/ticket/p/60282363?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":[33.8445,-118.3925,1],"a":"Redondo & South Bay","g":"Deep / organic / afro","gc":["#4fd1c5","#0f3a36"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"3DuRjy2UGCg","m":"https://www.google.com/maps/search/?api=1&query=Deep+End+Live%2C+100+Fishermans+Wharf+Unit+I%2C+Redondo+Beach%2C+CA+90277","r":"deependlive","k":1},{"n":"Hi I'm Ghost","x":"Hi I'm Ghost, Sythyst","v":"The Circle OC","d":"2027-02-13","t":"9pm","u":"https://wl.eventim.us/event/HI-IM-GHOST-Hungtington-Beach-CA/711229?afflky=SteveVerdugo&utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"21+","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=The+Circle+OC%2C+Long+Beach+and+OC%2C+CA","r":"","k":1},{"n":"Calvin Harris - North America Tour","x":"","v":"Honda Center","d":"2027-05-20","t":"8pm","u":"https://www.ticketmaster.com/event/09006555CCBD0EA8?utm_source=thehouseradar&utm_medium=referral&utm_campaign=oc","ll":null,"a":"","g":"House","gc":["#9fb4c7","#222d38"],"age":"","st":"On sale","sr":"","w":false,"i":"","y":"","m":"https://www.google.com/maps/search/?api=1&query=Honda+Center%2C+2695+E+Katella+Ave%2C+Anaheim%2C+CA+92806","r":"","k":1}],"today":"2026-12-10","areas":["Long Beach","Costa Mesa","Huntington Beach","Redondo & South Bay","Santa Ana & Anaheim"]}</script>
+<script>
+(function(){
+var KEY='',TS='light_all',TIP='near',HEARD='https://getheard.live/?utm_source=lahouseradar&utm_medium=referral&utm_campaign=map',D=JSON.parse(document.getElementById('data').textContent),S=D.shows,T=new Date(D.today+'T12:00:00');
+var st={view:'split',range:'',area:'',near:false,me:null,sel:null};
+/* Nov 28 (Mo): Split (map + list), Map, List. The old Map view (map with its list under it) is now Split. */
+try{var sv=JSON.parse(localStorage.getItem('explore')||'{}');if(sv.view)st.view=sv.v===2?sv.view:(sv.view==='list'?'list':'split');if(sv.area)st.area=sv.area;}catch(e){}
+function save(){try{localStorage.setItem('explore',JSON.stringify({view:st.view,area:st.area,v:2}));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function iso(d){return d.toISOString().slice(0,10);}
+function add(n){var d=new Date(T);d.setDate(d.getDate()+n);return iso(d);}
+var dow=T.getDay(),fri=add((5-dow+7)%7),sun=add(((5-dow+7)%7)+2);if(dow===0){fri=add(-2);sun=add(0);}if(dow===6){fri=add(-1);sun=add(1);}
+var RANGES=[['tonight','Tonight',D.today,D.today],['tmrw','Tmrw',add(1),add(1)],['wknd','Weekend',fri<D.today?D.today:fri,sun],['week','7 Days',D.today,add(6)],['all','All',D.today,'9999']];
+function inRange(s,r){return s.d>=r[2]&&s.d<=r[3];}
+function R(){return RANGES.filter(function(r){return r[0]===st.range;})[0]||RANGES[3];}
+if(!st.range){st.range=S.some(function(s){return s.d===D.today;})?'tonight':'week';}
+function miles(a,b){var r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2),h=x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y;return 7917.6*Math.asin(Math.sqrt(h));}
+function dlab(s){var d=new Date(s+'T12:00:00');if(s===D.today)return 'Tonight';if(s===add(1))return 'Tomorrow';return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function ini(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();}
+function card(s,k,showDay){
+ var d=st.me&&s.ll?miles(st.me,s.ll):null;
+ var sub=(showDay?esc(dlab(s.d))+' · ':'')+esc(s.v)+(s.t?' · '+esc(s.t):'')+(d!=null?' · <span class="dist">'+(s.ll[2]?'':'≈')+(d<10?d.toFixed(1):Math.round(d))+' mi</span>':'');
+ var tags=(s.k?'<i class="ok">'+'✓✓✓'.slice(0,s.k)+' House</i>':'')+(s.g?'<i>'+esc(s.g)+'</i>':'')+(s.age?'<i>'+(s.age.toLowerCase()==='all ages'?'All ages':'Ages '+esc(s.age))+'</i>':'<i>Age not listed</i>')+(s.st?'<i>'+esc(s.st)+'</i>':'')+(s.a?'<i>'+esc(s.a)+'</i>':'');
+ var links=(s.m?'<a href="'+esc(s.m)+'" target="_blank" rel="noopener">Directions</a>':'')+(s.r?'<a href="rooms.html#'+esc(s.r)+'">Room notes</a>':'')
+  +(s.y?'<a href="https://www.youtube.com/watch?v='+esc(s.y)+'" target="_blank" rel="noopener">Watch a set</a>':'')
+  +'<a href="https://open.spotify.com/search/'+encodeURIComponent(s.n)+'" target="_blank" rel="noopener">Spotify</a>';
+ return '<div class="card'+(s.w?' pick':'')+'" data-k="'+k+'"><div class="cm" tabindex="0" role="button" aria-expanded="false">'
+  +'<div class="av">'+(s.i?'<img src="'+esc(s.i)+'" alt="" loading="lazy">':esc(ini(s.n)))+'</div>'
+  +'<div class="mid"><div class="nm">'+(s.w?'★ ':'')+esc(s.n)+(s.k===3?'<span class="trip" title="Triple-checked house">✓✓✓</span>':'')+'</div><div class="sub">'+sub+'</div>'+(s.sr?'<span class="flag">🔥 '+esc(s.sr)+'</span>':'')+'</div>'
+  +(s.u?'<a class="tix" href="'+esc(s.u)+'" target="_blank" rel="noopener">Tickets</a>':'<span class="tix off">No link</span>')+'</div>'
+  +'<div class="det">'+(s.x?'<div class="x">'+esc(s.x)+'</div>':'')+'<div class="t">'+tags+'</div><div class="l">'+links+'</div>'
+  +'<div class="vote" data-vote></div></div></div>';}
+function inRangeList(){var r=R();return S.map(function(s,i){return [s,i];}).filter(function(p){return inRange(p[0],r);});}
+function shown(){return inRangeList().filter(function(p){return !st.area||(p[0].a||'Other')===st.area;});}
+function chipsRange(){return RANGES.map(function(r){var n=S.filter(function(s){return inRange(s,r);}).length;
+ return '<button class="chip" data-range="'+r[0]+'" aria-pressed="'+(st.range===r[0])+'"'+(n?'':' disabled')+'>'+r[1]+'<span>'+n+'</span></button>';}).join('');}
+function whereRow(){var list=inRangeList();return '<button class="chip nearc" data-near aria-pressed="'+st.near+'" title="'+esc(st.err||'Closest first. Your location stays on your phone.')+'">📍 Nearest</button><span class="vsep" aria-hidden="true"></span>'+chipsArea(list);}
+function chipsArea(list){var c={};list.forEach(function(p){var a=p[0].a||'Other';c[a]=(c[a]||0)+1;});
+ var names=D.areas.concat(['Other']).filter(function(a){return c[a];});if(st.area&&!c[st.area])st.area='';
+ return '<button class="chip" data-area="" aria-pressed="'+(!st.area)+'">All<span>'+list.length+'</span></button>'
+  +names.map(function(a){return '<button class="chip" data-area="'+esc(a)+'" aria-pressed="'+(st.area===a)+'">'+esc(a)+'<span>'+c[a]+'</span></button>';}).join('');}
+function heard(){return '<a class="heard" href="'+HEARD+'" target="_blank" rel="noopener"><span class="hi">🎤</span><span><b>We\'re here to help you find music.</b>'
+ +'<small>Nothing here catching your vibe? Try <u>GetHeard.live</u> for smaller rooms and live sets tonight.</small></span><span class="ha">↗</span></a>';}
+function renderList(){var list=shown(),h=TIP==='top'?heard():'';
+ if(st.err)h+='<div class="hint">'+esc(st.err)+'</div>';
+ if(!list.length){return h+'<div class="empty">No shows here for these nights. Try another area or more nights.</div>';}
+ if(st.near&&st.me){list=list.slice().sort(function(a,b){var x=a[0].ll?miles(st.me,a[0].ll):1e9,y=b[0].ll?miles(st.me,b[0].ll):1e9;return x-y;});
+  return h+list.map(function(p){return card(p[0],p[1],R()[2]!==R()[3]);}).join('')+(TIP==='near'?heard():'');}
+ var last='';list.forEach(function(p){var s=p[0];if(s.d!==last){last=s.d;var n=list.filter(function(q){return q[0].d===s.d;}).length;
+  h+='<div class="day"><b>'+esc(dlab(s.d))+'</b><span>'+n+' show'+(n>1?'s':'')+'</span></div>';}h+=card(s,p[1],false);});
+ return h+(TIP==='near'?heard():'');}
+/* ---- map: CARTO dark tiles, a small pan/zoom of our own (no library) ---- */
+var M={z:12,cx:0,cy:0,tiles:{}};
+function lx(l,z){return (l+180)/360*256*Math.pow(2,z);}
+function ly(a,z){var r=a*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256*Math.pow(2,z);}
+function rooms(){var g={};shown().forEach(function(p){var s=p[0];if(!s.ll)return;var k=s.ll[0].toFixed(4)+','+s.ll[1].toFixed(4);(g[k]=g[k]||{k:k,ll:s.ll,v:s.v,list:[]}).list.push(p);});
+ return Object.keys(g).map(function(k){return g[k];});}
+function center(force){var Rm=rooms();if(M.cx&&!force)return;var la=34.06,lo=-118.30;
+ if(Rm.length){var a=Rm.map(function(r){return r.ll[0];}).sort(),b=Rm.map(function(r){return r.ll[1];}).sort();la=a[a.length>>1];lo=b[b.length>>1];}
+ M.cx=lx(lo,M.z);M.cy=ly(la,M.z);}
+function drawMap(){var box=document.querySelector('.mapbox');if(!box)return;var W=box.clientWidth,H=box.clientHeight,z=M.z,n=Math.pow(2,z);
+ var t=box.querySelector('.tiles'),o=box.querySelector('.pins');
+ if(M.box!==t){M.tiles={};M.box=t;}               /* the map box was rebuilt: its tiles must be loaded again */
+ M.view={x0:M.cx-W/2,x1:M.cx+W/2,y0:M.cy-H/2,y1:M.cy+H/2,z:z};
+ var want={},x0=Math.floor((M.cx-W/2)/256),x1=Math.floor((M.cx+W/2)/256),y0=Math.floor((M.cy-H/2)/256),y1=Math.floor((M.cy+H/2)/256);
+ for(var tx=x0;tx<=x1;tx++)for(var ty=y0;ty<=y1;ty++){if(ty<0||ty>=n)continue;var k=z+'/'+(((tx%n)+n)%n)+'/'+ty+'@'+tx;want[k]=1;
+  if(!M.tiles[k]){var im=new Image();im.alt='';im.decoding='async';im.style.left=tx*256+'px';im.style.top=ty*256+'px';
+   var tp=z+'/'+(((tx%n)+n)%n)+'/'+ty+(devicePixelRatio>1?'@2x':'')+'.png';
+   im.src=KEY?'https://basemaps.cartocdn.com/rastertiles/'+TS+'/'+tp+'?key='+KEY:'https://'+'abcd'[(tx+ty)&3]+'.basemaps.cartocdn.com/'+TS+'/'+tp;t.appendChild(im);M.tiles[k]=im;}}
+ Object.keys(M.tiles).forEach(function(k){if(!want[k]){M.tiles[k].remove();delete M.tiles[k];}});
+ var tr='translate3d('+Math.round(W/2-M.cx)+'px,'+Math.round(H/2-M.cy)+'px,0)';t.style.transform=o.style.transform=tr;
+ var h='',P=rooms().map(function(r){return {r:r,x:lx(r.ll[1],z),y:ly(r.ll[0],z),n:r.list.length};}).sort(function(a,b){return b.n-a.n;}),G=[];
+ P.forEach(function(p){var g=G.filter(function(g){return Math.abs(g.x-p.x)<34&&Math.abs(g.y-p.y)<34;})[0];
+  if(g){g.m.push(p);g.n+=p.n;}else G.push({x:p.x,y:p.y,n:p.n,m:[p]});});
+ M.clu=G;
+ G.forEach(function(g,i){var rs=g.m.map(function(p){return p.r;}),now=rs.some(function(r){return r.list.some(function(q){return q[0].d===D.today;});});
+  if(g.m.length===1){var r=rs[0];
+   h+='<button class="pin'+(now?' now':'')+(r.ll[2]?'':' rough')+(st.sel===r.k?' sel':'')+'" data-pin="'+esc(r.k)+'" style="left:'+g.x.toFixed(1)+'px;top:'+g.y.toFixed(1)+'px" aria-label="'+esc(r.v)+', '+g.n+' show'+(g.n>1?'s':'')+'">'+g.n+'</button>';}
+  else h+='<button class="pin clu'+(now?' now':'')+'" data-clu="'+i+'" style="left:'+g.x.toFixed(1)+'px;top:'+g.y.toFixed(1)+'px" aria-label="'+g.m.length+' rooms, '+g.n+' shows: zoom in">'+g.n+'</button>';});
+ if(st.me)h+='<div class="me" style="left:'+lx(st.me[1],z).toFixed(1)+'px;top:'+ly(st.me[0],z).toFixed(1)+'px"></div>';
+ o.innerHTML=h;}
+function onScreen(){var v=M.view;return shown().filter(function(p){var s=p[0];if(!s.ll)return false;if(!v)return true;
+ var x=lx(s.ll[1],v.z),y=ly(s.ll[0],v.z);return x>=v.x0&&x<=v.x1&&y>=v.y0&&y<=v.y1;});}
+function sheetHtml(){if(st.view!=='split')return '';var Rm=rooms(),sel=Rm.filter(function(r){return r.k===st.sel;})[0],nol=shown().filter(function(p){return !p[0].ll;}).length,multi=R()[2]!==R()[3];
+ var L=onScreen();if(sel){var ks={};sel.list.forEach(function(p){ks[p[1]]=1;});L=sel.list.concat(L.filter(function(p){return !ks[p[1]];}));}
+ else if(st.near&&st.me)L=L.slice().sort(function(a,b){return miles(st.me,a[0].ll)-miles(st.me,b[0].ll);});
+ var h='<div class="sheet"><div class="lh"><b>On the map now · '+L.length+' show'+(L.length===1?'':'s')+'</b><span>'+(sel?'<button class="clr" data-clear>Show all</button>':(st.near&&st.me?'Nearest first':'Curated order'))+'</span></div>';
+ h+=L.length?L.map(function(p){var c=card(p[0],p[1],multi);return sel&&sel.list.some(function(q){return q[1]===p[1];})?c.replace('class="card','class="card hl'):c;}).join('')
+  :'<div class="hint">No pins in this part of the map. Zoom out or drag to see more.</div>';
+ h+='<div class="hint">Tap a pin to see one room; big bubbles hold several rooms, tap to zoom in.'+(nol?' '+nol+' show'+(nol>1?'s have':' has')+' no address yet: see the List.':'')+'</div>';
+ return h+(TIP==='near'?heard():'')+'</div>';}
+/* the little card on the map for the room you tapped */
+function popHtml(){var r=rooms().filter(function(x){return x.k===st.sel;})[0];if(!r)return '';var s=r.list[0][0],n=r.list.length,d=st.me?miles(st.me,r.ll):null;
+ return '<div class="pop" role="dialog" aria-label="'+esc(r.v)+'"><div class="pt"><span class="pa">'+esc(s.a||'LA')+'</span>'+(d!=null?'<span class="pd">'+(d<10?d.toFixed(1):Math.round(d))+' mi</span>':'')+'<button class="px" data-clear aria-label="Close">✕</button></div>'
+  +'<div class="pn">'+(s.w?'★ ':'')+esc(s.n)+(n>1?' <small>+'+(n-1)+' more</small>':'')+'</div><div class="pv">'+esc(r.v)+' · '+esc(dlab(s.d))+(s.t?' · '+esc(s.t):'')+'</div>'
+  +'<div class="pb">'+(s.y?'<a class="pplay" href="https://www.youtube.com/watch?v='+esc(s.y)+'" target="_blank" rel="noopener">▶ Watch a set</a>':(s.m?'<a class="pplay" href="'+esc(s.m)+'" target="_blank" rel="noopener">Directions</a>':'<span></span>'))
+  +(s.u?'<a class="tix" href="'+esc(s.u)+'" target="_blank" rel="noopener">Tickets</a>':'<span class="tix off">No link</span>')+'</div></div>';}
+function syncPop(){var box=document.querySelector('.mapbox');if(!box)return;var o=box.querySelector('.pop');if(o)o.remove();if(st.sel)box.insertAdjacentHTML('beforeend',popHtml());}
+function syncSheet(){var old=document.querySelector('.sheet');if(old&&st.view==='split')old.outerHTML=sheetHtml();}
+var sheetT=0;function sheetSoon(){if(st.sel)return;clearTimeout(sheetT);sheetT=setTimeout(syncSheet,250);}
+function renderMap(){
+ var h=(TIP==='top'?heard():'')+'<div class="'+(st.view==='split'?'split':'solo')+'"><div class="mapcol"><div class="mapbox"><div class="tiles"></div><div class="pins"></div><div class="mbtn"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button><button data-loc aria-label="Show where I am">⌖</button></div>'
+  +'<div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div></div></div>';
+ return h+(st.view==='split'?'<div class="listcol">'+sheetHtml()+'</div>':'')+'</div>';}
+function render(){var app=document.getElementById('app');
+ document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===st.view);});
+ document.getElementById('ranges').innerHTML='<span class="rl">When</span>'+chipsRange();document.getElementById('where').innerHTML=whereRow();
+ document.getElementById('wrap').className='wrap v-'+st.view;
+ app.innerHTML=st.view==='list'?renderList():renderMap();
+ if(st.view!=='list'){center();drawMap();syncSheet();syncPop();}}
+/* fly the map to a set of shows (an area, or everything on), fitting them on screen */
+function fit(list,anim){var box=document.querySelector('.mapbox');if(!box)return;var pts=list.filter(function(p){return p[0].ll;}).map(function(p){return p[0].ll;});if(!pts.length)return;
+ var la=pts.map(function(p){return p[0];}),lo=pts.map(function(p){return p[1];}),a0=Math.min.apply(0,la),a1=Math.max.apply(0,la),o0=Math.min.apply(0,lo),o1=Math.max.apply(0,lo),W=box.clientWidth,H=box.clientHeight,z=15;
+ while(z>9&&(lx(o1,z)-lx(o0,z)>W*.8||ly(a0,z)-ly(a1,z)>H*.72))z--;
+ var la_=(a0+a1)/2,lo_=(o0+o1)/2;fly(la_,lo_,z,anim);}
+function fly(la,lo,z,anim,dy){if(z!==M.z){var k=Math.pow(2,z-M.z);M.cx*=k;M.cy*=k;M.z=z;Object.keys(M.tiles).forEach(function(t){M.tiles[t].remove();});M.tiles={};}
+ var tx=lx(lo,z),ty=ly(la,z)+(dy||0),fx=M.cx,fy=M.cy,t0=0,dur=(anim===false||matchMedia('(prefers-reduced-motion: reduce)').matches)?0:520;
+ if(!dur||!fx){M.cx=tx;M.cy=ty;drawMap();syncSheet();return;}
+ function step(ts){if(!t0)t0=ts;var u=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-u,3);M.cx=fx+(tx-fx)*e;M.cy=fy+(ty-fy)*e;drawMap();if(u<1)requestAnimationFrame(step);else syncSheet();}
+ requestAnimationFrame(step);}
+function locate(cb){if(!navigator.geolocation){st.err='Location isn’t available in this browser.';render();return;}
+ navigator.geolocation.getCurrentPosition(function(p){st.me=[p.coords.latitude,p.coords.longitude];st.err='';cb&&cb();render();},
+  function(e){st.near=false;st.err=e.code===1?'Location is off for this page. Turn it on in your browser settings.':'Couldn’t find you just now.';render();},{timeout:15000,maximumAge:300000});}
+document.addEventListener('click',function(e){var b;
+ if((b=e.target.closest('[data-view]'))){st.view=b.getAttribute('data-view');save();render();return;}
+ if((b=e.target.closest('[data-range]'))){st.range=b.getAttribute('data-range');st.sel=null;M.cx=0;render();if(st.view!=='list')fit(shown(),false);return;}
+ if((b=e.target.closest('[data-area]'))){st.area=b.getAttribute('data-area');st.sel=null;save();render();if(st.view!=='list')fit(shown());return;}
+ if((b=e.target.closest('[data-near]'))){st.near=!st.near;if(st.near&&!st.me)locate(function(){if(st.view!=='list'){M.cx=lx(st.me[1],M.z);M.cy=ly(st.me[0],M.z);}});else render();return;}
+ if((b=e.target.closest('[data-clear]'))){st.sel=null;syncSheet();syncPop();drawMap();return;}
+ if((b=e.target.closest('[data-clu]'))){var g=M.clu[+b.getAttribute('data-clu')];if(g){M.cx=g.x;M.cy=g.y;zoom(M.z>=15?2:1);}return;}
+ if((b=e.target.closest('[data-pin]'))){st.sel=st.sel===b.getAttribute('data-pin')?null:b.getAttribute('data-pin');syncSheet();syncPop();drawMap();
+  var rr=rooms().filter(function(x){return x.k===st.sel;})[0],bx=document.querySelector('.mapbox');if(rr&&bx)fly(rr.ll[0],rr.ll[1],M.z,true,bx.clientHeight*.2);
+  var hl=document.querySelector('.listcol .card.hl');if(hl){var lc=document.querySelector('.listcol');if(lc&&lc.scrollHeight>lc.clientHeight+4)lc.scrollTop=0;else hl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}return;}
+ if((b=e.target.closest('[data-z]'))){zoom(+b.getAttribute('data-z'));return;}
+ if((b=e.target.closest('[data-loc]'))){locate(function(){M.cx=lx(st.me[1],M.z);M.cy=ly(st.me[0],M.z);setTimeout(syncSheet,0);});return;}
+ if(e.target.closest('a'))return;
+ if((b=e.target.closest('.cm'))){var c=b.parentNode;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));}});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('cm')){e.preventDefault();e.target.click();}});
+function zoom(d,px,py){var z2=Math.max(9,Math.min(17,M.z+d));if(z2===M.z)return;var k=Math.pow(2,z2-M.z);M.cx*=k;M.cy*=k;M.z=z2;Object.keys(M.tiles).forEach(function(t){M.tiles[t].remove();});M.tiles={};drawMap();sheetSoon();}
+var P={},drag=null;
+document.addEventListener('pointerdown',function(e){var box=e.target.closest('.mapbox');if(!box||e.target.closest('button'))return;P[e.pointerId]=[e.clientX,e.clientY];
+ var ids=Object.keys(P);if(ids.length===1)drag={x:e.clientX,y:e.clientY,cx:M.cx,cy:M.cy};else if(ids.length===2){var a=P[ids[0]],b=P[ids[1]];drag={pinch:Math.hypot(a[0]-b[0],a[1]-b[1])};}});
+addEventListener('pointermove',function(e){if(!P[e.pointerId]||!drag)return;P[e.pointerId]=[e.clientX,e.clientY];var ids=Object.keys(P);
+ if(drag.pinch&&ids.length===2){var a=P[ids[0]],b=P[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d/drag.pinch>1.6){zoom(1);drag.pinch=d;}else if(d/drag.pinch<.62){zoom(-1);drag.pinch=d;}return;}
+ if(drag.pinch)return;M.cx=drag.cx-(e.clientX-drag.x);M.cy=drag.cy-(e.clientY-drag.y);if(!M.raf)M.raf=requestAnimationFrame(function(){M.raf=0;drawMap();});sheetSoon();});
+function up(e){delete P[e.pointerId];if(!Object.keys(P).length)drag=null;}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+document.addEventListener('wheel',function(e){if(!e.target.closest('.mapbox'))return;e.preventDefault();zoom(e.deltaY<0?1:-1);},{passive:false});
+addEventListener('resize',function(){if(st.view!=='list')drawMap();});
+render();
+})();
+</script>
+</body></html>

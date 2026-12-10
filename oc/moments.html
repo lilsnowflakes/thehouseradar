@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><style id="radarsym">@font-face{font-family:RadarSym;src:url(fonts/radarsym-a.woff2) format('woff2');unicode-range:U+00AB,U+00B0,U+00B1,U+00BB,U+00BC,U+00BD,U+00D7,U+00F7,U+2013,U+2014,U+2022,U+2026,U+2032,U+2033,U+2039,U+203A,U+2153,U+2190,U+2191,U+2192,U+2193,U+2194,U+2196,U+2197,U+2198,U+2199,U+21BA,U+21BB,U+21D4,U+21E5,U+2212,U+2248,U+22EE,U+2302,U+23CF,U+25A0,U+25A1,U+25AA,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6,U+25C7,U+25CB,U+25CC,U+25CF,U+2600,U+2601,U+2602,U+2605,U+2606,U+2630,U+263D,U+263E,U+2661,U+2665,U+266A,U+266B,U+266C,U+2699,U+26A0,U+2708,U+270E,U+2713,U+2714,U+2715,U+2716,U+2717,U+2718,U+271A,U+275A,U+27F2,U+27F3,U+2B06,U+2B07;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-b.woff2) format('woff2');unicode-range:U+2316,U+23ED,U+23EE,U+23EF,U+23F8,U+23F9,U+23FA,U+26C8,U+2921,U+2922;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-jp.woff2) format('woff2');unicode-range:U+30A3,U+30A6,U+30B5,U+30B7,U+30B9,U+30BC,U+30C0,U+30C6,U+30CF,U+30EB,U+30EC,U+30ED,U+30F3,U+30FB,U+30FC;font-display:swap}</style><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://api.deezer.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src https://*.apple.com https://*.mzstatic.com https://*.dzcdn.net https: data:; connect-src 'self' https://api.open-meteo.com https://*.goatcounter.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.apple.com https://*.mzstatic.com https://forminit.com https://docs.google.com https://api.tomtom.com https://lahr-moments.lahouseradar.workers.dev; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://w.soundcloud.com https://open.spotify.com; object-src 'none'; base-uri 'self'; form-action https://forminit.com https://formsubmit.co"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="House Radar">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Moments · The House Radar</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="The House Radar"><meta property="og:title" content="Moments · The House Radar"><meta property="og:description" content="Photos from the floor at LA house nights."><meta property="og:url" content="https://thehouseradar.com/oc/moments.html"><meta property="og:image" content="https://thehouseradar.com/oc/og.jpg?v=2026121019"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The House Radar: house music in Long Beach and OC tonight"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thehouseradar.com/oc/og.jpg?v=2026121019"><meta name="twitter:site" content="@thehouseradar"><meta name="description" content="Photos from the floor at LA house nights.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#05070d;color:#eaf6ff;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif,RadarSym}
+.bar{position:sticky;top:0;z-index:5;max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px 16px;
+ background:linear-gradient(#05070dee,#05070d99 60%,#05070d00)}
+.ib,.pill{background:rgba(17,26,48,.74);border:1px solid rgba(124,245,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eaf6ff}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:0}
+.ib:active{transform:scale(.94)}.ib:focus-visible,figure.m:focus-visible{outline:2px solid #7cf5ff;outline-offset:2px}
+.pill{flex:1;min-width:0;height:44px;border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 14px 0 6px;border-color:transparent;
+ background:linear-gradient(rgba(11,17,32,.86),rgba(11,17,32,.86)) padding-box,conic-gradient(from 200deg,#7cf5ff,#b58cff,#ff8ad8,#ffd27a,#7cf5ff) border-box}
+.pill img{width:28px;height:28px;border-radius:50%;flex:none}
+.pill h1{margin:0;font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill h1 span{font-weight:500;font-size:14px;color:#a9bbe0;text-shadow:none}
+.cols{display:flex;align-items:flex-start;gap:7px;padding:0 7px 28px;max-width:1000px;margin:0 auto}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px}
+figure.m{margin:0;border-radius:14px;overflow:hidden;background:#111a30;cursor:zoom-in;box-shadow:0 0 0 1px rgba(124,245,255,.10)}
+figure.m img{display:block;width:100%;height:auto}figure.m figcaption{display:none}
+.fly{display:block;position:relative;border-radius:14px;overflow:hidden;background:#111a30;color:#eaf6ff;text-decoration:none;box-shadow:0 0 0 1px rgba(181,140,255,.22)}
+.fly img{display:block;width:100%;height:auto}
+.ft{position:absolute;left:7px;bottom:7px;max-width:calc(100% - 14px);padding:4px 9px;border-radius:999px;background:rgba(5,7,13,.7);border:1px solid rgba(124,245,255,.25);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fly:focus-visible{outline:2px solid #7cf5ff;outline-offset:2px}
+@media (min-width:700px){.cols,.col{gap:12px}.cols{padding:0 16px 40px}figure.m,.fly{border-radius:18px}.bar{padding-left:16px;padding-right:16px}}
+@media (hover:hover){figure.m img,.fly img{transition:transform .3s ease}figure.m:hover img,.fly:hover img{transform:scale(1.03)}}
+.empty{color:#a9bbe0;text-align:center;padding:60px 24px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}.mo{font:600 13px monospace,RadarSym;letter-spacing:2px;text-transform:uppercase;color:#7cf5ff;margin:18px 0 10px}
+.foot{text-align:center;font-size:13px;color:#7f93bd;padding:0 16px 48px}.foot a{color:#a9bbe0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#111a30;border:1px solid rgba(124,245,255,.3);color:#eaf6ff;
+ padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:8}#toast.on{opacity:1;transform:translate(-50%,0)}
+#lb{position:fixed;inset:0;background:rgba(5,7,13,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;opacity:0;pointer-events:none;
+ transition:opacity .22s ease;align-items:center;justify-content:center;z-index:9;flex-direction:column;padding:16px}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:100%;max-height:78vh;border-radius:14px;transition:opacity .25s,transform .32s cubic-bezier(.2,.9,.25,1.15);
+ transform:translateY(14px) scale(.92);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+#lb.on img{transform:none}
+#lb p{color:#ddd;text-align:center;max-width:680px;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}#lb p span{color:#999;font-size:13px}
+#lb button{position:absolute;top:50%;background:#0008;color:#fff;border:1px solid #fff3;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+#lb .p{left:12px}#lb .n{right:12px}#lb .x{top:14px;right:14px}
+@media (prefers-reduced-motion:reduce){figure.m img,#lb img,#toast,.ib{transition:none}}
+.wt{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#111a30;box-shadow:0 0 0 1px rgba(255,92,180,.22)}
+.wt video,.wt img{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover;background:#111a30}
+.wt figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,#000c);font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.wt figcaption a{color:#9fd;opacity:.75;text-decoration:none}.wt .live{position:absolute;top:8px;left:8px;font:700 10px system-ui,RadarSym;letter-spacing:.08em;
+ padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.wnote{font-size:13px;color:#a9bbe0;text-align:center}.wnote a{color:#7cf5ff}
+@media (min-width:700px){.wt{border-radius:18px}}
+</style><style>html{background:#05070d}body{background:radial-gradient(90% 60% at 50% 0%,#101a33 0%,#05070d 70%) fixed!important;font-family:ui-sans-serif,-apple-system,'SF Pro Text','Segoe UI',Inter,Roboto,sans-serif,RadarSym!important}.evrow,details.sec{background:rgba(255,255,255,.035)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(124,245,255,.16)!important;font-family:inherit!important;border-radius:14px!important}details.sec>summary{font-family:inherit!important;letter-spacing:.4px}#highlight,#highlight-next{border:1px solid transparent!important;background:linear-gradient(#0b1120,#0b1120) padding-box,conic-gradient(from 200deg,#7cf5ff,#b58cff,#ff8ad8,#ffd27a,#7cf5ff) border-box!important;font-family:inherit!important}.tix,.hlcard a[style*='background:#7cf5ff']{background:linear-gradient(90deg,#7cf5ff,#b58cff)!important;color:#05070d!important;font-weight:600}.fchip[aria-pressed=true]{background:linear-gradient(90deg,#7cf5ff,#b58cff)!important;border-color:transparent!important}.sc{font-variant-numeric:tabular-nums}h1,h2,details.sec>summary,div[style*='letter-spacing:2px'],.sc{text-shadow:0 0 6px rgba(255,113,206,.75),0 0 16px rgba(181,140,255,.45)}</style><style>.evrow .nm a{color:#eaf6ff!important}.evrow .vn,.evrow .vn a,.evrow .vn .st{color:#9aa3b8!important}html.ca .evrow .vn{opacity:1}.evrow.open .vn a[href^='rooms.html']{color:#7cf5ff!important}.evrow .sorisk{color:#ffb347!important;background:#2b1a08}</style><style>body[data-style=vinyl] .vjump{display:none!important}.vbar2{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 10px;padding:4px 0 6px;border-bottom:1px solid rgba(255,255,255,.08)}.vbar2::-webkit-scrollbar{display:none}.vbar2 .vg{display:flex;gap:6px;flex:none}.vbar2 .vsep{flex:none;width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px}.vbar2 button,.vbar2 .vcal,.vbar2 a.vk{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid rgba(255,255,255,.34);background:transparent;color:#eef4ff;font:600 13.5px inherit,RadarSym;font-family:inherit;cursor:pointer;white-space:nowrap;text-decoration:none;transition:border-color .15s ease,color .15s ease,background-color .15s ease}.vbar2 button small{opacity:.6;font-weight:500}.vbar2 a.vk{height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:18px!important;box-sizing:border-box;font-size:13.5px!important;margin:0!important;line-height:1!important}.vbar2 button:hover,.vbar2 .vcal:hover{border-color:rgba(255,255,255,.6)}.vbar2 button[aria-pressed=true],.vbar2 .vcal.on{border-color:#7cf5ff;color:#7cf5ff;background:rgba(124,245,255,.1)}.vbar2 button:disabled{opacity:.32;cursor:default}.vbar2 button:focus-visible,.vbar2 .vcal:focus-within,.vbar2 a.vk:focus-visible{outline:2px solid #7cf5ff;outline-offset:2px}.vbar2 .vcal input{background:transparent;border:0;color:inherit;font:inherit;color-scheme:dark;width:122px;padding:0}.vbar2 .vcal:not(.on) input::-webkit-datetime-edit{opacity:.6}.evrow.aoff,details.sec.aoff,.dl.aoff{display:none!important}.vnone{margin:6px 0 12px;color:#9fb3cf;font-size:14px}.vnone[hidden]{display:none}.vnone button{margin-left:6px;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid #7cf5ff;background:transparent;color:#7cf5ff;cursor:pointer}</style><style>html{overflow-x:clip}</style><link rel="canonical" href="https://thehouseradar.com/oc/moments.html"><meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thehouseradar.com/oc/#org","name":"The House Radar","url":"https://thehouseradar.com/oc/","logo":{"@type":"ImageObject","url":"https://thehouseradar.com/oc/icon-512.png","width":512,"height":512},"areaServed":{"@type":"City","name":"Long Beach and OC"},"knowsAbout":["House music","Electronic dance music","Nightlife"],"sameAs":[]},{"@type":"WebSite","@id":"https://thehouseradar.com/oc/#website","url":"https://thehouseradar.com/oc/","name":"The House Radar","inLanguage":"en-US","description":"Every house music night in Long Beach and OC, updated twice a day.","publisher":{"@id":"https://thehouseradar.com/oc/#org"}},{"@type":"CollectionPage","@id":"https://thehouseradar.com/oc/moments.html#page","url":"https://thehouseradar.com/oc/moments.html","name":"Moments · The House Radar","inLanguage":"en-US","isPartOf":{"@id":"https://thehouseradar.com/oc/#website"},"description":"Photos from the floor at LA house nights.","breadcrumb":{"@id":"https://thehouseradar.com/oc/moments.html#crumbs"}},{"@type":"BreadcrumbList","@id":"https://thehouseradar.com/oc/moments.html#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thehouseradar.com/oc/"},{"@type":"ListItem","position":2,"name":"Moments","item":"https://thehouseradar.com/oc/moments.html"}]}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'oc'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
+   One click listener for the whole site, so no page needs its own tracking code.
+   Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
+   (full detail only for visitors who tap Allow on the stats bar). No names, emails or locations are ever sent. */
+(function(){
+  var GA_KEY='lahr_ga';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function clean(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n||100)}
+  function host(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function pageType(){
+    var p=location.pathname.split('/').pop()||'index.html';
+    if(/^dj-/.test(p))return 'dj_page';
+    if(/^city-/.test(p))return 'city_page';
+    if(/^fest-/.test(p))return 'festival_page';
+    var m=p.match(/^(index|list|map|car|rooms|djs|moments|cities|festivals|posters|terms|snow|clip)/);
+    return m?m[1]:'other';
+  }
+  function daysOut(d){
+    if(!d)return '';
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+    now.setHours(0,0,0,0);
+    var t=new Date(d+'T00:00:00');
+    var n=Math.round((t-now)/864e5);
+    return isNaN(n)?'':n;
+  }
+  function ctx(el){
+    var row=el.closest&&el.closest('[data-vv],[data-va]');
+    var sec=el.closest&&el.closest('details.sec,section[id],[data-sec]');
+    var o={page_type:pageType()};
+    if(row){
+      o.artist=clean(row.getAttribute('data-va'));
+      o.venue=clean(row.getAttribute('data-vv'));
+      var d=row.getAttribute('data-vd');
+      if(d){o.event_date=d;o.days_out=daysOut(d)}
+    }else{
+      if(el.getAttribute('data-a'))o.artist=clean(el.getAttribute('data-a'));
+      if(el.getAttribute('data-v'))o.venue=clean(el.getAttribute('data-v'));
+      var al=el.getAttribute('aria-label')||'';
+      if(!o.artist&&al.indexOf(': ')>-1)o.artist=clean(al.split(': ').slice(1).join(': '));
+    }
+    if(sec)o.placement=clean(sec.id||sec.getAttribute('data-sec'),40);
+    return o;
+  }
+  function send(name,params,gcPath){
+    params=params||{};
+    try{if(typeof gtag==='function')gtag('event',name,params)}catch(e){}
+    try{
+      var g=window.goatcounter;
+      if(g&&g.count){
+        var path=gcPath||name;
+        g.count({path:('ev/'+path).replace(/\s+/g,'-').slice(0,180),title:clean([params.artist,params.venue].filter(Boolean).join(' @ ')||name,120),event:true,noga:true});
+      }
+    }catch(e){}
+  }
+  window.lahrTrack=send;
+
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var c=' '+(a.className||'')+' ';
+    var o=ctx(a);
+    var nm=a.closest('.nm');
+    if(c.indexOf(' tix ')>-1||c.indexOf(' hltix ')>-1||(nm&&a.tagName==='A'&&/^https?:/.test(href)&&host(href)!==location.hostname)){
+      o.ticket_host=host(href);
+      o.link_type=c.indexOf(' hltix ')>-1?'highlight_button':(nm?'event_name':'ticket_button');
+      if(c.indexOf(' hltix ')>-1&&!o.placement)o.placement='highlight';
+      send('ticket_click',o,'ticket/'+(o.venue||o.ticket_host||'unknown'));
+      return;
+    }
+    if(c.indexOf(' cvr ')>-1){o.ticket_host=host(href);send('resale_click',o,'resale/'+(o.venue||'unknown'));return}
+    if(c.indexOf(' ml ')>-1){
+      var h=host(href);
+      o.platform=a.getAttribute('data-yt')!==null?'youtube_player':a.getAttribute('data-sc')!==null?'soundcloud_player':
+        /youtube/.test(h)?'youtube':/spotify/.test(h)?'spotify':/soundcloud/.test(h)?'soundcloud':h;
+      send('listen_click',o,'listen/'+o.platform);return;
+    }
+    if(c.indexOf(' pv ')>-1){o.platform='preview_30s';send('listen_click',o,'listen/preview');return}
+    if(c.indexOf(' shr ')>-1){o.method='share_button';o.content_type='event';send('share',o,'share/'+(o.venue||o.page_type));return}
+    if(/google\.com\/maps|maps\.apple\.com/.test(href)){if(!o.venue)o.venue=clean(a.textContent,80);send('map_directions',o,'directions/'+(o.venue||'unknown'));return}
+    if(/^rooms\.html#/.test(href)){send('venue_notes',o,'venue-notes/'+(o.venue||href.split('#')[1]));return}
+    if(c.indexOf(' fchip ')>-1||c.indexOf(' chip ')>-1){var f=clean(a.textContent,40);send('filter_use',{filter:f,page_type:o.page_type},'filter/'+f);return}
+    if(c.indexOf(' a2hs ')>-1){send('add_to_home',{page_type:o.page_type});return}
+    if(c.indexOf(' near ')>-1){send('near_me',{page_type:o.page_type});return}
+    if(/instagram\.com/.test(href)){o.platform='instagram';send('dj_social_click',o,'instagram/'+(o.artist||href.replace(/.*instagram\.com\//,'').split('/')[0]));return}
+    if(/^https?:/.test(href)&&host(href)!==location.hostname){o.destination=host(href);send('outbound_click',o,'out/'+o.destination);return}
+  },true);
+
+  var st;
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(!t||t.tagName!=='INPUT')return;
+    if(!(t.type==='search'||/fsearch|search/.test(t.className+' '+t.id)))return;
+    clearTimeout(st);
+    st=setTimeout(function(){var q=clean(t.value,60).toLowerCase();if(q.length>1)send('search',{search_term:q,page_type:pageType()},'search/'+q)},1500);
+  },true);
+
+  var touched=false;   // sections that start open fire 'toggle' on load; count only the ones a person opens
+  ['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,function(){touched=true},{capture:true,passive:true})});
+  document.addEventListener('toggle',function(e){
+    var d=e.target;
+    if(touched&&d&&d.tagName==='DETAILS'&&d.open&&d.id)send('section_open',{section:d.id,page_type:pageType()},'section/'+d.id);
+  },true);
+
+  // the stats bar: one quiet line, asked once. Allow = Google Analytics may use its own cookies (ads stay off)
+  function bar(){
+    if(ls(GA_KEY)!==null||window.top!==window.self||/car/.test(location.pathname)||typeof gtag!=='function')return;
+    if(document.getElementById('lahr-stats'))return;
+    if(document.querySelector('dialog[open]')){setTimeout(bar,3000);return}   // never on top of the welcome card or another dialog
+    var b=document.createElement('div');
+    b.id='lahr-stats';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Anonymous stats');
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;max-width:560px;margin:0 auto;background:#0b1418;color:#cfe9ee;border:1px solid #7cf5ff55;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px #0008';
+    b.innerHTML='<span style="flex:1 1 100%">Free nonprofit guide. Allow anonymous stats so we can show venues the crowd the radar brings them? <a href="terms.html#privacy" style="color:#7cf5ff">Details<\/a><\/span>'+
+      '<button type="button" data-c="0" style="margin-left:auto;background:none;color:#9fb4c7;border:1px solid #33444d;border-radius:8px;padding:7px 12px;cursor:pointer">No thanks<\/button>'+
+      '<button type="button" data-c="1" style="background:#7cf5ff;color:#05070d;border:0;border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer">Allow<\/button>';
+    b.addEventListener('click',function(e){
+      var v=e.target.getAttribute&&e.target.getAttribute('data-c');
+      if(v===null)return;
+      ls(GA_KEY,v);
+      if(v==='1'){try{gtag('consent','update',{analytics_storage:'granted'});gtag('event','page_view')}catch(_){}}
+      send('stats_choice',{choice:v==='1'?'allow':'no_thanks'},'stats/'+(v==='1'?'allow':'no'));
+      b.remove();
+    });
+    document.body.appendChild(b);
+  }
+  var shown=false;
+  function later(){if(shown)return;shown=true;setTimeout(bar,1500)}
+  window.addEventListener('scroll',later,{once:true,passive:true});
+  setTimeout(later,6000);
+})();
+</script></head><body>
+<header class="bar"><a class="ib" href="index.html" aria-label="Back to the radar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div class="pill"><img src="icon-48.png" alt="" width="28" height="28"><h1>Moments<span id="wk"></span></h1></div>
+<a class="ib" href="clip/" aria-label="Add your photo or clip" title="Add yours"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1a2 2 0 0 0 2-2 1 1 0 0 1 1-1h6a1 1 0 0 1 1 1 2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v3.5"/><circle cx="12" cy="13" r="3"/><path d="M16 19h6M19 16v6"/></svg></a>
+<button class="ib" id="shr" type="button" aria-label="Share this page" title="Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/><path d="M12 14V3M9 6l3-3 3 3"/></svg></button></header>
+<style>.aff{max-width:1000px;margin:4px auto 14px;padding:18px 16px 16px;text-align:center}
+.aff .lg{display:flex;justify-content:center;margin-bottom:10px}.aff .lg img{width:64px;height:64px;border-radius:50%;
+ box-shadow:0 0 0 1px rgba(124,245,255,.25),0 0 28px rgba(255,92,180,.35)}
+.aff p{margin:0;min-height:2.6em;font:600 clamp(19px,4.6vw,30px)/1.3 system-ui,sans-serif,RadarSym;letter-spacing:-.01em;
+ background:linear-gradient(90deg,#7cf5ff,#ff5cb4 55%,#ffb454);-webkit-background-clip:text;background-clip:text;color:transparent;
+ transition:opacity .6s ease}.aff p.out{opacity:0}
+.aff .wb{margin:0 0 8px;font:500 15px/1.3 system-ui,sans-serif,RadarSym;color:#c9d6f2;opacity:0;transform:translateY(4px);
+ transition:opacity 1.2s ease .3s,transform 1.2s ease .3s}.aff .wb.in{opacity:.9;transform:none}
+.aff small{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9bbe0}
+@media (prefers-reduced-motion:reduce){.aff p,.aff .wb{transition:none}}</style><section class="aff" aria-label="LA House Radar"><div class="lg"><img src="icon-192.png" alt="LA House Radar" width="64" height="64"></div><div class="wb" id="affw" hidden></div><p id="affp">The dance floor is where we heal.</p><small>House music heals · LA</small></section><script>(function(){var p=document.getElementById('affp'),w=document.getElementById('affw');if(!p)return;var L=["The dance floor is where we heal.", "Breathe in the bass. Breathe out the week.", "Come as you are. Leave lighter.", "Strangers in, family out.", "Every kick drum is a heartbeat we share.", "Let the music carry what you can't.", "One room, one rhythm, nobody left out.", "Sweat it out. Feel it all. Start fresh.", "Your body knows the way home.", "House is a feeling, and it's yours tonight."],K='lahr-aff',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}var back=typeof st.i==='number',i=Math.floor(Math.random()*L.length);if(back&&L.length>1)while(i===st.i)i=Math.floor(Math.random()*L.length);p.textContent=L[i];if(back&&w){var gap=Date.now()-(st.t||0),d=864e5;w.textContent=gap>14*d?'Welcome back. The floor missed you.':gap>2*d?'Welcome back. Good to see you again.':'Welcome back.';w.hidden=false;requestAnimationFrame(function(){w.classList.add('in')})}try{localStorage.setItem(K,JSON.stringify({i:i,t:Date.now(),n:(st.n||0)+1}))}catch(e){}})();</script>
+<p class="empty">No photos up yet. Tap the camera up top to send yours.</p>
+<div class="wrap"><p class="wnote" id="wall" hidden><a href="clip/">Send yours</a> · <a href="terms.html">Rules &amp; privacy</a></p></div>
+<p class="foot"><a href="clip/">Send yours</a> · <a href="terms.html">Rules and privacy</a></p>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){var API="https://lahr-moments.lahouseradar.workers.dev";if(!API||!window.fetch)return;var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ fetch(API+'/api/live').then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];if(!it.length)return;
+  var main=document.querySelector('main.cols');
+  if(!main){main=document.createElement('main');main.className='cols';for(var k=0;k<3;k++){var c=document.createElement('div');c.className='col';main.appendChild(c)}
+   var em=document.querySelector('p.empty');if(em)em.replaceWith(main);else document.body.insertBefore(main,document.getElementById('wall'))}
+  var cols=[].slice.call(main.querySelectorAll('.col')),playing=[];
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target.querySelector('video');if(!v)return;
+   if(x.isIntersecting){if(playing.length>=6){var o=playing.shift();o.pause()}if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(function(){});playing.push(v)}
+   else{v.pause();playing=playing.filter(function(p){return p!==v})}})},{rootMargin:'160px'}):null;
+  it.slice(0,60).forEach(function(m,i){var f=document.createElement('figure');f.className='wt';var el;
+   if(m.video&&!calm){el=document.createElement('video');el.muted=true;el.defaultMuted=true;el.loop=true;el.autoplay=true;el.playsInline=true;
+    el.setAttribute('muted','');el.setAttribute('playsinline','');el.setAttribute('autoplay','');el.preload='metadata';
+    if(m.cover)el.poster=API+m.cover;el.dataset.src=API+m.media;
+    el.addEventListener('error',function(){if(m.cover){var im=document.createElement('img');im.alt='';im.src=API+m.cover;el.replaceWith(im)}else f.remove()});
+    var b0=document.createElement('span');b0.className='live';b0.textContent='CLIP';f.appendChild(b0)}
+   else{el=document.createElement('img');el.loading='lazy';el.alt='';el.src=API+(m.video?(m.cover||m.media):m.media)}
+   f.insertBefore(el,f.firstChild);var c=document.createElement('figcaption');var b=document.createElement('span');b.textContent=m.credit||'';c.appendChild(b);
+   var a=document.createElement('a');a.href='terms.html?clip='+encodeURIComponent(m.id)+'#removal';a.textContent='Remove';c.appendChild(a);f.appendChild(c);
+   /* same space as the photos and flyers: newest near the top, spread across the columns */
+   var col=cols[i%cols.length],kids=col.children,at=Math.min(kids.length,Math.floor(i/cols.length)*2+(i%2));
+   col.insertBefore(f,kids[at]||null);if(io&&m.video&&!calm)io.observe(f)});
+  document.getElementById('wall').hidden=false}).catch(function(){})})();
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button>
+<img alt=""><p></p><button class="n" aria-label="Next">›</button></div>
+<script>
+(function(){var f=[].slice.call(document.querySelectorAll('figure.m')).sort(function(a,b){return a.dataset.i-b.dataset.i}),
+ lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p'),i=0,x0=null,back=null;
+ function show(n){if(!f.length)return;i=(n+f.length)%f.length;var g=f[i];im.style.opacity=0;im.onload=function(){im.style.opacity=1};
+  im.src=g.dataset.full;im.alt=g.querySelector('img').alt;cap.innerHTML=g.querySelector('figcaption').innerHTML;
+  if(!lb.classList.contains('on'))back=document.activeElement;lb.classList.add('on');history.replaceState(null,'','#'+g.id);
+  var nx=f[(i+1)%f.length];if(nx){(new Image()).src=nx.dataset.full}}
+ function close(){lb.classList.remove('on');history.replaceState(null,'',location.pathname);if(back&&back.focus)back.focus()}
+ f.forEach(function(g,n){g.addEventListener('click',function(){show(n)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n)}})});
+ lb.querySelector('.n').onclick=function(e){e.stopPropagation();show(i+1)};
+ lb.querySelector('.p').onclick=function(e){e.stopPropagation();show(i-1)};
+ lb.querySelector('.x').onclick=close;lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
+  if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='Escape')close();});
+ lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+  if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+ var h=location.hash.slice(1),t=h&&document.getElementById(h);if(t&&f.indexOf(t)>-1)show(f.indexOf(t));
+ [].forEach.call(document.querySelectorAll('.fly img'),function(im){function gone(){var t=im.closest('.fly');if(t)t.remove()}
+  if(im.complete&&!im.naturalWidth)gone();else im.addEventListener('error',gone)});
+ var bar=document.querySelector('.bar'),wk=document.getElementById('wk'),last='',q=false;
+ function upd(){q=false;var y=bar.getBoundingClientRect().bottom+6,el=null;
+  [.5,.17,.83].some(function(fx){var e=document.elementFromPoint(innerWidth*fx,y);el=e&&e.closest?e.closest('figure.m'):null;return el});
+  var s=(scrollY>24&&el)?' · '+el.dataset.wk:'';if(s!==last){wk.textContent=s;last=s}}
+ addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});
+ var to=document.getElementById('toast'),tt;function toast(m){to.textContent=m;to.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){to.classList.remove('on')},1800)}
+ document.getElementById('shr').addEventListener('click',function(){var u=location.href.split('#')[0],
+  d={title:'Moments · LA House Radar',text:'Photos from the floor at LA house nights',url:u};
+  if(navigator.share){navigator.share(d).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){toast(u)})}
+  else toast(u)});})();
+</script><script>window.goatcounter=window.goatcounter||{};window.goatcounter.path=function(p){return location.host+p};</script><script data-goatcounter="https://lahouseradar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script></body></html>

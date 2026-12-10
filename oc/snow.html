@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><style id="radarsym">@font-face{font-family:RadarSym;src:url(fonts/radarsym-a.woff2) format('woff2');unicode-range:U+00AB,U+00B0,U+00B1,U+00BB,U+00BC,U+00BD,U+00D7,U+00F7,U+2013,U+2014,U+2022,U+2026,U+2032,U+2033,U+2039,U+203A,U+2153,U+2190,U+2191,U+2192,U+2193,U+2194,U+2196,U+2197,U+2198,U+2199,U+21BA,U+21BB,U+21D4,U+21E5,U+2212,U+2248,U+22EE,U+2302,U+23CF,U+25A0,U+25A1,U+25AA,U+25B2,U+25B4,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6,U+25C7,U+25CB,U+25CC,U+25CF,U+2600,U+2601,U+2602,U+2605,U+2606,U+2630,U+263D,U+263E,U+2661,U+2665,U+266A,U+266B,U+266C,U+2699,U+26A0,U+2708,U+270E,U+2713,U+2714,U+2715,U+2716,U+2717,U+2718,U+271A,U+275A,U+27F2,U+27F3,U+2B06,U+2B07;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-b.woff2) format('woff2');unicode-range:U+2316,U+23ED,U+23EE,U+23EF,U+23F8,U+23F9,U+23FA,U+26C8,U+2921,U+2922;font-display:swap}@font-face{font-family:RadarSym;src:url(fonts/radarsym-jp.woff2) format('woff2');unicode-range:U+30A3,U+30A6,U+30B5,U+30B7,U+30B9,U+30BC,U+30C0,U+30C6,U+30CF,U+30EB,U+30EC,U+30ED,U+30F3,U+30FB,U+30FC;font-display:swap}</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>First Snow · The House Radar</title>
+<meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}
+html,body{margin:0;height:100%;background:#2b2a44;color:#f6f1ea;font-family:'Instrument Sans',system-ui,sans-serif,RadarSym;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom))}
+.ui>*{pointer-events:auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{margin:0;font-family:'Instrument Serif',serif,RadarSym;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1;text-shadow:0 2px 12px rgba(40,30,70,.45)}
+h1 em{font-style:italic}
+.home{color:#f6f1ea;font-size:14px;text-decoration:none;opacity:.85;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;background:rgba(30,26,52,.35)}
+.card{max-width:560px;align-self:center;background:rgba(28,24,50,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;box-shadow:0 10px 40px rgba(10,6,30,.35)}
+.card p{margin:.4em 0;line-height:1.45;font-size:15px}
+.card .lead{font-family:'Instrument Serif',serif,RadarSym;font-size:22px;line-height:1.25;margin-top:0}
+.priv{font-size:13.5px;opacity:.9;border-top:1px solid rgba(255,255,255,.15);padding-top:10px;margin-top:10px}
+.priv b{font-weight:600}
+button{font:inherit;font-weight:600;font-size:16px;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;min-height:44px}
+.go{background:#f6f1ea;color:#2b2a44}
+.stop{background:transparent;color:#f6f1ea;border:1px solid rgba(255,255,255,.5)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.test{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
+.test dt{opacity:.75}.test dd{margin:0}
+.ok{color:#bff0c8}.bad{color:#ffb3a8}.wait{color:#ffe2a8}
+.meter{height:10px;flex:1;min-width:140px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#bfe6ff,#fff);border-radius:999px;width:0}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:#ffd9a8;left:0}
+.count{font-size:13px;opacity:.85;white-space:nowrap}
+.hide{display:none!important}
+.card.live{align-self:flex-start;max-width:380px;padding:12px 14px}.card.live .lead{font-size:18px}
+.card.live .priv{display:none}.card .priv2{display:none;font-size:12.5px;opacity:.85;margin:.5em 0 0}.card.live .priv2{display:block}
+.card.live .test{font-size:12px}
+@media (max-height:520px){.card{padding:12px 14px}.card .lead{font-size:18px}.test{display:none}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="ui">
+ <div class="top"><h1>First <em>Snow</em></h1><a class="home" href="car.html">← Car mode</a></div>
+ <div class="card" id="card">
+  <p class="lead" id="lead">Play anything. Every beat that lands drops a snowflake on the hill.</p>
+  <p id="sub">A test of the car's microphone. Small flakes for noticeable sounds, big ones for the loud hits. Let it snow for a while and the hill fills in.</p>
+  <div class="bar" id="startbar"><button class="go" id="go">Start listening</button></div>
+  <div class="bar hide" id="livebar"><div class="meter" aria-label="Sound level"><i id="lvl"></i><b id="thr"></b></div><span class="count" id="cnt">0 flakes</span><button class="stop" id="stop">Stop</button></div>
+  <dl class="test" id="test">
+   <dt>Microphone API</dt><dd id="t-api" class="wait">checking…</dd>
+   <dt>Permission</dt><dd id="t-perm" class="wait">not asked yet</dd>
+   <dt>Audio engine</dt><dd id="t-ctx" class="wait">off</dd>
+   <dt>Level</dt><dd id="t-lvl" class="wait">—</dd>
+   <dt>Tilt sensor</dt><dd id="t-tilt" class="wait">not checked</dd>
+   <dt>GPS altitude</dt><dd id="t-alt" class="wait">not checked</dd>
+   <dt>Road grade</dt><dd id="t-grade" class="wait">—</dd>
+  </dl>
+  <div class="bar"><button class="stop" id="sens">Check tilt + altitude</button></div>
+  <p class="priv2">🔒 Sound stays on this device. Nothing recorded, nothing sent.</p>
+  <p class="priv"><b>Your sound stays in your car.</b> This page reads only how loud each moment is, right here on your device, to drop the snowflakes. Nothing is recorded, saved or sent anywhere: not to The House Radar, not to anyone. The page makes no network requests while it listens, and <b>Stop</b> turns the microphone off. The tilt and altitude check works the same way: your location and the car's angle are read here and go nowhere.</p>
+ </div>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bg=null,snow=[],COLS=240,flakes=[],nFlakes=0,big=0;
+function $(i){return document.getElementById(i);}
+function hillY(x){var u=x/W;return H*(.62+.10*Math.sin(u*2.4+.6)+.05*Math.sin(u*6.1+1.3)+.10*u);}   /* the foreground hillside */
+function rnd(s){var x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x);}
+/* the painting: built once per size, brushy and soft */
+function paint(){var c=document.createElement('canvas');c.width=W*DPR;c.height=H*DPR;var p=c.getContext('2d');p.scale(DPR,DPR);
+ var sky=p.createLinearGradient(0,0,0,H*.75);sky.addColorStop(0,'#2b2a44');sky.addColorStop(.45,'#6a5f8f');sky.addColorStop(.8,'#e6b8b0');sky.addColorStop(1,'#f6d9c2');
+ p.fillStyle=sky;p.fillRect(0,0,W,H);
+ p.globalAlpha=.55;p.fillStyle='#fff3e6';p.beginPath();p.arc(W*.72,H*.36,Math.min(W,H)*.07,0,7);p.fill();p.globalAlpha=1;   /* low winter sun */
+ function ridge(base,amp,f,col,seed){p.fillStyle=col;p.beginPath();p.moveTo(0,H);for(var x=0;x<=W;x+=6){var u=x/W;p.lineTo(x,H*base-amp*H*(.5+.5*Math.sin(u*f+seed))*(.6+.4*Math.sin(u*f*2.3+seed*2)));}p.lineTo(W,H);p.fill();}
+ ridge(.52,.16,5,'#8d7fae',1);ridge(.58,.12,7,'#a99bc4',3);ridge(.63,.08,9,'#c9bfdc',5);
+ function pine(x,y,h,col,snowy){var w=h*.42;p.fillStyle='#3d3550';p.fillRect(x-h*.03,y-h*.12,h*.06,h*.14);
+  for(var k=0;k<4;k++){var t=k/4,yy=y-h*.1-t*h*.78,ww=w*(1-t*.72);p.fillStyle=col;p.beginPath();p.moveTo(x-ww,yy);p.lineTo(x,yy-h*.34);p.lineTo(x+ww,yy);p.closePath();p.fill();
+   if(snowy){p.fillStyle='rgba(255,252,248,.85)';p.beginPath();p.moveTo(x-ww*.5,yy-h*.16);p.lineTo(x,yy-h*.34);p.lineTo(x+ww*.45,yy-h*.17);p.quadraticCurveTo(x,yy-h*.12,x-ww*.5,yy-h*.16);p.fill();}}}
+ for(var i=0;i<26;i++){var x=rnd(i)*W,y=H*(.6+rnd(i+40)*.05);pine(x,y,H*(.05+rnd(i+80)*.04),'#6d6290',false);}
+ var hill=p.createLinearGradient(0,H*.55,0,H);hill.addColorStop(0,'#f4f1f7');hill.addColorStop(1,'#c9c3dc');
+ p.fillStyle=hill;p.beginPath();p.moveTo(0,H);for(var x2=0;x2<=W;x2+=4)p.lineTo(x2,hillY(x2));p.lineTo(W,H);p.fill();
+ for(var j=0;j<14;j++){var tx=(.04+rnd(j+200)*.92)*W;pine(tx,hillY(tx)+4,H*(.11+rnd(j+300)*.09),j%3?'#3f5a5c':'#35494f',true);}
+ for(var s=0;s<1400;s++){var bx=rnd(s+900)*W,by=rnd(s+1900)*H;p.globalAlpha=.025+rnd(s+3900)*.02;p.fillStyle=s%2?'#ffffff':'#3a3160';
+  p.beginPath();p.ellipse(bx,by,10+rnd(s+4900)*18,3+rnd(s+5900)*5,rnd(s+2900)*3,0,7);p.fill();}   /* soft canvas grain, not streaks */
+ p.globalAlpha=1;bg=c;}
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);paint();var old=snow;snow=new Array(COLS).fill(0);if(old.length===COLS)snow=old;}
+addEventListener('resize',size);size();
+function drop(bigOne,strength){if(flakes.length>420)flakes.shift();var r=bigOne?7+Math.random()*6:1.6+Math.random()*1.8;
+ flakes.push({x:Math.random()*W,y:-20,r:r,big:bigOne,vy:(bigOne?28:42)+Math.random()*20,ph:Math.random()*6.3,rot:Math.random()*6.3,vr:(Math.random()-.5)*1.2});
+ nFlakes++;if(bigOne)big++;$('cnt').textContent=nFlakes+' flakes · '+big+' big';}
+function land(f){var i=Math.max(0,Math.min(COLS-1,Math.round(f.x/W*(COLS-1)))),amt=f.big?3.2:.9,sp=f.big?6:2;
+ for(var k=-sp;k<=sp;k++){var j=i+k;if(j>=0&&j<COLS)snow[j]=Math.min(H*.16,snow[j]+amt*Math.exp(-(k*k)/(sp*sp*.6)));}}
+function flake(f){if(!f.big){g.globalAlpha=.9;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();g.globalAlpha=1;return;}
+ g.save();g.translate(f.x,f.y);g.rotate(f.rot);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.4;g.lineCap='round';
+ for(var a=0;a<6;a++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-f.r);g.moveTo(0,-f.r*.55);g.lineTo(f.r*.28,-f.r*.78);g.moveTo(0,-f.r*.55);g.lineTo(-f.r*.28,-f.r*.78);g.stroke();}
+ g.restore();}
+var last=performance.now();
+function frame(t){var dt=Math.min(.05,(t-last)/1000);last=t;g.drawImage(bg,0,0,W,H);
+ g.fillStyle='rgba(255,255,255,.96)';g.beginPath();g.moveTo(0,H);for(var i=0;i<COLS;i++){var x=i/(COLS-1)*W;g.lineTo(x,hillY(x)-snow[i]);}g.lineTo(W,H);g.fill();   /* the snow that has fallen */
+ for(var k=flakes.length-1;k>=0;k--){var f=flakes[k];f.y+=f.vy*dt*(RM?2:1);f.x+=Math.sin(t/900+f.ph)*(f.big?18:10)*dt;f.rot+=f.vr*dt;
+  var col=Math.round(Math.max(0,Math.min(W,f.x))/W*(COLS-1));if(f.y>=hillY(f.x)-snow[col]){land(f);flakes.splice(k,1);continue;}flake(f);}
+ listen();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+/* ---- the microphone ---- */
+var md=navigator.mediaDevices,stream=null,ctx=null,an=null,buf=null,avg=0,lastHit=0,peak=0;
+function set(id,txt,cls){var e=$(id);e.textContent=txt;e.className=cls;}
+set('t-api',md&&md.getUserMedia?'yes':'not in this browser',md&&md.getUserMedia?'ok':'bad');
+if(!(md&&md.getUserMedia)){$('go').disabled=true;$('go').textContent='No microphone here';}
+function listen(){if(!an)return;an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];var rms=Math.sqrt(s/buf.length),db=20*Math.log10(rms+1e-9);
+ avg=avg?avg+(rms-avg)*.02:rms;peak=Math.max(rms,peak*.96);                     /* ~1 s running average of the room */
+ var thr=Math.max(avg*1.7,.012),now=performance.now();
+ $('lvl').style.width=Math.min(100,rms/.25*100)+'%';$('thr').style.left=Math.min(100,thr/.25*100)+'%';
+ set('t-lvl',(db<-90?'silent':db.toFixed(0)+' dB')+(rms>thr?' · hit':''),rms>.004?'ok':'wait');
+ if(rms>thr&&now-lastHit>140){lastHit=now;drop(rms>Math.max(avg*3,.05),rms/thr);}}
+$('go').addEventListener('click',function(){set('t-perm','asking…','wait');
+ md.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false}).then(function(s){stream=s;
+  set('t-perm','allowed','ok');var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();var src=ctx.createMediaStreamSource(s);
+  an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);src.connect(an);   /* analyser only: never connected to speakers or a recorder */
+  (ctx.state==='suspended'?ctx.resume():Promise.resolve()).then(function(){set('t-ctx','running · '+ctx.sampleRate+' Hz','ok');});
+  $('card').classList.add('live');$('startbar').classList.add('hide');$('livebar').classList.remove('hide');$('sub').classList.add('hide');$('lead').textContent='Listening. Turn it up.';
+ },function(e){set('t-perm',(e&&e.name==='NotAllowedError'?'blocked':'failed')+' ('+(e&&e.name||'error')+')','bad');
+  $('lead').textContent=e&&e.name==='NotAllowedError'?'The microphone was blocked. In this browser, the snow can\'t hear the car.':'This browser couldn\'t open the microphone.';});});
+$('stop').addEventListener('click',function(){if(stream)stream.getTracks().forEach(function(t){t.stop();});if(ctx)ctx.close();stream=ctx=an=null;
+ set('t-ctx','off','wait');set('t-lvl','—','wait');$('livebar').classList.add('hide');$('startbar').classList.remove('hide');$('go').textContent='Listen again';$('lead').textContent='Microphone off. The snow stays.';});
+/* ---- tilt + GPS altitude: can the car's angle (uphill / downhill) be read? ---- */
+var gw=null,fix0=null;
+$('sens').addEventListener('click',function(){var b=$('sens');b.disabled=true;b.textContent='Checking… drive a little';
+ set('t-tilt','listening…','wait');var got=false;
+ function onTilt(e){if(e.beta==null&&e.gamma==null)return;got=true;set('t-tilt','yes · front/back '+(e.beta||0).toFixed(1)+'° · side '+(e.gamma||0).toFixed(1)+'°','ok');}
+ function startTilt(){addEventListener('deviceorientation',onTilt);setTimeout(function(){if(!got)set('t-tilt','no readings from this screen','bad');},4000);}
+ if(!window.DeviceOrientationEvent)set('t-tilt','not in this browser','bad');
+ else{if(typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(function(){});startTilt();}   /* judge by readings, not by the prompt */
+ if(!navigator.geolocation){set('t-alt','no location in this browser','bad');return;}
+ set('t-alt','asking…','wait');
+ gw=navigator.geolocation.watchPosition(function(p){var c=p.coords;
+  if(c.altitude==null){set('t-alt','location yes, altitude not given','bad');return;}
+  set('t-alt','yes · '+(c.altitude*3.281).toFixed(0)+' ft'+(c.altitudeAccuracy!=null?' (±'+(c.altitudeAccuracy*3.281).toFixed(0)+' ft)':''),'ok');
+  if(fix0){var R=6371000,la=(c.latitude-fix0.lat)*Math.PI/180,lo=(c.longitude-fix0.lng)*Math.PI/180*Math.cos(c.latitude*Math.PI/180),d=R*Math.sqrt(la*la+lo*lo);
+   if(d>40){var g=(c.altitude-fix0.alt)/d*100;set('t-grade',(g>=0?g.toFixed(1)+'% uphill':(-g).toFixed(1)+'% downhill')+' over '+(d*3.281).toFixed(0)+' ft','ok');fix0={lat:c.latitude,lng:c.longitude,alt:c.altitude};}
+   else if($('t-grade').textContent==='—')set('t-grade','drive about 150 ft…','wait');}
+  else{fix0={lat:c.latitude,lng:c.longitude,alt:c.altitude};set('t-grade','drive about 150 ft…','wait');}
+ },function(e){set('t-alt',e&&e.code===1?'location blocked':'no location fix','bad');},{enableHighAccuracy:true,maximumAge:0,timeout:30000});});
+addEventListener('pagehide',function(){if(gw!=null)navigator.geolocation.clearWatch(gw);if(stream)stream.getTracks().forEach(function(t){t.stop();});});
+})();
+</script></body></html>
