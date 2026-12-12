@@ -9,8 +9,6 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Every show, by date](https://thehouseradar.com/sd/list.html): the full list of upcoming house shows the radar tracks
 - [Map](https://thehouseradar.com/sd/map.html): shows by area and distance across LA
 - [Room notes](https://thehouseradar.com/sd/rooms.html): LA's house music rooms (Sound, The Spotlight, ORIGIN, Reframe, Exchange...) and what each is like
-- [Every room](https://thehouseradar.com/sd/venues.html): every LA County room on 19hz's venue list, busiest first, each with its own page and nights coming up
-- [Promoters & crews](https://thehouseradar.com/sd/promoters.html): every LA promoter and crew, busiest first, each with its own page and nights coming up
 - [DJ Almanac](https://thehouseradar.com/sd/djs.html): the DJs who play LA's house nights, their next dates and their own links
 - [Festivals](https://thehouseradar.com/sd/festivals.html): house and electronic festivals for people in Southern California
 - [Moments](https://thehouseradar.com/sd/moments.html): photos and clips from nights the radar went to
@@ -31,6 +29,10 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Circuit Papi w/ Isis Muretech, Alexander Reloda](https://wl.eventim.us/event/circuit-papi-w-isis-muretech/710347?afflky=RichsSanDiego&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 18 · Rich's · 9pm · $18.15
 - [Bryce Alakai](https://www.ticketweb.com/event/id/14349714?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 18 · Nova Sd · 10pm · $23+
 - [Baby Jane](https://events.leapevents.com/event/led-presents-baby-jane-eq-2026?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 18 · Eq · 10pm · $21-33
+- [Reloop: Shaded (Live)](https://posh.vip/e/reloop-shaded-live?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Fri Dec 18 · The Mix Up · 10pm · $25-37
+- [Mark Farina - Mushroom Jazz w/Cris Herrera](https://www.eventbrite.com/e/mark-farina-mushroom-jazz-tickets-2003793890467?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Quartyard · 4pm · $20.17-41.27
+- [Tommy Phillips + Cam Stockman at Spin Terrace](https://events.leapevents.com/event/fngrs-crssd-presents-cam-stockman-tommy-phillips-spin-2026?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Spin Nightclub · 4pm · $29-42
+- [Fuel w/ Myxzlplix!](https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/ee6a1534-60bc-442b-9fa8-f9ca1453a428/clickthru?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Rich's · 9pm · $18+
 
 ## Festivals (Southern California)
 - [Countdown NYE 2026](https://thehouseradar.com/sd/fest-countdown-2026.html): December 31 – January 1, 2027, NOS Events Center, San Bernardino. Lineup by day and genre
