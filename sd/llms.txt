@@ -9,15 +9,13 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Every show, by date](https://thehouseradar.com/sd/list.html): the full list of upcoming house shows the radar tracks
 - [Map](https://thehouseradar.com/sd/map.html): shows by area and distance across LA
 - [Room notes](https://thehouseradar.com/sd/rooms.html): LA's house music rooms (Sound, The Spotlight, ORIGIN, Reframe, Exchange...) and what each is like
+- [Every room](https://thehouseradar.com/sd/venues.html): every LA County room on 19hz's venue list, busiest first, each with its own page and nights coming up
+- [Promoters & crews](https://thehouseradar.com/sd/promoters.html): every LA promoter and crew, busiest first, each with its own page and nights coming up
 - [DJ Almanac](https://thehouseradar.com/sd/djs.html): the DJs who play LA's house nights, their next dates and their own links
 - [Festivals](https://thehouseradar.com/sd/festivals.html): house and electronic festivals for people in Southern California
 - [Moments](https://thehouseradar.com/sd/moments.html): photos and clips from nights the radar went to
 
-## House shows in LA, next 7 days (as of Sat Dec 12, 2026)
-- [Ez Beets & Friendz](https://eventsta.com/event/aclounge120626?promo=CAF&fbclid=IwY2xjawVuKQVleHRuA2FlbQIxMABwZG9mAWJyaWQRMTQ0Q2xtVWlIMUptOHIwclFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf29PqihEv5Af29NNgK0jiEwGsyn3GLd-av5cQsJ6j8KJxFocNqc1plrI-tt4_aem_c_LnZZFfEtW8a4TxMz4dpw&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · AC Lounge · 3pm · $10
-- [Almost Nakey Santa Con: Indigo Valet](https://www.instagram.com/indigovalet/p/DflTNTlnYbH/): Sat Dec 12 · Belmont Park · 3pm
-- [Santa's Afters Exchange: Atomix, Boro, Chris Fuller, Destroyer, Dom Dior, Ej, Haboobs, Khervy, Koby Sumers, Lou's Here, ](https://ticketly.events/e/603/santas-exchange?ref=PsychosisLinkTree&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · Venue TBA · San Diego · 9pm · $21-32
-- [Shaking](https://posh.vip/f/fbfdc?t=ftwnr&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 12 · 3Oz Dive Club · 9pm · $12-17+
+## House shows in LA, next 7 days (as of Sun Dec 13, 2026)
 - [Palms Beach Club w/ Rossi., Blaise Bracic, TA.](https://events.leapevents.com/event/fngrs-crssd-presents-rossi-pbc-2026/tag/CRSSD-site?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sun Dec 13 · Beach House · 4pm · $50-62
 - [Dance Klassique Ft Her Art Beat](https://ra.co/events/2603435?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Wed Dec 16 · Office Bar · 9pm · free w/rsvp b4 10pm / $5
 - [Soundwaves](https://eventsta.com/event/aclounge121726?promo=CAF&fbclid=IwY2xjawV_AQ1leHRuA2FlbQIxMABwZG9mAWJyaWQRMWx1aGVkTGUyT256bkNhV1BzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfVXx3L3EUuUtvw3jvK85ZHcCwdZw6bhjkFrrYPO2xHa2pC4gZXf-3zlhOORo_aem_LhYlw8UbgasbAnIIIJcUWg&utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Thu Dec 17 · AC Lounge · 9pm · free
@@ -33,6 +31,7 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Mark Farina - Mushroom Jazz w/Cris Herrera](https://www.eventbrite.com/e/mark-farina-mushroom-jazz-tickets-2003793890467?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Quartyard · 4pm · $20.17-41.27
 - [Tommy Phillips + Cam Stockman at Spin Terrace](https://events.leapevents.com/event/fngrs-crssd-presents-cam-stockman-tommy-phillips-spin-2026?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Spin Nightclub · 4pm · $29-42
 - [Fuel w/ Myxzlplix!](https://prod-nts-api.seeticketsusa.us/v1.0.0/promote/ee6a1534-60bc-442b-9fa8-f9ca1453a428/clickthru?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sat Dec 19 · Rich's · 9pm · $18+
+- [Assembly w/ Four Color Zack, Miles Medina, Julz](https://www.eventbrite.com/e/assembly-w-four-color-zack-miles-medina-quartyard-sd-tickets-2005351552476?utm_source=thehouseradar&utm_medium=referral&utm_campaign=sd): Sun Dec 20 · Quartyard · 3pm · $14.36-34.96
 
 ## Festivals (Southern California)
 - [Countdown NYE 2026](https://thehouseradar.com/sd/fest-countdown-2026.html): December 31 – January 1, 2027, NOS Events Center, San Bernardino. Lineup by day and genre
