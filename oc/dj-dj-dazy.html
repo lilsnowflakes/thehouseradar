@@ -171,9 +171,11 @@ h1{font-family:'Anybody',RadarSym;font-weight:850;font-stretch:72%;font-size:cla
   setTimeout(later,6000);
 })();
 </script></head><body><div class="wrap"><div class="top"><a href="index.html" style="color:inherit;text-decoration:none" aria-label="The House Radar, home"><b>The House Radar</b></a><span><a href="djs.html">The whole DJ Almanac</a> · <a href="index.html">Tonight's shows</a></span></div><article class="room" id="dj-dazy" data-r="sblb"><h1><span class="riso" data-t="DJ Dazy">DJ Dazy</span></h1><p class="where">South Bay. Tropical house, deep house.</p><p class="vibe"><span class="hl">Promoter of the Tropical showcases at Deep End Live in Redondo Beach, and on the Tropical MLK Sunday Showcase bill in January.</span></p><div class="cols"><div><h3>Recent dates</h3><ul><li class="none">Nothing on record yet.</li></ul></div><div><h3>Next on the radar</h3><ul><li><a href="https://www.etix.com/ticket/p/51070493?utm_source=thehouseradar&amp;utm_medium=referral&amp;utm_campaign=oc" rel="noopener">Sun Jan 17, 2027</a><small>Deep End Live <b class="ar ar-sblb">South Bay &amp; Long Beach</b></small></li></ul></div></div><div class="go"><button type="button" class="shr" data-n="DJ Dazy" data-t="Tropical house, deep house. Next: Sun Jan 17, 2027 at Deep End Live." data-u="https://thehouseradar.com/oc/dj-dj-dazy.html" aria-label="Share DJ Dazy">↗ Share</button></div><p class="fix">Is this you? <a href="djs.html#sub" data-n="DJ Dazy">Fix or remove this</a>.</p></article><div class="foot">From the DJ Almanac on The House Radar. <a href="djs.html">See every DJ</a>.</div></div><script>(function(){'use strict';if(window.__yt)return;
-var D=document,S=[],timer=0,ret=0,WAIT=2000,HOST='https://www.youtube-nocookie.com',
+var D=document,S=[],FX={},timer=0,ret=0,WAIT=2000,STALL=12000,HOST='https://www.youtube-nocookie.com',ALT='https://www.youtube.com',
  RX=/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//,ORX=/^https:\/\/www\.youtube(-nocookie)?\.com$/;
-function src(id,o){o=o||{};var u=new URL(HOST+'/embed/'+encodeURIComponent(id)),p=u.searchParams;
+function fx(id){var now=Date.now();return FX[id]=(FX[id]||[]).filter(function(x){return now-x<180000;});}
+function vid(f){var m=/\/embed\/([^?#/]+)/.exec(f.src||'');return m?decodeURIComponent(m[1]):'';}
+function src(id,o){o=o||{};var u=new URL((o.host||(fx(id).length>=2?ALT:HOST))+'/embed/'+encodeURIComponent(id)),p=u.searchParams;
  p.set('autoplay',o.autoplay===false?'0':'1');p.set('rel','0');p.set('playsinline','1');p.set('enablejsapi','1');
  if(/^https?:/.test(location.origin))p.set('origin',location.origin);
  if(o.start>1)p.set('start',String(Math.floor(o.start)));return u.href;}
@@ -181,8 +183,8 @@ function frame(id,o){var f=D.createElement('iframe');f.src=src(id,o);f.title=(o&
  f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');
  f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');add(f,o);return f;}
 function add(f,o){var r=f.__yt;
- if(!r){r=f.__yt={f:f,t:0,ps:-1,last:0,was:false,chk:false,o:{}};S.push(r);
-  f.addEventListener('load',function(){r.last=0;r.ps=-1;ping(r,0);});}
+ if(!r){r=f.__yt={f:f,t:0,ps:-1,last:0,was:false,chk:false,o:{},mv:0};S.push(r);
+  f.addEventListener('load',function(){r.last=0;r.ps=-1;r.mv=0;ping(r,0);});}
  if(o)r.o=o;return r;}
 function post(r,m){var to=HOST;try{to=new URL(r.f.src).origin;}catch(e){}
  try{r.f.contentWindow.postMessage(JSON.stringify(m),to);}catch(e){}}
@@ -196,22 +198,32 @@ addEventListener('message',function(e){if(!ORX.test(e.origin))return;var r=null;
  for(var i=0;i<S.length;i++)if(S[i].f.contentWindow===e.source){r=S[i];break;}if(!r)return;
  var m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(x){return;}if(!m)return;
  if(m.event==='onError'){if(r.o.onError)r.o.onError(m.info);return;}
- r.last=Date.now();var n=(m.info&&typeof m.info==='object')?m.info:{};
- if(typeof n.currentTime==='number')r.t=n.currentTime;
+ r.last=Date.now();r.pg=0;var n=(m.info&&typeof m.info==='object')?m.info:{};
+ var was=r.ps;
+ if(typeof n.currentTime==='number'){if(Math.abs(n.currentTime-r.t)>0.05)r.mv=r.last;r.t=n.currentTime;}
  if(typeof n.playerState==='number')r.ps=n.playerState;else if(m.event==='onStateChange'&&typeof m.info==='number')r.ps=m.info;
+ if((r.ps===1||r.ps===3)&&!(was===1||was===3))r.mv=r.last;   /* just started playing / buffering: start the stall clock */
  if(r.o.onState)r.o.onState(r.ps,r.t);});
 /* leaving: note which players were playing (or buffering) */
 function away(){clearTimeout(timer);timer=0;prune();S.forEach(function(r){r.was=(r.ps===1||r.ps===3);r.chk=false;});}
 /* back: ask each of those to play (a player the browser paused just resumes), then give them 2 s to answer.
    One timer, however many 'you're back' events the browser sends. */
 function back(){if(timer)return;prune();ret=Date.now();var any=false;
+ S.forEach(function(r){if(r.mv)r.mv=ret;});   /* time away isn't a stall */
  S.forEach(function(r){if(!r.was)return;r.was=false;r.chk=true;any=true;
   post(r,{event:'listening',id:1,channel:'widget'});post(r,{event:'command',func:'playVideo',args:[]});});
  if(any)timer=setTimeout(function(){timer=0;S.forEach(function(r){if(!r.chk)return;r.chk=false;
-  if(r.f.isConnected&&r.last<ret)stuck(r);});},WAIT);}
+  if(r.f.isConnected&&r.last<ret)stuck(r,'back');});},WAIT);}
 /* silent for 2 s: stuck. Rebuild it at the same second (or let the player do its own thing). */
-function stuck(r){var t=Math.max(0,Math.floor(r.t));if(r.o.onStuck){r.o.onStuck(t,r.f);return;}
- try{var u=new URL(r.f.src);u.searchParams.set('autoplay','1');u.searchParams.set('start',String(t));r.last=0;r.ps=-1;r.f.src=u.href;}catch(e){}}
+function stuck(r,why){var t=Math.max(0,Math.floor(r.t));r.mv=0;if(r.o.onStuck){r.o.onStuck(t,r.f,why||'back');return;}
+ try{var u=new URL(r.f.src);u.searchParams.set('autoplay','1');u.searchParams.set('start',String(t));
+  if(fx(vid(r.f)).length>=2)u=new URL(ALT+u.pathname+u.search);r.last=0;r.ps=-1;r.f.src=u.href;}catch(e){}}
+/* Dec 15 (Mo): playing / buffering but the second hasn't moved for 12 s = a dead stream (play only spins).
+   Rebuild it at the same second, like a refresh. 2 in 3 min: use youtube.com's host. 5 in 3 min: leave it be. */
+setInterval(function(){if(D.hidden)return;var now=Date.now();prune();S.forEach(function(r){
+ if(!(r.ps===1||r.ps===3)||!r.mv||now-r.mv<STALL)return;
+ if(now-r.last>STALL&&!r.pg){r.pg=1;r.mv=now-STALL+4000;post(r,{event:'listening',id:1,channel:'widget'});return;}   /* silent: one more 4 s */
+ r.pg=0;var l=fx(vid(r.f));if(l.length>=5){r.mv=0;return;}l.push(now);stuck(r,'stall');});},2000);
 D.addEventListener('visibilitychange',function(){if(D.hidden)away();else back();});
 D.addEventListener('freeze',away);D.addEventListener('resume',back);   /* Chromium (Tesla) can freeze a background tab */
 addEventListener('pagehide',away);addEventListener('pageshow',function(e){if(e.persisted)back();});
