@@ -293,8 +293,41 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
 .rl-btn-live{animation:rlBreathe 2.8s ease-in-out infinite}
 @keyframes rlBreathe{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rl-btn-live-bg) 0%,transparent)}
  50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--rl-btn-live-bg) 45%,transparent),0 0 22px color-mix(in srgb,var(--rl-btn-live-bg) 55%,transparent)}}
-@media(prefers-reduced-motion:reduce){.rl-dot::after,.rl-btn-live,.rl-flip .rl-onair{animation:none!important}}
-</style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="#archive"><span class="rl-dot" aria-hidden="true"></span><b>Off air</b><span>Radar Radio Live</span><u>Past sessions</u></a></div><script>(function(){
+/* Dec 17 overwrite handoff: LED beacon, one primary row (Join Spotify Jam with a cycling readout + heart +1),
+   a 3s turquoise breathe behind the pill, an underglow under the card and a trailing contour around it while live.
+   No track box on the public card. */
+.rl-led{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;flex:none;
+ box-shadow:0 0 0 2px #ef4444,0 0 10px 3px rgba(239,68,68,.85)}
+.rl-led::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.65) 0%,transparent 72%);
+ animation:rlLed 1.8s ease-in-out infinite}
+@keyframes rlLed{0%,100%{opacity:.35}50%{opacity:1}}
+.rl-main{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.rl-jam{position:relative;isolation:isolate;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ min-height:48px;padding:0 8px 0 18px;border-radius:999px;background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);text-decoration:none;
+ font:700 15px/1.1 system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym;font-variant-numeric:tabular-nums}
+.rl-jam::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:inherit;background:var(--rl-btn-live-bg);filter:blur(10px);opacity:.25;
+ animation:rlTurq 3s ease-in-out infinite}
+@keyframes rlTurq{0%,100%{opacity:.16}50%{opacity:.55}}
+.rl-jam .rl-jl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-jt{flex:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:opacity .35s ease;
+ background:color-mix(in srgb,var(--rl-btn-live-fg) 14%,transparent)}
+.rl-jt.fade{opacity:0}
+.rl-heart{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;cursor:pointer;
+ background:transparent;color:var(--rl-text-primary);border:1px solid var(--rl-border);font:700 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym;font-variant-numeric:tabular-nums}
+.rl-heart i{font-style:normal;color:#ef4444;font-size:17px;display:inline-block}
+.rl-heart b{color:var(--rl-accent-blip);font-weight:700}
+.rl-heart.sent{border-color:#ef4444}.rl-heart.sent i{animation:rlPop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes rlPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.rl-heart:focus-visible,.rl-jam:focus-visible,.rl-txl:focus-visible{outline:3px solid var(--rl-accent-blip);outline-offset:3px}
+.rl-sub{display:flex;justify-content:flex-end;margin-top:8px;min-height:0}
+.rl-txl{font-size:13px;color:var(--rl-text-muted);text-decoration:none;padding:6px 4px}.rl-txl:hover{color:var(--rl-text-primary)}.rl-txl[hidden]{display:none}
+.rl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rl-card.rl-glow{box-shadow:0 12px 28px color-mix(in srgb,var(--rl-accent-live) 22%,transparent)}
+.hlslide.rl-hl .rl-card.rl-glow{padding:14px;border-radius:14px;box-shadow:0 12px 28px color-mix(in srgb,var(--rl-accent-live) 22%,transparent)}
+.rl-slot[data-car-mode=true] .rl-jam,.rl-slot[data-car-mode=true] .rl-heart{min-height:56px;font-size:1.125rem}
+@container (max-width:470px){.rl-jam{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 18px;border-radius:26px;min-height:56px}.rl-jt{padding:0;background:none;font-size:13px;font-weight:600;opacity:.85}}
+@media(prefers-reduced-motion:reduce){.rl-dot::after,.rl-btn-live,.rl-flip .rl-onair,.rl-led::after,.rl-jam::before,.rl-heart.sent i{animation:none!important}.rl-jt{transition:none}}
+@property --rl-a{syntax:'<angle>';inherits:false;initial-value:0deg}.rl-trail{position:relative}.rl-trail::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--rl-a),transparent 0 52%,rgba(11,16,32,.9) 62%,#cbd5e1 76%,#fff 86%,#2dd4bf 95%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:rlTrail 7s linear infinite}@keyframes rlTrail{to{--rl-a:360deg}}@media(prefers-reduced-motion:reduce){.rl-trail::after{animation:none;background:conic-gradient(from 200deg,#2dd4bf,#cbd5e1,#fff,rgba(11,16,32,.9),#2dd4bf)}}</style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="#archive"><span class="rl-dot" aria-hidden="true"></span><b>Off air</b><span>Radar Radio Live</span><u>Past sessions</u></a></div><script>(function(){
 var S=document.getElementById('radar-live-slot');if(!S||S.dataset.on)return;S.dataset.on=1;
 var R=S,API=S.dataset.api,BASE=S.dataset.base||'',CAR=S.dataset.carMode==='true',TS=S.dataset.ts||'',st=null,timer=null,tick=null,busy=0;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -353,68 +386,55 @@ function sync(){var sl=document.getElementById('rl-slide');if(!sl)return;sl.styl
  sl.style.setProperty('--rl-bg-surface',hex(bg));sl.style.setProperty('--rl-bg-inset',hex(mix(bg,BW[CR(bg,BW[0])>CR(bg,BW[1])?0:1],.12)))}
 function hexrgb(v){var m=/^#([0-9a-f]{6})$/i.exec(v);return m?{r:parseInt(m[1].slice(0,2),16),g:parseInt(m[1].slice(2,4),16),b:parseInt(m[1].slice(4),16),a:1}:null}
 var skew=0;
+/* the readout inside the Join pill takes turns: "Live since 9:09 AM", then "2h 46m left", every 4.5 s.
+   Car mode keeps the time left, still, so nothing changes in front of a driver. */
+function since(t){try{return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})}catch(_){return''}}
+var flip=0,cyc=null;
+function readout(){var x=R.querySelector('.rl-jt');if(!x||!st||!st.live)return;var r=st.ends-(Date.now()+skew);
+ var t=(!CAR&&flip&&st.started)?'Live since '+since(st.started):left(r);if(x.textContent===t)return;
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(calm){x.textContent=t;return}x.classList.add('fade');setTimeout(function(){x.textContent=t;x.classList.remove('fade')},350)}
 function on(s){var C=document.querySelector('.rl-card[data-rl]');
- if(!C){C=el('section','rl-card');C.dataset.rl=1;C.setAttribute('aria-label','Radar Radio Live, on air');
-  var top=el('div','rl-top'),head=el('div','rl-head'),img=el('img');img.src=BASE+'curator/mo.jpg';img.alt=S.dataset.name+', LA House Radar curator';
+ if(!C){C=el('section','rl-card rl-glow rl-trail');C.dataset.rl=1;C.setAttribute('aria-label','Radar Radio Live, on air');
+  var head=el('div','rl-head'),img=el('img');img.src=BASE+'curator/mo.jpg';img.alt=S.dataset.name+', LA House Radar curator';
   img.width=52;img.height=52;img.loading='lazy';img.onerror=function(){img.remove();head.style.gridTemplateColumns='1fr'};
-  var tx=el('div'),k=el('div','rl-kick'),dot=el('span','rl-dot');dot.setAttribute('aria-hidden','true');
-  k.appendChild(dot);k.appendChild(document.createTextNode("\ud83e\uddea RADAR RADIO LIVE (TESTLABS) "));var oa=el('b','rl-onair','ON AIR');k.insertBefore(oa,k.firstChild);var lf=el('span','rl-left');k.appendChild(lf);
+  var tx=el('div'),k=el('div','rl-kick'),led=el('span','rl-led');led.setAttribute('aria-hidden','true');
+  k.appendChild(el('b','rl-onair','ON AIR'));k.appendChild(led);k.appendChild(document.createTextNode("\ud83e\uddea RADAR RADIO LIVE (TESTLABS)"));
   tx.appendChild(k);var nm=el('div','rl-name');nm.appendChild(el('b','rl-who'));nm.appendChild(el('span','rl-cur',' is currently curating'));tx.appendChild(nm);tx.appendChild(el('div','rl-vibe'));
-  head.appendChild(img);head.appendChild(tx);top.appendChild(head);
-  var j=el('a','rl-btn rl-btn-live','JOIN SPOTIFY JAM');j.target='_blank';j.rel='noopener';top.appendChild(j);C.appendChild(top);
-  var row=el('div','rl-row'),hb=el('button','rl-btn rl-hype');hb.type='button';hb.innerHTML='<span aria-hidden="true">&#9650;</span> HYPE <b>0</b>';
-  hb.onclick=hype;row.appendChild(hb);
-  var tx=el('a','rl-btn rl-tx','\u266b Last Transmission');tx.target='_blank';tx.rel='noopener';tx.hidden=true;
-  tx.setAttribute('aria-label','Last Transmission: what played on the last session, on Spotify');row.appendChild(tx);
-  var f=el('form','rl-crate'),inp=el('input','rl-in');inp.name='t';inp.maxLength=120;inp.autocomplete='off';inp.placeholder='Artist \u2014 Track title';
-  inp.setAttribute('aria-label','Submit a track for the next session, as Artist \u2014 Track title');type(inp);
-  var ab=el('button','rl-btn rl-add','Submit');ab.appendChild(el('span','rl-wide',' a track'));ab.type='submit';ab.setAttribute('aria-label','Submit a track');
-  f.appendChild(inp);f.appendChild(ab);f.onsubmit=crate;f.onfocusin=ts;row.appendChild(f);C.appendChild(row);
-  var msg=el('div','rl-msg');msg.setAttribute('role','status');msg.textContent='Submit a track for next session: Artist \u2014 Track title.';C.appendChild(msg);
+  head.appendChild(img);head.appendChild(tx);C.appendChild(head);
+  var row=el('div','rl-main'),j=el('a','rl-jam');j.target='_blank';j.rel='noopener';
+  j.appendChild(el('span','rl-jl','\u266b Join Spotify Jam'));var jt=el('span','rl-jt');jt.setAttribute('aria-hidden','true');j.appendChild(jt);row.appendChild(j);
+  var hb=el('button','rl-heart');hb.type='button';hb.innerHTML='<i aria-hidden="true">&#9829;</i> +1 <b>0</b>';hb.onclick=hype;row.appendChild(hb);C.appendChild(row);
+  var sub=el('div','rl-sub'),tl=el('a','rl-txl','\u266b Last Transmission \u2197');tl.target='_blank';tl.rel='noopener';tl.hidden=true;
+  tl.setAttribute('aria-label','Last Transmission: what played on the last session, on Spotify');sub.appendChild(tl);C.appendChild(sub);
+  var msg=el('div','rl-msg rl-sr');msg.setAttribute('role','status');C.appendChild(msg);
   place(C)}
  var who=s.curator||S.dataset.name;C.querySelector('.rl-who').textContent=who;
  var im=C.querySelector('.rl-head img'),ini=C.querySelector('.rl-ini'),hd=C.querySelector('.rl-head');
  if(s.photo===false){if(im)im.hidden=true;if(!ini){ini=el('div','rl-ini');ini.setAttribute('aria-hidden','true');hd.insertBefore(ini,hd.firstChild)}
   ini.textContent=(who.trim()[0]||'?').toUpperCase();ini.hidden=false}
  else{if(im){im.hidden=false;im.alt=who+', LA House Radar curator'}if(ini)ini.hidden=true}
- var tl=C.querySelector('.rl-tx');if(tl){tl.hidden=!s.transmission;if(s.transmission)tl.href=s.transmission}
- C.querySelector('.rl-btn-live').href=s.jam;
+ var tl=C.querySelector('.rl-txl');if(tl){tl.hidden=!s.transmission;if(s.transmission)tl.href=s.transmission}
+ var r=s.ends-(Date.now()+skew),sn=s.started?'live since '+since(s.started)+', ':'';
+ var jm=C.querySelector('.rl-jam');jm.href=s.jam;jm.setAttribute('aria-label','Join the Spotify Jam (opens Spotify), '+sn+left(r));
  C.querySelector('.rl-vibe').textContent=s.vibe||'House, live from the radar';
- C.querySelector('.rl-hype b').textContent=s.hype;C.querySelector('.rl-hype').setAttribute('aria-label','Hype the room, '+s.hype+' so far');
- C.querySelector('.rl-left').textContent='\u00b7 '+left(s.ends-(Date.now()+skew));
- if(!tick)tick=setInterval(function(){if(st&&st.live){var r=st.ends-(Date.now()+skew);if(r<=0)poll();else R.querySelector('.rl-left').textContent='\u00b7 '+left(r)}},30000)}
-function render(s){st=s;skew=s.now?s.now-Date.now():0;
- if(s.live)on(s);else{if(tick){clearInterval(tick);tick=null}if(!S.querySelector('.rl-off'))off()}
+ C.querySelector('.rl-heart b').textContent=s.hype;C.querySelector('.rl-heart').setAttribute('aria-label','Send a heart, '+s.hype+' so far');
+ C.setAttribute('aria-label','Radar Radio Live, on air'+(s.started?' since '+since(s.started):'')+', '+left(r));
+ var jt=C.querySelector('.rl-jt');if(!jt.textContent)jt.textContent=left(r);
+ if(!cyc)cyc=setInterval(function(){if(document.hidden)return;flip=1-flip;readout()},4500);
+ if(!tick)tick=setInterval(function(){if(st&&st.live){if(st.ends-(Date.now()+skew)<=0)poll();else readout()}},30000)}
+function render(s){st=s;skew=s.now?s.now-Date.now():0;document.body.classList.toggle('rl-live-now',!!s.live);
+ if(s.live)on(s);else{if(tick){clearInterval(tick);tick=null}if(cyc){clearInterval(cyc);cyc=null}if(!S.querySelector('.rl-off'))off()}
  document.dispatchEvent(new CustomEvent('radarlive',{detail:s}))}
 function poll(){if(document.hidden)return;fetch(API+'/api/state',{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){});
  clearTimeout(timer);timer=setTimeout(poll,st&&st.live?15000:30000)}
-function hype(){var b=R.querySelector('.rl-hype');if(busy)return;busy=1;var n=b.querySelector('b');n.textContent=(+n.textContent||0)+1;
- b.classList.add('sent');var m=R.querySelector('.rl-msg');m.className='rl-msg ok';m.textContent='+1 sent!';
+function hype(){var b=R.querySelector('.rl-heart');if(busy)return;busy=1;var n=b.querySelector('b');n.textContent=(+n.textContent||0)+1;
+ b.classList.remove('sent');void b.offsetWidth;b.classList.add('sent');var m=R.querySelector('.rl-msg');m.textContent='Heart sent.';
  fetch(API+'/api/hype',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()})
  .then(function(j){if(j.hype!=null)n.textContent=j.hype}).catch(function(){})
- .then(function(){setTimeout(function(){busy=0;b.classList.remove('sent');m.className='rl-msg';m.textContent='Submit a track for next session: Artist \u2014 Track title.'},1500)})}
-/* Dec 16 (Mo): the crate box types a few suggestions, deletes them, types the next. Stops while someone types,
-   and stays still for anyone who asks for less motion. */
-var IDEAS=['Kerri Chandler \u2014 Rain','Nora En Pure \u2014 Come With Me','Mr. Fingers \u2014 Can You Feel It','Lane 8 \u2014 Brightest Lights'];
-function type(inp){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(calm){inp.placeholder=IDEAS[0];return}
- var k=0,n=0,dir=1,wait=0;
- setInterval(function(){if(!inp.isConnected)return;if(document.activeElement===inp||inp.value){inp.placeholder='Artist \u2014 Track title';return}
-  if(wait>0){wait--;return}var t=IDEAS[k];n+=dir;inp.placeholder=t.slice(0,n)+(n<t.length?'\u2502':'');
-  if(dir>0&&n>=t.length){dir=-1;wait=22}else if(dir<0&&n<=0){dir=1;k=(k+1)%IDEAS.length;wait=4}},70)}
-var tsTok='',tsOn=0;
-function ts(){if(!TS||tsOn)return;tsOn=1;var box=el('div','rl-ts');R.querySelector('.rl-card').appendChild(box);
- window.rlTs=function(){window.turnstile.render(box,{sitekey:TS,size:'flexible',theme:L(rgb(getComputedStyle(R.querySelector('.rl-card')).backgroundColor)||BW[0])>.4?'light':'dark',
-  callback:function(t){tsTok=t}})};
- var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=rlTs';sc.async=1;document.head.appendChild(sc)}
-function crate(e){e.preventDefault();var f=e.target,inp=f.querySelector('input'),m=R.querySelector('.rl-msg'),v=inp.value.trim();
- if(!/\S.*\s[-\u2013\u2014]+\s.*\S/.test(v)){m.className='rl-msg';m.textContent='Type it as Artist \u2014 Track title.';inp.focus();return}
- m.className='rl-msg';m.textContent='Adding\u2026';
- fetch(API+'/api/crate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:v,token:tsTok})})
- .then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){
-  if(x[0]){inp.value='';m.className='rl-msg ok';m.textContent='Added to the crate for next time.'}else m.textContent=x[1].error||'That didn\u2019t go through. Try again.';
-  if(window.turnstile&&tsTok){tsTok='';try{window.turnstile.reset()}catch(_){}}})
- .catch(function(){m.textContent='That didn\u2019t go through. Check your connection.'})}
+ .then(function(){setTimeout(function(){busy=0;b.classList.remove('sent');m.textContent=''},1500)})}
+/* Dec 17 overwrite: the public card no longer takes tracks (no dead space, no live-chat confusion). The Worker's
+   crate route and the curator's Crate page stay, so nothing already sent is lost. */
 adapt();
 /* Minimal flips day/night by the clock (a class on <html>): rebuild the colors when it does */
 try{new MutationObserver(function(){S.removeAttribute('style');adapt();sync()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(_){}
