@@ -29,27 +29,70 @@ body[data-style=minimal],body[data-style=yla]{--bw:#0b1020}
 @media (max-width:480px){.brand{gap:9px}.brand .bsym{width:44px;height:44px}.bw{font-size:34px;letter-spacing:1px}}
 @media (prefers-reduced-motion:reduce){.bmo .bsw,.bmo .bpg,.bmo .bbl{animation:none}}
 
-:root{color-scheme:dark}
-body{margin:0;background:#0b1020;color:#f5efe0;font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym}
-.lv{max-width:680px;margin:0 auto;padding:20px 16px 56px}
-.lv-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
-.lv-hd nav{display:flex;gap:14px;font-size:14px}.lv-hd nav a{color:inherit;opacity:.8}
-.lv h1{font-size:30px;line-height:1.15;margin:28px 0 8px;letter-spacing:.01em}
-.lv .lede{max-width:56ch;margin:0 0 6px;opacity:.85}
-.lv h2{font-size:18px;margin:34px 0 12px}
-.lv-how{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.lv-how li{padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.lv-how b{display:block}
-.lv-past{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.lv-s{border-radius:12px;overflow:hidden;border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.lv-s img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
-.lv-s div{padding:10px 12px}.lv-s time{display:block;font-size:12px;opacity:.75}
-.lv-s b{display:block;font-size:15px;line-height:1.25;margin:2px 0}
-.lv-s span{font-size:13px;opacity:.85}
-.lv-s .pill{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid currentColor;opacity:.8}
-.lv-empty{opacity:.75}
-.lv main a,.lv-ft a,.lv-hd nav a{color:inherit}
-.lv-ft{margin-top:44px;font-size:13px;opacity:.7}
+@font-face{font-family:'Inter';font-weight:400;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:500;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:600;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-weight:700;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2');font-display:swap}
+/* three text steps on purpose: ink 100, t2 65, t3 45 */
+:root{color-scheme:dark;--bg:#0b1020;--ink:#f5efe0;--t2:rgba(245,239,224,.65);--t3:rgba(245,239,224,.45);
+ --rule:rgba(245,239,224,.12);--teal:#2dd4bf;--amber:#f59e0b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym;
+ -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.lv{max-width:720px;margin:0 auto;padding:20px 20px 72px}
+.lv-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.lv-hd nav{display:flex;gap:18px;font-size:14px}.lv-hd nav a{color:var(--t2);text-decoration:none}.lv-hd nav a:hover{color:var(--ink)}
+/* the off-air line on this page: a line of type in the column, not a box */
+.lv .rl-slot{max-width:none;margin:28px 0 0}
+.lv .rl-slot .rl-off{justify-content:flex-start;border:0;background:none;padding:0;min-height:24px;font-size:14px;color:var(--t3);gap:10px}
+.lv .rl-slot .rl-off b{font-weight:600;color:var(--t2)}.lv .rl-slot .rl-off u{display:none}
+.lv .rl-slot .rl-off .rl-dot{background:var(--ink);opacity:.4}
+h1{font-size:56px;line-height:1;letter-spacing:-.025em;font-weight:700;margin:20px 0 14px}
+.lede{max-width:56ch;color:var(--t2);margin:0;font-size:17px}
+.blk{margin-top:96px}
+/* a section label: name left, facts right, one rule under */
+.lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.lab h2{margin:0;font-size:15px;font-weight:600;color:var(--t2);letter-spacing:0}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--t3)}
+.facts b{color:var(--t2);font-weight:500}
+.sp-row{display:flex;justify-content:flex-end;margin-top:16px}
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;
+ background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;text-decoration:none}
+.sp-btn svg{width:18px;height:18px}
+#lv-embed iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin:16px 0 8px}
+/* tracklists are set in type: no rules between rows */
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl a,.tl .row{display:grid;grid-template-columns:24px 1fr 72px;gap:14px;align-items:baseline;padding:12px 4px;text-decoration:none;border-radius:8px}
+.tl a:hover{background:rgba(245,239,224,.04)}
+.tl .n{color:var(--t3);font-size:13px;text-align:right}
+.tl .t{min-width:0;font-size:15px}.tl .t b{font-weight:500}.tl .t span{color:var(--t2);margin-left:10px}
+.tl time{color:var(--t3);font-size:13px;text-align:right}
+/* the archive, grouped by day */
+.day{margin-top:28px}.day:first-child{margin-top:18px}
+.day h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--t3)}
+.day h3 b{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-right:10px;vertical-align:-4px}
+.ses{border-radius:10px}
+.ses summary,.ses .flat{list-style:none;display:grid;grid-template-columns:1fr auto 20px;gap:16px;align-items:center;padding:14px 4px}
+.ses summary{cursor:pointer}.ses summary::-webkit-details-marker{display:none}.ses summary:hover .w b{color:var(--teal)}
+.ses .w b{display:block;font-weight:600}.ses .w span{color:var(--t2);font-size:14px}
+.ses .m{display:flex;gap:14px;font-size:13px;color:var(--t3);white-space:nowrap}.ses .m em{font-style:normal;color:var(--amber);font-weight:600}
+.ses .chev{width:16px;height:16px;color:var(--t3);transition:transform .2s ease}
+.ses details[open] .chev{transform:rotate(180deg)}
+.ses .tl{margin:0 0 16px 4px;padding:6px 0 6px 16px;border-left:1px solid rgba(45,212,191,.4);background:rgba(245,239,224,.03);border-radius:0 8px 8px 0}
+.ses .flat .m span:last-child{color:var(--t3)}
+.empty{color:var(--t3);padding:18px 4px;margin:0}
+.how{max-width:56ch;color:var(--t2);font-size:15px;margin:16px 0 0}
+.lv-ft{margin-top:96px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--t3)}
+@media(max-width:600px){
+ h1{font-size:40px}.blk{margin-top:64px}.lv-ft{margin-top:64px}
+ .lab{flex-direction:column;align-items:flex-start}
+ .sp-row{justify-content:stretch}.sp-btn{width:100%;min-height:44px}
+ .tl a,.tl .row{grid-template-columns:20px 1fr auto;gap:12px}
+ .tl .t span{display:block;margin:2px 0 0;font-size:14px}
+ .ses summary,.ses .flat{grid-template-columns:1fr 20px;row-gap:4px}.ses .m{grid-column:1;grid-row:2}.ses .chev{grid-column:2;grid-row:1}
+ .ses .tl{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ses .chev{transition:none}}
 </style><script async src="https://www.googletagmanager.com/gtag/js?id=G-22WG97KTX8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _ok=0;try{_ok=localStorage.getItem('lahr_ga')==='1'}catch(e){}gtag('consent','default',{analytics_storage:_ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('set',{radar_city:'sd'});gtag('config','G-22WG97KTX8',{allow_google_signals:false,allow_ad_personalization_signals:false});(function(){var t=0,i=setInterval(function(){var g=window.goatcounter;if(g&&g.count&&!g.__ga){var c=g.count;g.count=function(o){try{if(o&&o.event&&!o.noga)gtag('event',String(o.path||'event').replace(/[^a-z0-9_]/gi,'_').slice(0,40),{event_label:o.title||''})}catch(e){}return c.apply(this,arguments)};g.__ga=1;clearInterval(i)}if(++t>40)clearInterval(i)},250)})();</script><script>/* LA House Radar event tracking (Nov 28, Mo: "collect the data that would make Ticketmaster proud").
    One click listener for the whole site, so no page needs its own tracking code.
    Every event goes to GoatCounter (counts every visitor, no cookies) and to Google Analytics
@@ -249,7 +292,7 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
 @keyframes rlBreathe{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rl-btn-live-bg) 0%,transparent)}
  50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--rl-btn-live-bg) 45%,transparent),0 0 22px color-mix(in srgb,var(--rl-btn-live-bg) 55%,transparent)}}
 @media(prefers-reduced-motion:reduce){.rl-dot::after,.rl-btn-live,.rl-flip .rl-onair{animation:none!important}}
-</style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="../live/"><span class="rl-dot" aria-hidden="true"></span><b>Radar Radio Live</b><span>off air</span><u>Past sessions</u></a></div><script>(function(){
+</style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="#archive"><span class="rl-dot" aria-hidden="true"></span><b>Off air</b><span>Radar Radio Live</span><u>Past sessions</u></a></div><script>(function(){
 var S=document.getElementById('radar-live-slot');if(!S||S.dataset.on)return;S.dataset.on=1;
 var R=S,API=S.dataset.api,BASE=S.dataset.base||'',CAR=S.dataset.carMode==='true',TS=S.dataset.ts||'',st=null,timer=null,tick=null,busy=0;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -284,8 +327,8 @@ function adapt(){var sty=(document.body.dataset.style||'').toLowerCase();
  for(var k in v)S.style.setProperty(k,hex(v[k]))}
 /* ---- states */
 function left(ms){var m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return(h?h+'h ':'')+(m%60)+'m left'}
-function off(){unplace();if(S.dataset.quiet!=='1'){S.textContent='';return}var a=el('a','rl-off');a.href=BASE+'live/';var d=el('span','rl-dot');d.setAttribute('aria-hidden','true');
- a.appendChild(d);a.appendChild(el('b',null,'Radar Radio Live'));a.appendChild(el('span',null,'off air'));a.appendChild(el('u',null,'Past sessions'));
+function off(){unplace();if(S.dataset.quiet!=='1'){S.textContent='';return}var a=el('a','rl-off');a.href='#archive';var d=el('span','rl-dot');d.setAttribute('aria-hidden','true');
+ a.appendChild(d);a.appendChild(el('b',null,'Off air'));a.appendChild(el('span',null,'Radar Radio Live'));a.appendChild(el('u',null,'Past sessions'));
  S.textContent='';S.appendChild(a)}
 /* Dec 16 (Mo): on air, Radar Live is the first card in the highlight swipe; off air it steps out and the highlights are as before.
    Pages without a highlight card (car mode, /live/) keep it in the slot under the logo. */
@@ -375,33 +418,65 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)poll
 poll()})();</script>
   <main>
     <h1>Radar Radio Live</h1>
-    <p class="lede">Live Spotify Jam sessions of house music, curated by LA House Radar. Drop in when the signal is on, hype the room,
-    or add a track to the crate for the next session.</p>
-    <h2>How it works</h2>
-    <ol class="lv-how">
-      <li><b>Join the Jam</b>When Radar Radio Live is on air, the Join button opens the session in Spotify. Sessions switch off after 3 hours.</li>
-      <li><b>Hype</b>Tap Hype to push the room's counter up. The curator sees it live.</li>
-      <li><b>Add to the crate</b>Suggest a track as Artist — Track title. It's for the next session, not a live request,
-      and only the curator sees it.</li>
-    </ol>
-    <h2>Past sessions</h2>
-    <div class="lv-past" id="lv-past" data-api="https://lahr-live.lahouseradar.workers.dev"><p class="lv-empty">The first session's coming. Past sessions show up here.</p></div>
+    <p class="lede">Live Spotify Jam sessions from LA House Radar. What played is kept below.</p>
+    <section class="blk" id="lv-last" hidden aria-labelledby="lt-h">
+      <div class="lab"><h2 id="lt-h">Last Transmission</h2><div class="facts" id="lv-last-facts"></div></div>
+      <div id="lv-embed"></div>
+      <div class="sp-row" hidden><a class="sp-btn" id="lv-open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.29.18.39.57.2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.5c3.63-1.1 8.15-.57 11.23 1.33.37.22.48.71.26 1.08Zm.1-2.83C14.7 8.93 9.37 8.76 6.3 9.69a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.1 1.33a.94.94 0 1 1-.95 1.63Z"/></svg>Open in Spotify</a></div>
+    </section>
+    <section class="blk" id="archive" aria-labelledby="arc-h">
+      <div class="lab"><h2 id="arc-h">Archive</h2></div>
+      <div id="lv-arc" data-api="https://lahr-live.lahouseradar.workers.dev"><p class="empty">Earlier sessions show up here.</p></div>
+    </section>
+    <section class="blk" aria-labelledby="how-h">
+      <div class="lab"><h2 id="how-h">How it works</h2></div>
+      <p class="how">Join when it's on air, tap Hype to lift the room, and send a track for next time. Sessions close after three hours, and what played goes into Last Transmission on Spotify.</p>
+    </section>
   </main>
-  <footer class="lv-ft"><a href="../">LA House Radar</a>: SoCal's ad-free house music index.</footer>
+  <footer class="lv-ft"><a href="../">LA House Radar</a>, SoCal's ad-free house music index.</footer>
 </div>
 <script>(function(){
-var P=document.getElementById('lv-past'),API=P.dataset.api;
+var API=document.getElementById('lv-arc').dataset.api,MAIN='Mo';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-fetch(API+'/api/past').then(function(r){return r.json()}).then(function(j){var it=j.items||[];if(!it.length)return;P.textContent='';
- it.forEach(function(s){var d=new Date(s.started),a=el('article','lv-s'),img=el('img');img.src='../curator/mo.jpg';img.alt='';img.loading='lazy';if(s.photo===false)img.hidden=true;
-  var b=el('div'),t=el('time',null,d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(s.curator?' \u00b7 '+s.curator:''));t.dateTime=d.toISOString();
-  b.appendChild(t);b.appendChild(el('b',null,s.vibe||'House session'));
-  var h=s.minutes>=60?Math.floor(s.minutes/60)+'h '+(s.minutes%60?s.minutes%60+'m':''):s.minutes+'m';
-  b.appendChild(el('span',null,'\u25B2 '+s.hype+' hype \u00b7 '+h.trim()));a.appendChild(img);a.appendChild(b);P.appendChild(a)})}).catch(function(){});
+function hm(t){return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function span(a,b){return hm(a)+' to '+hm(b)}
+function dur(m){var h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):(m+' min')}
+var CHEV='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function tl(ts){var ol=el('ol','tl');ts.forEach(function(t,i){var li=el('li'),r=t.url?el('a'):el('div','row');
+  if(t.url){r.href=t.url;r.target='_blank';r.rel='noopener';r.setAttribute('aria-label',t.name+' by '+t.artists+', played at '+hm(t.at)+', open in Spotify')}
+  var tm=el('time',null,hm(t.at));tm.dateTime=new Date(t.at).toISOString();
+  var tx=el('div','t');tx.appendChild(el('b',null,t.name));tx.appendChild(el('span',null,t.artists));
+  r.appendChild(el('span','n',String(i+1)));r.appendChild(tx);r.appendChild(tm);li.appendChild(r);ol.appendChild(li)});return ol}
+function fact(box,txt,strong){var f=el('span');if(strong!=null){f.appendChild(el('b',null,strong));f.appendChild(document.createTextNode(' '+txt))}else f.textContent=txt;box.appendChild(f)}
+function get(p){return fetch(API+p).then(function(r){return r.json()}).catch(function(){return{}})}
+Promise.all([get('/api/last'),get('/api/past')]).then(function(x){var L=x[0]||{},P=(x[1]||{}).items||[],ts=L.tracks||[];
+ /* Last Transmission */
+ if(L.playlist||ts.length){var S=document.getElementById('lv-last');S.hidden=false;var F=document.getElementById('lv-last-facts');
+  if(L.started){fact(F,new Date(L.started).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));fact(F,span(L.started,L.ended||Date.now()))}
+  if(ts.length)fact(F,'tracks',String(ts.length));if(L.curator&&L.curator!==MAIN)fact(F,'Curated by '+L.curator);
+  var a=document.getElementById('lv-open');if(L.playlist){a.href=L.playlist;a.parentNode.hidden=false}
+  var m=/playlist\/([A-Za-z0-9]+)/.exec(L.playlist||'');if(m){var f=document.createElement('iframe');f.src='https://open.spotify.com/embed/playlist/'+m[1]+'?theme=0';
+   f.loading='lazy';f.title='Radar Radio, Last Transmission, on Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+   document.getElementById('lv-embed').appendChild(f)}
+  if(ts.length)S.appendChild(tl(ts))}
+ /* Archive: everything before the session shown above, grouped by day */
+ P=P.filter(function(s){return !(L.started&&s.started===L.started)});
+ var A=document.getElementById('lv-arc');if(!P.length)return;A.textContent='';var cur='',grp=null;
+ P.forEach(function(s){var d=new Date(s.started),key=d.toDateString();
+  if(key!==cur){cur=key;grp=el('section','day');var h=el('h3');h.appendChild(el('b',null,String(d.getDate())));
+   h.appendChild(document.createTextNode(d.toLocaleDateString('en-US',{weekday:'long'})+', '+d.toLocaleDateString('en-US',{month:'long'})));grp.appendChild(h);A.appendChild(grp)}
+  var n=(s.tracks||[]).length,box=el('div','ses'),w=el('span','w'),mm=el('span','m');
+  w.appendChild(el('b',null,span(s.started,s.started+s.minutes*60000)));
+  w.appendChild(el('span',null,(s.vibe||'House')+(s.curator&&s.curator!==MAIN?', curated by '+s.curator:'')));
+  mm.appendChild(el('span',null,dur(s.minutes)));
+  if(n)mm.appendChild(el('span',null,n+' tracks'));
+  if(s.hype){var hy=el('span');hy.appendChild(el('em',null,String(s.hype)));hy.appendChild(document.createTextNode(' hype'));mm.appendChild(hy)}
+  if(n){var det=el('details'),sm=el('summary');sm.appendChild(w);sm.appendChild(mm);sm.insertAdjacentHTML('beforeend',CHEV);det.appendChild(sm);det.appendChild(tl(s.tracks));box.appendChild(det)}
+  else{var fl=el('div','flat');mm.appendChild(el('span',null,'No tracklist saved'));fl.appendChild(w);fl.appendChild(mm);fl.appendChild(el('span'));box.appendChild(fl)}
+  grp.appendChild(box)})});
 document.addEventListener('radarlive',function(e){var s=e.detail,ld=document.getElementById('rl-ld');if(!ld)return;
  try{var g=JSON.parse(ld.textContent),b=g['@graph'].filter(function(n){return n['@type']==='BroadcastEvent'})[0];
-  b.isLiveBroadcast=!!s.live;b.eventStatus='https://schema.org/EventScheduled';
-  if(s.live){b.startDate=new Date(s.started).toISOString();b.endDate=new Date(s.ends).toISOString()}else{delete b.startDate;delete b.endDate}
+  b.isLiveBroadcast=!!s.live;if(s.live){b.startDate=new Date(s.started).toISOString();b.endDate=new Date(s.ends).toISOString()}else{delete b.startDate;delete b.endDate}
   ld.textContent=JSON.stringify(g)}catch(_){}});
 })();</script>
 </body></html>
