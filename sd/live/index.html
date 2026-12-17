@@ -211,27 +211,31 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
  padding:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--rl-accent-live) 25%,transparent)}
 .rl-head{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
 .rl-head img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--rl-accent-live)}
-.rl-kick{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--rl-accent-live)}
-.rl-kick span{color:var(--rl-text-muted);font-weight:500;letter-spacing:0}
-.rl-name{font-size:20px;font-weight:700;line-height:1.2;margin-top:2px}
+.rl-kick{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--rl-accent-live)}
+.rl-kick span{color:var(--rl-text-muted);font-weight:500;letter-spacing:0;white-space:nowrap}
+.rl-name{font-size:20px;line-height:1.2;margin-top:2px}.rl-name b{font-weight:700}.rl-name .rl-cur{font-size:15px;font-weight:500;color:var(--rl-text-muted);white-space:pre}
+.rl-ini{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;border:2px solid var(--rl-accent-live);color:var(--rl-accent-live)}
 .rl-vibe{font-size:13px;color:var(--rl-text-muted)}
 .rl-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:0;
  font:700 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym;letter-spacing:.02em;cursor:pointer;text-decoration:none}
 .rl-btn:focus-visible,.rl-in:focus-visible,.rl-off:focus-visible{outline:3px solid var(--rl-accent-blip);outline-offset:2px}
 .rl-btn-live{background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);width:100%;margin-top:12px}
 .rl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rl-row .rl-hype{flex:none}.rl-row .rl-crate{flex:1 1 160px}
+@container (max-width:479px){.rl-row .rl-crate{flex-basis:100%}.rl-add .rl-wide{display:none}}
+.rl-add .rl-wide{white-space:pre}
 .rl-hype{background:transparent;color:var(--rl-text-primary);border:1px solid var(--rl-border);font-variant-numeric:tabular-nums}
 .rl-hype b{color:var(--rl-accent-blip)}
 .rl-hype.sent{border-color:var(--rl-accent-blip);color:var(--rl-accent-blip)}
-.rl-crate{display:grid;grid-template-columns:1fr 48px;gap:8px}
+.rl-crate{display:grid;grid-template-columns:1fr auto;gap:8px}
 .rl-in{min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--rl-border);background:var(--rl-bg-inset);
  color:var(--rl-text-primary);font:15px system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym}
 .rl-in::placeholder{color:var(--rl-text-muted)}
-.rl-add{background:var(--rl-btn-primary-bg);color:var(--rl-btn-primary-fg);padding:0;font-size:22px}
+.rl-add{background:var(--rl-btn-primary-bg);color:var(--rl-btn-primary-fg);padding:0 16px;white-space:nowrap;gap:0}
 .rl-msg{min-height:18px;font-size:13px;color:var(--rl-text-muted);margin-top:6px}
 .rl-msg.ok{color:var(--rl-accent-blip)}
 .rl-ts{margin-top:6px}
-@media(min-width:560px){.rl-top{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:center}.rl-btn-live{margin-top:0}}
+.rl-card{container-type:inline-size}
+@container (min-width:600px){.rl-top{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:center}.rl-btn-live{margin-top:0}}
 .rl-slot[data-car-mode=true]{margin:8px 12px;min-height:0;max-width:none}.rl-slot[data-car-mode=true] .rl-off{display:none}
 .rl-slot[data-car-mode=true] .rl-btn,.rl-slot[data-car-mode=true] .rl-in{min-height:56px;font-size:1.125rem}
 .rl-slot[data-car-mode=true] .rl-btn{font-weight:700;letter-spacing:.01em}
@@ -262,7 +266,7 @@ function adapt(){var sty=(document.body.dataset.style||'').toLowerCase();
  for(var i=0;i<cands.length&&!acc;i++){var q=document.querySelector(cands[i]);if(!q)continue;var cs=getComputedStyle(q);
   [cs.borderTopColor,cs.color].some(function(c){var x=rgb(c);if(x&&x.a>.5&&CR(x,surf)>=3&&Math.abs(L(x)-L(ink))>.02){acc=x;return true}})}
  if(!acc)acc=ink;
- for(var t=0;t<6&&CR(acc,surf)<4.5;t++)acc=mix(acc,ink,.2);   /* the accent is also text (RADAR'S LIVE): 4.5:1 */
+ for(var t=0;t<6&&CR(acc,surf)<4.5;t++)acc=mix(acc,ink,.2);   /* the accent is also text (RADAR LIVE (TESTLABS)): 4.5:1 */
  var need=CAR?7:4.5,live=acc,fg=fgOn(live);
  if(CR(live,fg)<need){live=mix(live,fg===BW[0]?BW[1]:BW[0],.35);fg=fgOn(live)}
  var muted=mix(surf,ink,.72);if(CR(muted,surf)<4.5)muted=ink;
@@ -298,18 +302,23 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
   var top=el('div','rl-top'),head=el('div','rl-head'),img=el('img');img.src=BASE+'curator/mo.jpg';img.alt=S.dataset.name+', LA House Radar curator';
   img.width=52;img.height=52;img.loading='lazy';img.onerror=function(){img.remove();head.style.gridTemplateColumns='1fr'};
   var tx=el('div'),k=el('div','rl-kick'),dot=el('span','rl-dot');dot.setAttribute('aria-hidden','true');
-  k.appendChild(dot);k.appendChild(document.createTextNode("RADAR'S LIVE "));var lf=el('span','rl-left');k.appendChild(lf);
-  tx.appendChild(k);tx.appendChild(el('div','rl-name',S.dataset.name));tx.appendChild(el('div','rl-vibe'));
+  k.appendChild(dot);k.appendChild(document.createTextNode("\ud83e\uddea RADAR LIVE (TESTLABS) "));var lf=el('span','rl-left');k.appendChild(lf);
+  tx.appendChild(k);var nm=el('div','rl-name');nm.appendChild(el('b','rl-who'));nm.appendChild(el('span','rl-cur',' is currently curating'));tx.appendChild(nm);tx.appendChild(el('div','rl-vibe'));
   head.appendChild(img);head.appendChild(tx);top.appendChild(head);
   var j=el('a','rl-btn rl-btn-live','JOIN SPOTIFY JAM');j.target='_blank';j.rel='noopener';top.appendChild(j);C.appendChild(top);
   var row=el('div','rl-row'),hb=el('button','rl-btn rl-hype');hb.type='button';hb.innerHTML='<span aria-hidden="true">&#9650;</span> HYPE <b>0</b>';
   hb.onclick=hype;row.appendChild(hb);
   var f=el('form','rl-crate'),inp=el('input','rl-in');inp.name='t';inp.maxLength=120;inp.autocomplete='off';inp.placeholder='Artist \u2014 Track title';
-  inp.setAttribute('aria-label','Add to the crate: Artist \u2014 Track title, for the next session');
-  var ab=el('button','rl-btn rl-add','+');ab.type='submit';ab.setAttribute('aria-label','Add to the crate');
+  inp.setAttribute('aria-label','Submit a track for the next session, as Artist \u2014 Track title');type(inp);
+  var ab=el('button','rl-btn rl-add','Submit');ab.appendChild(el('span','rl-wide',' a track'));ab.type='submit';ab.setAttribute('aria-label','Submit a track');
   f.appendChild(inp);f.appendChild(ab);f.onsubmit=crate;f.onfocusin=ts;row.appendChild(f);C.appendChild(row);
-  var msg=el('div','rl-msg');msg.setAttribute('role','status');msg.textContent='Add to the crate: a track for next session.';C.appendChild(msg);
+  var msg=el('div','rl-msg');msg.setAttribute('role','status');msg.textContent='Submit a track for next session: Artist \u2014 Track title.';C.appendChild(msg);
   place(C)}
+ var who=s.curator||S.dataset.name;C.querySelector('.rl-who').textContent=who;
+ var im=C.querySelector('.rl-head img'),ini=C.querySelector('.rl-ini'),hd=C.querySelector('.rl-head');
+ if(s.photo===false){if(im)im.hidden=true;if(!ini){ini=el('div','rl-ini');ini.setAttribute('aria-hidden','true');hd.insertBefore(ini,hd.firstChild)}
+  ini.textContent=(who.trim()[0]||'?').toUpperCase();ini.hidden=false}
+ else{if(im){im.hidden=false;im.alt=who+', LA House Radar curator'}if(ini)ini.hidden=true}
  C.querySelector('.rl-btn-live').href=s.jam;
  C.querySelector('.rl-vibe').textContent=s.vibe||'House, live from the radar';
  C.querySelector('.rl-hype b').textContent=s.hype;C.querySelector('.rl-hype').setAttribute('aria-label','Hype the room, '+s.hype+' so far');
@@ -324,7 +333,16 @@ function hype(){var b=R.querySelector('.rl-hype');if(busy)return;busy=1;var n=b.
  b.classList.add('sent');var m=R.querySelector('.rl-msg');m.className='rl-msg ok';m.textContent='+1 sent!';
  fetch(API+'/api/hype',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()})
  .then(function(j){if(j.hype!=null)n.textContent=j.hype}).catch(function(){})
- .then(function(){setTimeout(function(){busy=0;b.classList.remove('sent');m.className='rl-msg';m.textContent='Add to the crate: a track for next session.'},1500)})}
+ .then(function(){setTimeout(function(){busy=0;b.classList.remove('sent');m.className='rl-msg';m.textContent='Submit a track for next session: Artist \u2014 Track title.'},1500)})}
+/* Dec 16 (Mo): the crate box types a few suggestions, deletes them, types the next. Stops while someone types,
+   and stays still for anyone who asks for less motion. */
+var IDEAS=['Kerri Chandler \u2014 Rain','Nora En Pure \u2014 Come With Me','Mr. Fingers \u2014 Can You Feel It','Lane 8 \u2014 Brightest Lights'];
+function type(inp){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(calm){inp.placeholder=IDEAS[0];return}
+ var k=0,n=0,dir=1,wait=0;
+ setInterval(function(){if(!inp.isConnected)return;if(document.activeElement===inp||inp.value){inp.placeholder='Artist \u2014 Track title';return}
+  if(wait>0){wait--;return}var t=IDEAS[k];n+=dir;inp.placeholder=t.slice(0,n)+(n<t.length?'\u2502':'');
+  if(dir>0&&n>=t.length){dir=-1;wait=22}else if(dir<0&&n<=0){dir=1;k=(k+1)%IDEAS.length;wait=4}},70)}
 var tsTok='',tsOn=0;
 function ts(){if(!TS||tsOn)return;tsOn=1;var box=el('div','rl-ts');R.querySelector('.rl-card').appendChild(box);
  window.rlTs=function(){window.turnstile.render(box,{sitekey:TS,size:'flexible',theme:L(rgb(getComputedStyle(R.querySelector('.rl-card')).backgroundColor)||BW[0])>.4?'light':'dark',
@@ -364,8 +382,8 @@ poll()})();</script>
 var P=document.getElementById('lv-past'),API=P.dataset.api;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 fetch(API+'/api/past').then(function(r){return r.json()}).then(function(j){var it=j.items||[];if(!it.length)return;P.textContent='';
- it.forEach(function(s){var d=new Date(s.started),a=el('article','lv-s'),img=el('img');img.src='../curator/mo.jpg';img.alt='';img.loading='lazy';
-  var b=el('div'),t=el('time',null,d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));t.dateTime=d.toISOString();
+ it.forEach(function(s){var d=new Date(s.started),a=el('article','lv-s'),img=el('img');img.src='../curator/mo.jpg';img.alt='';img.loading='lazy';if(s.photo===false)img.hidden=true;
+  var b=el('div'),t=el('time',null,d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(s.curator?' \u00b7 '+s.curator:''));t.dateTime=d.toISOString();
   b.appendChild(t);b.appendChild(el('b',null,s.vibe||'House session'));
   var h=s.minutes>=60?Math.floor(s.minutes/60)+'h '+(s.minutes%60?s.minutes%60+'m':''):s.minutes+'m';
   b.appendChild(el('span',null,'\u25B2 '+s.hype+' hype \u00b7 '+h.trim()));a.appendChild(img);a.appendChild(b);P.appendChild(a)})}).catch(function(){});
