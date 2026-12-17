@@ -235,10 +235,11 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
 .rl-slot[data-car-mode=true]{margin:8px 12px;min-height:0;max-width:none}.rl-slot[data-car-mode=true] .rl-off{display:none}
 .rl-slot[data-car-mode=true] .rl-btn,.rl-slot[data-car-mode=true] .rl-in{min-height:56px;font-size:1.125rem}
 .rl-slot[data-car-mode=true] .rl-btn{font-weight:700;letter-spacing:.01em}
+.hlslide.rl-hl{margin:0;max-width:none;min-height:0}.hlslide.rl-hl .rl-card{background:transparent;border:0;box-shadow:none;padding:0}
 @media(prefers-reduced-motion:reduce){.rl-dot::after{animation:none!important}}
 </style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="../live/"><span class="rl-dot" aria-hidden="true"></span><b>Radar Live</b><span>off air</span><u>Past sessions</u></a></div><script>(function(){
 var S=document.getElementById('radar-live-slot');if(!S||S.dataset.on)return;S.dataset.on=1;
-var API=S.dataset.api,BASE=S.dataset.base||'',CAR=S.dataset.carMode==='true',TS=S.dataset.ts||'',st=null,timer=null,tick=null,busy=0;
+var R=S,API=S.dataset.api,BASE=S.dataset.base||'',CAR=S.dataset.carMode==='true',TS=S.dataset.ts||'',st=null,timer=null,tick=null,busy=0;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 /* ---- every look keeps its own palette (Vinyl and Ledger use the handoff tokens in CSS) */
 function rgb(c){var m=String(c).match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);
@@ -271,12 +272,29 @@ function adapt(){var sty=(document.body.dataset.style||'').toLowerCase();
  for(var k in v)S.style.setProperty(k,hex(v[k]))}
 /* ---- states */
 function left(ms){var m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return(h?h+'h ':'')+(m%60)+'m left'}
-function off(){if(S.dataset.quiet!=='1'){S.textContent='';return}var a=el('a','rl-off');a.href=BASE+'live/';var d=el('span','rl-dot');d.setAttribute('aria-hidden','true');
+function off(){unplace();if(S.dataset.quiet!=='1'){S.textContent='';return}var a=el('a','rl-off');a.href=BASE+'live/';var d=el('span','rl-dot');d.setAttribute('aria-hidden','true');
  a.appendChild(d);a.appendChild(el('b',null,'Radar Live'));a.appendChild(el('span',null,'off air'));a.appendChild(el('u',null,'Past sessions'));
  S.textContent='';S.appendChild(a)}
+/* Dec 16 (Mo): on air, Radar Live is the first card in the highlight swipe; off air it steps out and the highlights are as before.
+   Pages without a highlight card (car mode, /live/) keep it in the slot under the logo. */
+function hlHost(){return document.querySelector('#hlwrap .hlcard:not([hidden])')}
+function place(C){var hc=hlHost();
+ if(hc&&window.hlRefresh){var sl=document.getElementById('rl-slide');
+  if(!sl){sl=el('div','hlslide rl-slot rl-hl');sl.id='rl-slide';hc.insertBefore(sl,hc.firstChild);sl.appendChild(C);S.textContent='';R=sl;sync();window.hlRefresh(hc,0)}
+  else{R=sl}
+  return}
+ S.textContent='';S.appendChild(C);R=S}
+function unplace(){var sl=document.getElementById('rl-slide');if(!sl)return;var hc=sl.parentElement;sl.remove();R=S;if(hc&&window.hlRefresh)window.hlRefresh(hc,0)}
+function fix(c,bg,need){var best=CR(bg,BW[0])>CR(bg,BW[1])?BW[0]:BW[1];for(var t=0;t<8&&CR(c,bg)<need;t++)c=mix(c,best,.25);return c}
+function sync(){var sl=document.getElementById('rl-slide');if(!sl)return;sl.style.cssText=S.style.cssText;if(S.dataset.theme)sl.dataset.theme=S.dataset.theme;
+ var bg=solid(sl.parentElement);if(!bg)return;var cs=getComputedStyle(sl);
+ ['--rl-text-primary','--rl-text-muted','--rl-accent-live','--rl-accent-blip'].forEach(function(k){var v=cs.getPropertyValue(k).trim(),c=hexrgb(v)||rgb(v);
+  if(c)sl.style.setProperty(k,hex(fix(c,bg,4.5)))});
+ sl.style.setProperty('--rl-bg-surface',hex(bg));sl.style.setProperty('--rl-bg-inset',hex(mix(bg,BW[CR(bg,BW[0])>CR(bg,BW[1])?0:1],.12)))}
+function hexrgb(v){var m=/^#([0-9a-f]{6})$/i.exec(v);return m?{r:parseInt(m[1].slice(0,2),16),g:parseInt(m[1].slice(2,4),16),b:parseInt(m[1].slice(4),16),a:1}:null}
 var skew=0;
-function on(s){var C=S.querySelector('.rl-card');
- if(!C){C=el('section','rl-card');C.setAttribute('aria-label','Radar Live');
+function on(s){var C=document.querySelector('.rl-card[data-rl]');
+ if(!C){C=el('section','rl-card');C.dataset.rl=1;C.setAttribute('aria-label','Radar Live');
   var top=el('div','rl-top'),head=el('div','rl-head'),img=el('img');img.src=BASE+'curator/mo.jpg';img.alt=S.dataset.name+', LA House Radar curator';
   img.width=52;img.height=52;img.loading='lazy';img.onerror=function(){img.remove();head.style.gridTemplateColumns='1fr'};
   var tx=el('div'),k=el('div','rl-kick'),dot=el('span','rl-dot');dot.setAttribute('aria-hidden','true');
@@ -291,28 +309,28 @@ function on(s){var C=S.querySelector('.rl-card');
   var ab=el('button','rl-btn rl-add','+');ab.type='submit';ab.setAttribute('aria-label','Add to the crate');
   f.appendChild(inp);f.appendChild(ab);f.onsubmit=crate;f.onfocusin=ts;row.appendChild(f);C.appendChild(row);
   var msg=el('div','rl-msg');msg.setAttribute('role','status');msg.textContent='Add to the crate: a track for next session.';C.appendChild(msg);
-  S.textContent='';S.appendChild(C)}
+  place(C)}
  C.querySelector('.rl-btn-live').href=s.jam;
  C.querySelector('.rl-vibe').textContent=s.vibe||'House, live from the radar';
  C.querySelector('.rl-hype b').textContent=s.hype;C.querySelector('.rl-hype').setAttribute('aria-label','Hype the room, '+s.hype+' so far');
  C.querySelector('.rl-left').textContent='\u00b7 '+left(s.ends-(Date.now()+skew));
- if(!tick)tick=setInterval(function(){if(st&&st.live){var r=st.ends-(Date.now()+skew);if(r<=0)poll();else S.querySelector('.rl-left').textContent='\u00b7 '+left(r)}},30000)}
+ if(!tick)tick=setInterval(function(){if(st&&st.live){var r=st.ends-(Date.now()+skew);if(r<=0)poll();else R.querySelector('.rl-left').textContent='\u00b7 '+left(r)}},30000)}
 function render(s){st=s;skew=s.now?s.now-Date.now():0;
  if(s.live)on(s);else{if(tick){clearInterval(tick);tick=null}if(!S.querySelector('.rl-off'))off()}
  document.dispatchEvent(new CustomEvent('radarlive',{detail:s}))}
 function poll(){if(document.hidden)return;fetch(API+'/api/state',{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){});
  clearTimeout(timer);timer=setTimeout(poll,st&&st.live?15000:30000)}
-function hype(){var b=S.querySelector('.rl-hype');if(busy)return;busy=1;var n=b.querySelector('b');n.textContent=(+n.textContent||0)+1;
- b.classList.add('sent');var m=S.querySelector('.rl-msg');m.className='rl-msg ok';m.textContent='+1 sent!';
+function hype(){var b=R.querySelector('.rl-hype');if(busy)return;busy=1;var n=b.querySelector('b');n.textContent=(+n.textContent||0)+1;
+ b.classList.add('sent');var m=R.querySelector('.rl-msg');m.className='rl-msg ok';m.textContent='+1 sent!';
  fetch(API+'/api/hype',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()})
  .then(function(j){if(j.hype!=null)n.textContent=j.hype}).catch(function(){})
  .then(function(){setTimeout(function(){busy=0;b.classList.remove('sent');m.className='rl-msg';m.textContent='Add to the crate: a track for next session.'},1500)})}
 var tsTok='',tsOn=0;
-function ts(){if(!TS||tsOn)return;tsOn=1;var box=el('div','rl-ts');S.querySelector('.rl-card').appendChild(box);
- window.rlTs=function(){window.turnstile.render(box,{sitekey:TS,size:'flexible',theme:L(rgb(getComputedStyle(S.querySelector('.rl-card')).backgroundColor)||BW[0])>.4?'light':'dark',
+function ts(){if(!TS||tsOn)return;tsOn=1;var box=el('div','rl-ts');R.querySelector('.rl-card').appendChild(box);
+ window.rlTs=function(){window.turnstile.render(box,{sitekey:TS,size:'flexible',theme:L(rgb(getComputedStyle(R.querySelector('.rl-card')).backgroundColor)||BW[0])>.4?'light':'dark',
   callback:function(t){tsTok=t}})};
  var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=rlTs';sc.async=1;document.head.appendChild(sc)}
-function crate(e){e.preventDefault();var f=e.target,inp=f.querySelector('input'),m=S.querySelector('.rl-msg'),v=inp.value.trim();
+function crate(e){e.preventDefault();var f=e.target,inp=f.querySelector('input'),m=R.querySelector('.rl-msg'),v=inp.value.trim();
  if(!/\S.*\s[-\u2013\u2014]+\s.*\S/.test(v)){m.className='rl-msg';m.textContent='Type it as Artist \u2014 Track title.';inp.focus();return}
  m.className='rl-msg';m.textContent='Adding\u2026';
  fetch(API+'/api/crate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:v,token:tsTok})})
@@ -322,8 +340,8 @@ function crate(e){e.preventDefault();var f=e.target,inp=f.querySelector('input')
  .catch(function(){m.textContent='That didn\u2019t go through. Check your connection.'})}
 adapt();
 /* Minimal flips day/night by the clock (a class on <html>): rebuild the colors when it does */
-try{new MutationObserver(function(){S.removeAttribute('style');adapt()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(_){}
-setTimeout(function(){S.removeAttribute('style');adapt()},800);
+try{new MutationObserver(function(){S.removeAttribute('style');adapt();sync()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(_){}
+setTimeout(function(){S.removeAttribute('style');adapt();sync()},800);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 poll()})();</script>
   <main>
