@@ -264,10 +264,12 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
 .rl-btn:focus-visible,.rl-in:focus-visible,.rl-off:focus-visible{outline:3px solid var(--rl-accent-blip);outline-offset:2px}
 .rl-btn-live{background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);width:100%;margin-top:12px}
 .rl-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rl-row .rl-hype{flex:none}.rl-row .rl-crate{flex:1 1 160px}
-@container (max-width:479px){.rl-row .rl-crate{flex-basis:100%}.rl-add .rl-wide{display:none}}
+@container (max-width:479px){.rl-add .rl-wide{display:none}}
+@container (max-width:699px){.rl-row .rl-crate{flex-basis:100%}}
 .rl-add .rl-wide{white-space:pre}
 .rl-hype{background:transparent;color:var(--rl-text-primary);border:1px solid var(--rl-border);font-variant-numeric:tabular-nums}
 .rl-hype b{color:var(--rl-accent-blip)}
+.rl-tx{flex:none;background:transparent;color:var(--rl-text-primary);border:1px solid var(--rl-border);font-weight:600}.rl-tx[hidden]{display:none}
 .rl-hype.sent{border-color:var(--rl-accent-blip);color:var(--rl-accent-blip)}
 .rl-crate{display:grid;grid-template-columns:1fr auto;gap:8px}
 .rl-in{min-width:0;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--rl-border);background:var(--rl-bg-inset);
@@ -362,6 +364,8 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
   var j=el('a','rl-btn rl-btn-live','JOIN SPOTIFY JAM');j.target='_blank';j.rel='noopener';top.appendChild(j);C.appendChild(top);
   var row=el('div','rl-row'),hb=el('button','rl-btn rl-hype');hb.type='button';hb.innerHTML='<span aria-hidden="true">&#9650;</span> HYPE <b>0</b>';
   hb.onclick=hype;row.appendChild(hb);
+  var tx=el('a','rl-btn rl-tx','\u266b Last Transmission');tx.target='_blank';tx.rel='noopener';tx.hidden=true;
+  tx.setAttribute('aria-label','Last Transmission: what played on the last session, on Spotify');row.appendChild(tx);
   var f=el('form','rl-crate'),inp=el('input','rl-in');inp.name='t';inp.maxLength=120;inp.autocomplete='off';inp.placeholder='Artist \u2014 Track title';
   inp.setAttribute('aria-label','Submit a track for the next session, as Artist \u2014 Track title');type(inp);
   var ab=el('button','rl-btn rl-add','Submit');ab.appendChild(el('span','rl-wide',' a track'));ab.type='submit';ab.setAttribute('aria-label','Submit a track');
@@ -373,6 +377,7 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
  if(s.photo===false){if(im)im.hidden=true;if(!ini){ini=el('div','rl-ini');ini.setAttribute('aria-hidden','true');hd.insertBefore(ini,hd.firstChild)}
   ini.textContent=(who.trim()[0]||'?').toUpperCase();ini.hidden=false}
  else{if(im){im.hidden=false;im.alt=who+', LA House Radar curator'}if(ini)ini.hidden=true}
+ var tl=C.querySelector('.rl-tx');if(tl){tl.hidden=!s.transmission;if(s.transmission)tl.href=s.transmission}
  C.querySelector('.rl-btn-live').href=s.jam;
  C.querySelector('.rl-vibe').textContent=s.vibe||'House, live from the radar';
  C.querySelector('.rl-hype b').textContent=s.hype;C.querySelector('.rl-hype').setAttribute('aria-label','Hype the room, '+s.hype+' so far');
