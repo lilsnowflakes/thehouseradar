@@ -302,7 +302,7 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
  animation:rlLed 1.8s ease-in-out infinite}
 @keyframes rlLed{0%,100%{opacity:.35}50%{opacity:1}}
 .rl-main{display:flex;gap:10px;margin-top:14px;align-items:stretch}
-.rl-jam{position:relative;isolation:isolate;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+.rl-jam[hidden]{display:none}.rl-jam{position:relative;isolation:isolate;flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
  min-height:48px;padding:0 8px 0 18px;border-radius:999px;background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);text-decoration:none;
  font:700 15px/1.1 system-ui,-apple-system,'Segoe UI',sans-serif,RadarSym;font-variant-numeric:tabular-nums}
 .rl-jam::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:inherit;background:var(--rl-btn-live-bg);filter:blur(10px);opacity:.25;
@@ -326,6 +326,21 @@ body[data-style=ledger] .rl-slot{--rl-bg-page:var(--lg-bg,#060913);--rl-bg-surfa
 .hlslide.rl-hl .rl-card.rl-glow{padding:14px;border-radius:14px;box-shadow:0 12px 28px color-mix(in srgb,var(--rl-accent-live) 22%,transparent)}
 .rl-slot[data-car-mode=true] .rl-jam,.rl-slot[data-car-mode=true] .rl-heart{min-height:56px;font-size:1.125rem}
 @container (max-width:470px){.rl-jam{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 18px;border-radius:26px;min-height:56px}.rl-jt{padding:0;background:none;font-size:13px;font-weight:600;opacity:.85}}
+/* Dec 17: YouTube Live window (vendor package, colours moved to each look's own variables) */
+.rl-yt-slot{width:100%;margin-top:12px}.rl-yt-slot:empty{display:none}
+.rl-yt-box{position:relative;width:100%;aspect-ratio:16/9;background:var(--rl-bg-inset);color:var(--rl-text-primary);border:1px solid var(--rl-border);border-radius:12px;overflow:hidden}
+.rl-yt-facade{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.rl-yt-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.rl-yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:56px;min-height:56px;border-radius:999px;
+ background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);font-size:22px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.rl-yt-tag{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:var(--rl-bg-surface);color:var(--rl-text-primary);font-size:12px;font-weight:700}
+.rl-yt-frame{width:100%;height:100%;border:0;display:block}
+.rl-yt-overlay{position:absolute;inset:0;background:var(--rl-bg-surface);color:var(--rl-text-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;font-size:14px}
+.rl-yt-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rl-yt-action{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rl-border);background:var(--rl-btn-live-bg);color:var(--rl-btn-live-fg);font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.rl-yt-action.ghost{background:transparent;color:var(--rl-text-primary)}
+.rl-yt-facade:focus-visible,.rl-yt-action:focus-visible{outline:3px solid var(--rl-accent-blip);outline-offset:2px}
+.rl-slot[data-car-mode=true] .rl-yt-action{min-height:56px}
 @media(prefers-reduced-motion:reduce){.rl-dot::after,.rl-btn-live,.rl-flip .rl-onair,.rl-led::after,.rl-jam::before,.rl-heart.sent i{animation:none!important}.rl-jt{transition:none}}
 @property --rl-a{syntax:'<angle>';inherits:false;initial-value:0deg}.rl-trail{position:relative}.rl-trail::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--rl-a),transparent 0 52%,rgba(11,16,32,.9) 62%,#cbd5e1 76%,#fff 86%,#2dd4bf 95%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:rlTrail 7s linear infinite}@keyframes rlTrail{to{--rl-a:360deg}}@media(prefers-reduced-motion:reduce){.rl-trail::after{animation:none;background:conic-gradient(from 200deg,#2dd4bf,#cbd5e1,#fff,rgba(11,16,32,.9),#2dd4bf)}}</style><div id="radar-live-slot" class="rl-slot" data-api="https://lahr-live.lahouseradar.workers.dev" data-base="../" data-name="Mo" data-ts="" data-quiet="1" aria-live="polite"><a class="rl-off" href="#archive"><span class="rl-dot" aria-hidden="true"></span><b>Off air</b><span>Radar Radio Live</span><u>Past sessions</u></a></div><script>(function(){
 var S=document.getElementById('radar-live-slot');if(!S||S.dataset.on)return;S.dataset.on=1;
@@ -371,7 +386,7 @@ function hlHost(){return document.querySelector('#hlwrap .hlcard:not([hidden])')
 function place(C){var hc=hlHost();
  if(hc&&window.hlRefresh){var sl=document.getElementById('rl-slide');
   if(!sl){sl=el('div','hlslide rl-slot rl-hl');sl.id='rl-slide';hc.insertBefore(sl,hc.firstChild);sl.appendChild(C);S.textContent='';R=sl;sync();window.hlRefresh(hc,0);flipped(C);
-  try{new MutationObserver(function(){if(!sl.hidden)flipped(C)}).observe(sl,{attributes:true,attributeFilter:['hidden']})}catch(_){}}
+  try{new MutationObserver(function(){if(!sl.hidden)flipped(C);else YT.pause()}).observe(sl,{attributes:true,attributeFilter:['hidden']})}catch(_){}}
   else{R=sl}
   return}
  S.textContent='';S.appendChild(C);R=S;flipped(C)}
@@ -394,6 +409,57 @@ function readout(){var x=R.querySelector('.rl-jt');if(!x||!st||!st.live)return;v
  var t=(!CAR&&flip&&st.started)?'Live since '+since(st.started):left(r);if(x.textContent===t)return;
  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(calm){x.textContent=t;return}x.classList.add('fade');setTimeout(function(){x.textContent=t;x.classList.remove('fade')},350)}
+/* Dec 17: YouTube Live player (from the vendor package, reviewed and fixed: commands only to YouTube's origin, the
+   "Reconnecting" note clears once it plays, "playing" only on YouTube's own playing signal, back online re-mounts).
+   Nothing from YouTube loads before a tap except the thumbnail. Car mode stays a picture and opens YouTube on tap. */
+var YT=(function(){var RE=/^[A-Za-z0-9_-]{11}$/,ORG='https://www.youtube-nocookie.com',slot=null,
+ st={live:false,id:null,title:'Radar Radio Live stream',mounted:false,playing:false,reloaded:false,hide:false,msg:null,fb:false,bt:null,rt:null};
+ function play(v){if(st.playing===v)return;st.playing=v;window.rlSwipePausedByVideo=v}
+ function timers(){clearTimeout(st.bt);clearTimeout(st.rt);st.bt=st.rt=null}
+ function down(){timers();st.mounted=false;st.reloaded=false;play(false)}
+ function frame(){return slot&&slot.querySelector('iframe.rl-yt-frame')}
+ function cmd(f){var i=frame();if(i&&i.contentWindow)try{i.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),ORG)}catch(_){}}
+ function fail(){down();st.msg='Stream paused. Tap to retry';st.fb=true;draw()}
+ function watch(){if(st.bt)return;st.bt=setTimeout(function(){st.bt=null;if(!st.mounted||!st.live)return;
+  if(!st.reloaded){st.reloaded=true;st.msg='Reconnecting\u2026';mount(true);st.rt=setTimeout(function(){st.rt=null;if(st.mounted&&!st.playing)fail()},18000)}else fail()},12000)}
+ function note(t){var b=slot&&slot.querySelector('.rl-yt-box');if(!b)return;var o=b.querySelector('.rl-yt-overlay');
+  if(!t){if(o)o.remove();return}if(!o){o=el('div','rl-yt-overlay');o.setAttribute('role','status');b.appendChild(o)}o.textContent=t}
+ window.addEventListener('message',function(ev){if(!st.mounted||ev.origin!==ORG)return;var d=ev.data;
+  if(typeof d==='string')try{d=JSON.parse(d)}catch(_){return}if(!d||typeof d!=='object')return;
+  if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number'){var p=d.info.playerState;
+   if(p===1){timers();st.msg=null;st.fb=false;note(null);play(true)}
+   else if(p===2){timers();play(false)}
+   else if(p===3){play(false);watch()}
+   else if(p===0){down();st.msg='The stream has ended';st.fb=false;draw()}}
+  else if(d.event==='onError'){var c=+d.info;down();
+   if(c===101||c===150){st.msg='This stream can\u2019t play here.';st.fb=true}else{st.hide=true}draw()}});
+ function mount(re){if(!st.id||!slot)return;
+  if(CAR){window.open('https://www.youtube.com/watch?v='+encodeURIComponent(st.id),'_blank','noopener,noreferrer');return}
+  st.mounted=true;slot.textContent='';var b=el('div','rl-yt-box'),f=el('iframe','rl-yt-frame');f.title=st.title;
+  f.src=ORG+'/embed/'+encodeURIComponent(st.id)+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');
+  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rl-yt',channel:'widget'}),ORG)}catch(_){}});
+  b.appendChild(f);slot.appendChild(b);if(st.msg)note(st.msg);if(re)watch()}
+ function draw(){if(!slot)return;if(!st.live||!st.id||st.hide){down();slot.textContent='';return}if(st.mounted)return;
+  slot.textContent='';var b=el('div','rl-yt-box');
+  if(st.msg==='The stream has ended'){var o=el('div','rl-yt-overlay','The stream has ended');o.setAttribute('role','status');b.appendChild(o);slot.appendChild(b);return}
+  if(st.fb){var o2=el('div','rl-yt-overlay');var m=el('div',null,st.msg||'');m.setAttribute('role','status');o2.appendChild(m);
+   var a=el('div','rl-yt-actions'),r=el('button','rl-yt-action','Tap to retry');r.type='button';
+   r.onclick=function(){st.fb=false;st.msg=null;st.reloaded=false;mount(false)};
+   var w=el('a','rl-yt-action ghost','Watch on YouTube');w.href='https://www.youtube.com/watch?v='+encodeURIComponent(st.id);w.target='_blank';w.rel='noopener noreferrer';
+   a.appendChild(r);a.appendChild(w);o2.appendChild(a);b.appendChild(o2);slot.appendChild(b);return}
+  var btn=el('button','rl-yt-facade');btn.type='button';btn.setAttribute('aria-label','Play the Radar Radio Live stream: '+st.title);
+  var im=el('img','rl-yt-thumb');im.alt='';im.loading='lazy';im.src='https://i.ytimg.com/vi/'+encodeURIComponent(st.id)+'/hqdefault.jpg';
+  var pl=el('span','rl-yt-play','\u25b6');pl.setAttribute('aria-hidden','true');btn.appendChild(im);btn.appendChild(pl);
+  btn.appendChild(el('span','rl-yt-tag',st.msg||'\u25cf Live on YouTube'));btn.onclick=function(){mount(false)};b.appendChild(btn);slot.appendChild(b)}
+ function apply(s){var live=!!(s&&s.live),id=live&&s.youtube&&RE.test(s.youtube)?s.youtube:null;
+  if(!live||!id){st.live=live;st.id=null;st.hide=false;st.fb=false;st.msg=null;down();draw();return}
+  if(st.id&&st.id!==id){down();st.hide=false;st.fb=false;st.msg=null}
+  st.live=true;st.id=id;st.title='Radar Radio Live stream \u2014 '+String(s.curator||'Mo');
+  if(navigator.onLine===false)st.msg='Offline';else if(st.msg==='Offline')st.msg=null;draw()}
+ window.addEventListener('offline',function(){if(st.live){st.msg='Offline';if(st.mounted)note('Offline');else draw()}});
+ window.addEventListener('online',function(){if(st.msg==='Offline'){st.msg=null;if(st.mounted&&!st.playing)mount(true);else draw()}});
+ return{use:function(e){slot=e},apply:apply,pause:function(){cmd('pauseVideo');play(false)}}})();
 function on(s){var C=document.querySelector('.rl-card[data-rl]');
  if(!C){C=el('section','rl-card rl-glow rl-trail');C.dataset.rl=1;C.setAttribute('aria-label','Radar Radio Live, on air');
   var head=el('div','rl-head'),img=el('img');img.src=BASE+'curator/mo.jpg';img.alt=S.dataset.name+', LA House Radar curator';
@@ -402,6 +468,7 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
   k.appendChild(el('b','rl-onair','ON AIR'));k.appendChild(led);k.appendChild(document.createTextNode("\ud83e\uddea RADAR RADIO LIVE (TESTLABS)"));
   tx.appendChild(k);var nm=el('div','rl-name');nm.appendChild(el('b','rl-who'));nm.appendChild(el('span','rl-cur',' is currently curating'));tx.appendChild(nm);tx.appendChild(el('div','rl-vibe'));
   head.appendChild(img);head.appendChild(tx);C.appendChild(head);
+  var ys=el('div','rl-yt-slot');C.appendChild(ys);YT.use(ys);
   var row=el('div','rl-main'),j=el('a','rl-jam');j.target='_blank';j.rel='noopener';
   j.appendChild(el('span','rl-jl','\u266b Join Spotify Jam'));var jt=el('span','rl-jt');jt.setAttribute('aria-hidden','true');j.appendChild(jt);row.appendChild(j);
   var hb=el('button','rl-heart');hb.type='button';hb.innerHTML='<i aria-hidden="true">&#9829;</i> +1 <b>0</b>';hb.onclick=hype;row.appendChild(hb);C.appendChild(row);
@@ -409,6 +476,7 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
   tl.setAttribute('aria-label','Last Transmission: what played on the last session, on Spotify');sub.appendChild(tl);C.appendChild(sub);
   var msg=el('div','rl-msg rl-sr');msg.setAttribute('role','status');C.appendChild(msg);
   place(C)}
+ YT.apply(s);var jm0=C.querySelector('.rl-jam');if(jm0)jm0.hidden=!s.jam;
  var who=s.curator||S.dataset.name;C.querySelector('.rl-who').textContent=who;
  var im=C.querySelector('.rl-head img'),ini=C.querySelector('.rl-ini'),hd=C.querySelector('.rl-head');
  if(s.photo===false){if(im)im.hidden=true;if(!ini){ini=el('div','rl-ini');ini.setAttribute('aria-hidden','true');hd.insertBefore(ini,hd.firstChild)}
@@ -424,7 +492,7 @@ function on(s){var C=document.querySelector('.rl-card[data-rl]');
  if(!cyc)cyc=setInterval(function(){if(document.hidden)return;flip=1-flip;readout()},4500);
  if(!tick)tick=setInterval(function(){if(st&&st.live){if(st.ends-(Date.now()+skew)<=0)poll();else readout()}},30000)}
 function render(s){st=s;skew=s.now?s.now-Date.now():0;document.body.classList.toggle('rl-live-now',!!s.live);
- if(s.live)on(s);else{if(tick){clearInterval(tick);tick=null}if(cyc){clearInterval(cyc);cyc=null}if(!S.querySelector('.rl-off'))off()}
+ if(s.live)on(s);else{YT.apply(s);if(tick){clearInterval(tick);tick=null}if(cyc){clearInterval(cyc);cyc=null}if(!S.querySelector('.rl-off'))off()}
  document.dispatchEvent(new CustomEvent('radarlive',{detail:s}))}
 function poll(){if(document.hidden)return;fetch(API+'/api/state',{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){});
  clearTimeout(timer);timer=setTimeout(poll,st&&st.live?15000:30000)}
@@ -502,6 +570,13 @@ Promise.all([get('/api/last'),get('/api/past')]).then(function(x){var L=x[0]||{}
 document.addEventListener('radarlive',function(e){var s=e.detail,ld=document.getElementById('rl-ld');if(!ld)return;
  try{var g=JSON.parse(ld.textContent),b=g['@graph'].filter(function(n){return n['@type']==='BroadcastEvent'})[0];
   b.isLiveBroadcast=!!s.live;if(s.live){b.startDate=new Date(s.started).toISOString();b.endDate=new Date(s.ends).toISOString()}else{delete b.startDate;delete b.endDate}
+  /* Dec 17: a YouTube Live stream adds a VideoObject published by this broadcast; it goes when the stream does */
+  g['@graph']=g['@graph'].filter(function(n){return n['@type']!=='VideoObject'});
+  if(s.live&&/^[A-Za-z0-9_-]{11}$/.test(s.youtube||'')){var u=location.origin+location.pathname;
+   g['@graph'].push({'@type':'VideoObject','@id':u+'#video','name':'Radar Radio Live · '+(s.curator||'Mo')+' live','description':s.vibe||'House music, live from LA House Radar.',
+    'thumbnailUrl':'https://i.ytimg.com/vi/'+s.youtube+'/hqdefault.jpg','uploadDate':new Date(s.started).toISOString(),
+    'embedUrl':'https://www.youtube-nocookie.com/embed/'+s.youtube,
+    'publication':{'@type':'BroadcastEvent','isLiveBroadcast':true,'startDate':new Date(s.started).toISOString(),'endDate':new Date(s.ends).toISOString()}})}
   ld.textContent=JSON.stringify(g)}catch(_){}});
 })();</script>
 </body></html>
