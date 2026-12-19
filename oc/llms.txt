@@ -9,7 +9,7 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Every show, by date](https://thehouseradar.com/oc/list.html): the full list of upcoming house shows the radar tracks
 - [Map](https://thehouseradar.com/oc/map.html): shows by area and distance across LA
 - [Room notes](https://thehouseradar.com/oc/rooms.html): LA's house music rooms (Sound, The Spotlight, ORIGIN, Reframe, Exchange...) and what each is like
-- [Every room](https://thehouseradar.com/oc/venues.html): every LA County room on 19hz's venue list, busiest first, each with its own page and nights coming up
+- [Every room](https://thehouseradar.com/oc/venues.html): every LA County room on the radar's venue list, busiest first, each with its own page and nights coming up
 - [Promoters & crews](https://thehouseradar.com/oc/promoters.html): every LA promoter and crew, busiest first, each with its own page and nights coming up
 - [DJ Almanac](https://thehouseradar.com/oc/djs.html): the DJs who play LA's house nights, their next dates and their own links
 - [Festivals](https://thehouseradar.com/oc/festivals.html): house and electronic festivals for people in Southern California
