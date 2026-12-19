@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible,.crop:focus-visible,.win:focus-visible{
 <body>
 <main>
 <h1>Recap clip maker</h1>
-<p class="sub">Vertical videos up to 20 seconds become a 6-second loop. Vertical photos become a still. It all happens on your phone; nothing is uploaded.</p>
+<p class="sub">Vertical videos up to 20 seconds become a 6-second loop. Vertical photos become a still. It all happens on your phone. Nothing leaves it unless you tap <b>Send to Recap</b>, and Mo reviews everything first.</p>
 <ol class="steps"><li id="s1" class="on">Pick</li><li id="s2">Frame it</li><li id="s3">Choose 6s</li><li id="s4">Make</li></ol>
 
 <label class="pick" id="pickbox"><input id="file" type="file" accept="video/*,image/*"><b>Choose a vertical video or photo</b><span>Videos: 20 seconds or less</span></label>
@@ -101,7 +101,10 @@ button:focus-visible,input:focus-visible,.crop:focus-visible,.win:focus-visible{
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
   <div class="res" id="res"></div>
-  <p class="terms" id="terms" hidden>By sending, you agree to the <a href="https://lahouseradar.com/terms.html" target="_blank" rel="noopener">rules, terms and privacy policy</a>.</p>
+  <div class="row" id="sendrow" hidden><button id="send" type="button">Send to Recap</button></div>
+  <p class="terms" id="terms" hidden>Only if you tap Send: it goes to Mo's private review crate, and nothing shows until he approves it.
+  By sending, you agree to the <a href="https://lahouseradar.com/terms.html" target="_blank" rel="noopener">rules and upload terms</a>
+  and the <a href="https://lahouseradar.com/privacy.html" target="_blank" rel="noopener">privacy notice</a>. You can take it back any time.</p>
   <div class="row" id="againrow" hidden><button id="again" class="alt" type="button">Make another</button></div>
 </div>
 
@@ -115,7 +118,7 @@ var file=$('file'),ed=$('ed'),cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage')
 var strip=$('strip'),th=$('th'),win=$('win'),head=$('head'),msg=$('msg'),res=$('res'),bar=$('bar');
 var CLIP=6,MAXLEN=20,OW=432,OH=768,PW=900,PH=1600;
 var API=(new URLSearchParams(location.search).get('api'))||window.HR_UPLOAD||'';
-if(API){var _sub=document.querySelector('.sub');if(_sub)_sub.textContent='Vertical videos up to 20 seconds become a 6-second loop. Vertical photos become a still. You edit on your phone; Make it sends it to Mo for review before anything goes up.'}
+if(API){var _sub=document.querySelector('.sub');if(_sub)_sub.textContent='Vertical videos up to 20 seconds become a 6-second loop. Vertical photos become a still. You edit on your phone. Nothing is sent unless you tap Send to Recap, and Mo reviews it before anything goes up.'}
 var COVER=null,LAST=null,kind='',vid=null,img=null,src=null,start=0,cxN=.5,cyN=.5,busy=false,raf=0,urls=[];
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(function(d){dl=d}).catch(function(){})}catch(e){}
@@ -154,7 +157,10 @@ function paint(){ // full frame on screen + the crop box over it
 }
 function drawOut(c,w,h){var r=cropRect();c.drawImage(source(),r[0],r[1],r[2],r[3],0,0,w,h)}
 function stopLoop(){cancelAnimationFrame(raf);raf=0}
-function clearRes(){res.textContent='';urls.forEach(URL.revokeObjectURL);urls=[];$('againrow').hidden=true;bar.style.width='0'}
+function clearRes(){res.textContent='';urls.forEach(URL.revokeObjectURL);urls=[];$('againrow').hidden=true;bar.style.width='0';READY=null;$('sendrow').hidden=true;$('terms').hidden=true;$('send').disabled=false}
+/* Dec 19 audit: Make it never uploads. A finished clip waits here until the sender taps Send to Recap, with the terms in view. */
+var READY=null;
+function offerSend(f,c){if(!API)return;READY={file:f,cover:c||null};$('sendrow').hidden=false;$('terms').hidden=false}
 
 // ---- pick a file
 file.addEventListener('change',function(){
@@ -300,15 +306,15 @@ function offer(blob,name){
   });
   res.appendChild(b);
 }
-function send(file,cover){ // "Make it" puts it in Mo's review crate
-  if(!API)return;$('terms').hidden=false;spin(true);say('Sending to Mo\'s review crate…');bar.style.width='0';
+function send(file,cover){ // only from the Send to Recap button
+  if(!API)return;$('send').disabled=true;spin(true);say('Sending to Mo\'s review crate…');bar.style.width='0';
   var fd=new FormData();fd.append('file',file,file.name||'clip');if(cover)fd.append('cover',cover,'cover.webp');fd.append('credit',$('credit').value||'');
   var x=new XMLHttpRequest();x.open('POST',API.replace(/\/$/,'')+'/api/upload');
   x.upload.onprogress=function(e){if(e.lengthComputable)bar.style.width=Math.round(e.loaded/e.total*100)+'%'};
   x.onload=function(){spin(false);var ok=x.status>=200&&x.status<300,j={};try{j=JSON.parse(x.responseText)}catch(e){}
-    if(ok){bar.style.width='100%';sparkle($('make'),26);buzz([15,60,25]);say('It\'s in Mo\'s review queue ✨ You\'ll see it on the wall once it\'s approved.')}
-    else say((j.error||'That didn\'t send.')+' You can still save it to your phone.')};
-  x.onerror=function(){spin(false);say('That didn\'t send. Check your connection and tap Make it again, or save it to your phone.')};
+    if(ok){bar.style.width='100%';sparkle($('send'),26);buzz([15,60,25]);READY=null;$('sendrow').hidden=true;say('It\'s in Mo\'s review queue ✨ You\'ll see it on the wall once it\'s approved.')}
+    else{$('send').disabled=false;say((j.error||'That didn\'t send.')+' You can still save it to your phone.')}};
+  x.onerror=function(){spin(false);$('send').disabled=false;say('That didn\'t send. Check your connection and tap Send to Recap again, or save it to your phone.')};
   x.send(fd);
 }
 function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};return 'moment-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())}
@@ -321,7 +327,7 @@ $('make').addEventListener('click',function(){
     spin(true);out.width=PW;out.height=PH;drawOut(out.getContext('2d'),PW,PH);bar.style.width='60%';
     blobOf(out,'image/webp',.78).then(function(b){bar.style.width='100%';spin(false);
       if(!b||b.type!=='image/webp')return blobOf(out,'image/jpeg',.85).then(function(j){offer(j,stamp()+'.jpg');celebrate('Ready! (Your browser made a JPEG.)')});
-      offer(b,stamp()+'.webp');celebrate('Ready! Looks great.');send(new File([b],'photo.webp',{type:'image/webp'}));});
+      offer(b,stamp()+'.webp');celebrate('Ready! Looks great.');offerSend(new File([b],'photo.webp',{type:'image/webp'}));});
     return;
   }
   if(!window.MediaRecorder||!out.captureStream){say('This browser can\'t record clips. Try Chrome or Safari.');return}
@@ -336,15 +342,16 @@ $('make').addEventListener('click',function(){
     var b=new Blob(chunks,{type:type.split(';')[0]});offer(b,name+'.'+ext);
     vid.currentTime=start+.05;vid.addEventListener('seeked',function c(){vid.removeEventListener('seeked',c);paint();
       var cov=document.createElement('canvas');cov.width=OW;cov.height=OH;drawOut(cov.getContext('2d'),OW,OH);
-      blobOf(cov,'image/webp',.7).then(function(p){if(p&&p.type==='image/webp')COVER=p;send(new File([b],name+'.'+ext,{type:b.type}),COVER);});});
+      blobOf(cov,'image/webp',.7).then(function(p){if(p&&p.type==='image/webp')COVER=p;offerSend(new File([b],name+'.'+ext,{type:b.type}),COVER);});});
     busy=false;lock(false);spin(false);bar.style.width='100%';celebrate('Your clip is ready ✨');held=false;setTimeout(loopPreview,600);
   };
   rec.start(500);
   playClip(function(p){drawOut(oc,OW,OH);bar.style.width=Math.round(p*100)+'%';
     if(said<3&&p>=cheer[said]){say(lines[said]);said++;buzz(6)}}).then(function(){setTimeout(function(){rec.stop()},120)});
 });
+$('send').addEventListener('click',function(){if(READY&&!$('send').disabled)send(READY.file,READY.cover)});
 $('again').addEventListener('click',function(){clearRes();file.value='';ed.hidden=true;kind='';step(1);say('');$('pickbox').focus&&file.click()});
 })();
 </script>
-</body>
+<style>.hr-legal{max-width:720px;margin:28px auto 18px;padding:0 16px;text-align:center;font:13px/1.8 system-ui,-apple-system,sans-serif;opacity:.75}.hr-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 6px;display:inline-block;min-height:24px}</style><nav class="hr-legal" aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../takedown.html">Contact &amp; takedown</a></nav></body>
 </html>

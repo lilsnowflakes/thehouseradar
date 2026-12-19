@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://api.deezer.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; media-src https://*.apple.com https://*.mzstatic.com https://*.dzcdn.net https: data:; connect-src 'self' https://api.open-meteo.com https://*.goatcounter.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.apple.com https://*.mzstatic.com https://forminit.com https://docs.google.com https://api.tomtom.com https://lahr-moments.lahouseradar.workers.dev https://lahr-live.lahouseradar.workers.dev; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com https://w.soundcloud.com https://open.spotify.com; object-src 'none'; base-uri 'self'; form-action https://forminit.com https://formsubmit.co"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://lahouseradar.com/terms.html">
 <title>Rules, upload terms &amp; privacy · LA House Radar</title>
 <meta name="description" content="What goes on the LA House Radar Recap wall, the terms for sending a clip, and what we do with your data.">
 <style>
@@ -164,7 +166,8 @@ button{margin-top:12px;padding:12px 18px;border-radius:10px;border:0;background:
 <main>
 <header><a href="index.html">← Back to the radar</a></header>
 <h1>Rules, upload terms &amp; privacy</h1>
-<p class="sub">LA House Radar is free and non-profit. Nothing goes on the Recap wall until Mo reviews it. Updated November 26, 2026.</p>
+<p class="sub">LA House Radar is free and non-profit. Nothing goes on the Recap wall until Mo reviews it. Updated December 19, 2026.</p>
+<p>Also see the full <a href="privacy.html">privacy notice</a> and <a href="takedown.html">Contact &amp; takedown</a> (corrections, removals and copyright notices for artists, venues and rights holders).</p>
 
 <h2 id="rules">Community rules</h2>
 <p>The Recap wall is for the feeling of a good night: the floor, the booth, the lights, the crowd. Mo reviews every clip and photo by hand, and turns down:</p>
@@ -200,13 +203,13 @@ button{margin-top:12px;padding:12px 18px;border-radius:10px;border:0;background:
 <table>
 <thead><tr><th>What</th><th>When</th><th>Why</th><th>How long</th></tr></thead>
 <tbody>
-<tr><td>Your clip or photo, and its cover still</td><td>Only when you tap Make it</td><td>To review it and, if approved, show it on the wall</td><td>Not reviewed: deleted after 14 days. Declined: deleted right away. Approved: until you ask for removal</td></tr>
+<tr><td>Your clip or photo, and its cover still</td><td>Only when you tap Send to Recap</td><td>To review it and, if approved, show it on the wall</td><td>Not reviewed: deleted after 14 days. Declined: deleted right away. Approved: until you ask for removal</td></tr>
 <tr><td>Name or Instagram handle</td><td>Only if you type one</td><td>To credit you</td><td>Same as your clip</td></tr>
 <tr><td>Your email</td><td>Only if you join a waitlist or use the form below</td><td>To tell you when a city opens, or to answer you</td><td>Until you ask to be removed</td></tr>
-<tr><td>Visit counts</td><td>When you open the site</td><td>To see which pages people use</td><td>Counted without cookies, no personal profile</td></tr><tr><td>Google Analytics</td><td>When you open the site</td><td>To see which pages and features people use, and where visits come from</td><td>Without cookies unless you tap Allow on the stats bar; then Google Analytics may keep its own cookies for up to 14 months to count return visits. Ad features and ad personalization are always off. Tap No thanks and it stays cookieless</td></tr>
+<tr><td>Visit counts (GoatCounter)</td><td>When you open the site</td><td>To see which pages people use</td><td>Counted without cookies, no personal profile</td></tr><tr><td>Google Analytics</td><td>When you open the site</td><td>To see which pages and features people use, and where visits come from</td><td>Without cookies unless you tap Allow on the stats bar; then Google Analytics may keep its own cookies for up to 14 months to count return visits. Ad features and ad personalization are always off. Tap No thanks and it stays cookieless</td></tr>
 </tbody>
 </table>
-<p><b>What we don't collect.</b> The clip maker runs on your phone, so nothing leaves it until you tap Make it. Location data inside your original video or photo is not kept: the clip maker makes a fresh file that carries none. We don't use advertising cookies or trackers. Google Analytics runs without cookies unless you tap Allow on the stats bar. To change your answer, clear this site's data in your browser and the bar asks again. Your theme and settings are saved in your own browser, where we can't see them.</p>
+<p><b>What we don't collect.</b> The clip maker runs on your phone, so nothing leaves it until you tap Send to Recap. Location data inside your original video or photo is not kept: the clip maker makes a fresh file that carries none, and our upload service strips any that's left. We don't use advertising cookies or trackers. Google Analytics runs without cookies unless you tap Allow on the stats bar. To change your answer, clear this site's data in your browser and the bar asks again. Your theme and settings are saved in your own browser, where we can't see them.</p>
 <p><b>Who helps run the site.</b> Cloudflare stores sent clips and blocks spam; it sees your internet address for that purpose. GitHub hosts the website. Forminit handles emails and the form below. GoatCounter counts visits. Google Analytics measures how the site is used. Google Drive holds Mo's own photos. Each has its own privacy policy.</p>
 <p><b>Your choices.</b> Ask to see, change or delete anything about you with the form below. We reply within 7 days.</p>
 <p><b>Kids.</b> The site lists 21+ nights. It isn't meant for anyone under 18, and we delete anything we learn came from a minor.</p>
@@ -234,5 +237,5 @@ button{margin-top:12px;padding:12px 18px;border-radius:10px;border:0;background:
   fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();o.textContent='Got it. We\'ll take care of it within 48 hours.'})
   .catch(function(){o.textContent='That didn\'t send. Try again in a minute.'})});})();
 </script>
-</body>
+<style>.hr-legal{max-width:720px;margin:28px auto 18px;padding:0 16px;text-align:center;font:13px/1.8 system-ui,-apple-system,sans-serif;opacity:.75}.hr-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 6px;display:inline-block;min-height:24px}</style><nav class="hr-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="takedown.html">Contact &amp; takedown</a></nav></body>
 </html>
