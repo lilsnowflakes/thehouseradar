@@ -144,4 +144,4 @@ $('sens').addEventListener('click',function(){var b=$('sens');b.disabled=true;b.
  },function(e){set('t-alt',e&&e.code===1?'location blocked':'no location fix','bad');},{enableHighAccuracy:true,maximumAge:0,timeout:30000});});
 addEventListener('pagehide',function(){if(gw!=null)navigator.geolocation.clearWatch(gw);if(stream)stream.getTracks().forEach(function(t){t.stop();});});
 })();
-</script></body></html>
+</script><script data-hr-viewport>(function(){if(!/[?&]viewport(=|&|$)/.test(location.search))return;var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#000;color:#7cf5ff;border:1px solid #7cf5ff;border-radius:8px;padding:8px 12px;font:700 16px/1.3 monospace';function p(){d.textContent=window.innerWidth+' x '+window.innerHeight+'  @'+(window.devicePixelRatio||1)+'x'}p();addEventListener('resize',p);document.body.appendChild(d)})();</script></body></html>
