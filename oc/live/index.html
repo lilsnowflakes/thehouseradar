@@ -475,13 +475,14 @@ var YT=(function(){var RE=/^[A-Za-z0-9_-]{11}$/,ORG='https://www.youtube-nocooki
    else if(p===3){play(false);watch()}
    else if(p===0){down();st.msg='The stream has ended';st.fb=false;draw()}}
   else if(d.event==='onError'){var c=+d.info;down();
-   if(c===101||c===150){st.msg='This stream can\u2019t play here.';st.fb=true}else{st.hide=true}draw()}});
+   if(c===5||c===101||c===150){st.msg='This stream can\u2019t play here.';st.fb=true}else{st.hide=true}draw()}});
  function mount(re){if(!st.id||!slot)return;
   if(CAR){window.open('https://www.youtube.com/watch?v='+encodeURIComponent(st.id),'_blank','noopener,noreferrer');return}
   st.mounted=true;slot.textContent='';var b=el('div','rl-yt-box'),f=el('iframe','rl-yt-frame');f.title=st.title;
   f.src=ORG+'/embed/'+encodeURIComponent(st.id)+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');
-  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rl-yt',channel:'widget'}),ORG)}catch(_){}});
+  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rl-yt',channel:'widget'}),ORG);
+   f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onError']}),ORG)}catch(_){}});
   b.appendChild(f);slot.appendChild(b);if(st.msg)note(st.msg);if(re)watch()}
  function draw(){if(!slot)return;if(!st.live||!st.id||st.hide){down();slot.textContent='';return}if(st.mounted)return;
   slot.textContent='';var b=el('div','rl-yt-box');

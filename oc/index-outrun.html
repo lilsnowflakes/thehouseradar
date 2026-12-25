@@ -13,7 +13,7 @@
 }catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The House Radar · house music in Long Beach and OC tonight</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="The House Radar"><meta property="og:title" content="The House Radar"><meta property="og:description" content="House music in Long Beach and OC: 27 upcoming shows, set times and tickets."><meta property="og:url" content="https://thehouseradar.com/oc/index-outrun.html"><meta property="og:image" content="https://thehouseradar.com/oc/og-outrun.jpg?v=2026122417"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The House Radar: house music in South Bay / OC tonight"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thehouseradar.com/oc/og-outrun.jpg?v=2026122417"><meta name="twitter:site" content="@thehouseradar"><meta name="description" content="House music in Long Beach and OC: 27 upcoming shows, set times and tickets.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The House Radar"><meta property="og:title" content="The House Radar"><meta property="og:description" content="House music in Long Beach and OC: 27 upcoming shows, set times and tickets."><meta property="og:url" content="https://thehouseradar.com/oc/index-outrun.html"><meta property="og:image" content="https://thehouseradar.com/oc/og-outrun.jpg?v=2026122419"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The House Radar: house music in South Bay / OC tonight"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thehouseradar.com/oc/og-outrun.jpg?v=2026122419"><meta name="twitter:site" content="@thehouseradar"><meta name="description" content="House music in Long Beach and OC: 27 upcoming shows, set times and tickets.">
 <style>
 [hidden]{display:none!important}
 .hero .rz-tall{display:none!important}@media (max-width:640px) and (orientation:portrait){.hero .rz-wide{display:none!important}.hero .rz-tall{display:block!important;max-width:440px;margin:0 auto}}
@@ -362,7 +362,7 @@ a.cityglow{border-radius:999px;animation:cityBreath 2.8s ease-in-out infinite;co
  b.addEventListener('click',function(){set(p.hidden)});
  document.addEventListener('click',function(e){if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});})();</script>
-  <div class="tbar"><div id="upd" data-built="2026-12-24T17:54:38.779162-08:00">Thu Dec 24 · ✓ updated 5:54PM<a id="wx" hidden href="https://forecast.weather.gov/MapClick.php?lat=34.05&lon=-118.25" target="_blank" rel="noopener" title="Downtown LA forecast" style="color:inherit;text-decoration:none;"></a></div></div>
+  <div class="tbar"><div id="upd" data-built="2026-12-24T19:34:53.752680-08:00">Thu Dec 24 · ✓ updated 7:34PM<a id="wx" hidden href="https://forecast.weather.gov/MapClick.php?lat=34.05&lon=-118.25" target="_blank" rel="noopener" title="Downtown LA forecast" style="color:inherit;text-decoration:none;"></a></div></div>
   <style>
 .radar-hub{display:none}
 @media (min-width:1024px) and (orientation:landscape){
@@ -656,13 +656,14 @@ var YT=(function(){var RE=/^[A-Za-z0-9_-]{11}$/,ORG='https://www.youtube-nocooki
    else if(p===3){play(false);watch()}
    else if(p===0){down();st.msg='The stream has ended';st.fb=false;draw()}}
   else if(d.event==='onError'){var c=+d.info;down();
-   if(c===101||c===150){st.msg='This stream can\u2019t play here.';st.fb=true}else{st.hide=true}draw()}});
+   if(c===5||c===101||c===150){st.msg='This stream can\u2019t play here.';st.fb=true}else{st.hide=true}draw()}});
  function mount(re){if(!st.id||!slot)return;
   if(CAR){window.open('https://www.youtube.com/watch?v='+encodeURIComponent(st.id),'_blank','noopener,noreferrer');return}
   st.mounted=true;slot.textContent='';var b=el('div','rl-yt-box'),f=el('iframe','rl-yt-frame');f.title=st.title;
   f.src=ORG+'/embed/'+encodeURIComponent(st.id)+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');
-  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rl-yt',channel:'widget'}),ORG)}catch(_){}});
+  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rl-yt',channel:'widget'}),ORG);
+   f.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onError']}),ORG)}catch(_){}});
   b.appendChild(f);slot.appendChild(b);if(st.msg)note(st.msg);if(re)watch()}
  function draw(){if(!slot)return;if(!st.live||!st.id||st.hide){down();slot.textContent='';return}if(st.mounted)return;
   slot.textContent='';var b=el('div','rl-yt-box');
@@ -906,7 +907,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div id="a2hs-wrap" hidden style="text-align:center;margin:26px 0 0;font-family:monospace,RadarSym;"><button type="button" id="a2hs" style="font:inherit;font-size:14px;font-weight:bold;color:#0d0221;background:#ff71ce;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;">📲 Add to Home Screen</button><div style="color:#b967ff;font-size:11px;margin-top:6px;">Opens like an app · works with no signal</div></div><dialog id="a2hs-ios" style="max-width:340px;border:1px solid #541388;border-radius:16px;background:#0d0221;color:#e6fafa;font-family:monospace,RadarSym;padding:20px;"><div style="font-size:17px;font-weight:bold;color:#ff71ce;margin-bottom:10px;">Add the radar to your Home Screen</div><ol style="padding-left:20px;line-height:1.7;margin:0 0 12px;font-size:14px;"><li>Tap <b>Share</b> <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" style="vertical-align:-3px;"><path d="M8 1v10M4.5 4.5 8 1l3.5 3.5M3 8H1.5v9h13V8H13" fill="none" stroke="#ff71ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> in Safari. No Share button? It's inside the <b>•••</b> menu.</li><li>Tap <b>Add to Home Screen</b> (scroll down the list if you don't see it).</li><li>Tap <b>Add</b>.</li></ol><div style="font-size:12px;color:#01cdfe;margin-bottom:14px;">In Chrome on iPhone it's in the Share menu too.</div><button type="button" class="a2hs-close" style="font:inherit;width:100%;min-height:44px;border-radius:10px;border:1px solid #541388;background:#2d1160;color:#e6fafa;cursor:pointer;">Got it</button></dialog>
   <div style="text-align:center;color:#b967ff;font-size:11px;padding:24px 0;border-top:1px solid #2d1160;margin-top:24px;">
     
-    Run #593 · last ran Dec 24, 2026 5:54 PM PT · code v2026.12.19s · color: outrun (set by config/theme.txt). To pick one, edit config/theme.txt (auto, mahogany, rotate, turquoise, violet, magenta, amber, green, blue, red).<br>Updated every morning and evening; the email goes out Mondays. Within each day shows are A to Z by artist. Score: artist reach 60 · buzz across sources 20 · your spots 15 · confirmed house 5.
+    Run #594 · last ran Dec 24, 2026 7:34 PM PT · code v2026.12.19s · color: outrun (set by config/theme.txt). To pick one, edit config/theme.txt (auto, mahogany, rotate, turquoise, violet, magenta, amber, green, blue, red).<br>Updated every morning and evening; the email goes out Mondays. Within each day shows are A to Z by artist. Score: artist reach 60 · buzz across sources 20 · your spots 15 · confirmed house 5.
     <div style="margin-top:10px"><a href="https://getheard.live/" target="_blank" rel="noopener" style="color:#7cf5ff;text-decoration:none">Smaller rooms ↗</a> · <a href="submit.html" style="color:#7cf5ff;text-decoration:none;font-weight:700">Submit a show / DJ</a></div>
   </div>
 <script>
@@ -1394,12 +1395,14 @@ function frame(id,o){var f=D.createElement('iframe');f.src=src(id,o);f.title=(o&
  f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');add(f,o);return f;}
 function add(f,o){var r=f.__yt;
  if(!r){r=f.__yt={f:f,t:0,ps:-1,last:0,was:false,chk:false,o:{},mv:0,lf:-1,lfmv:0};S.push(r);
-  f.addEventListener('load',function(){r.last=0;r.ps=-1;r.mv=0;r.lf=-1;r.lfmv=0;ping(r,0);});}
+  f.addEventListener('load',function(){if(!f.hasAttribute('srcdoc'))r.dead=false;r.sub=false;r.last=0;r.ps=-1;r.mv=0;r.lf=-1;r.lfmv=0;ping(r,0);});}
  if(o)r.o=o;return r;}
 function post(r,m){var to=HOST;try{to=new URL(r.f.src).origin;}catch(e){}
  try{r.f.contentWindow.postMessage(JSON.stringify(m),to);}catch(e){}}
 /* YouTube only starts reporting after it hears 'listening'; ask until it answers (8 s at most) */
-function ping(r,n){if(!r.f.isConnected||r.last||n>20)return;post(r,{event:'listening',id:1,channel:'widget'});
+/* Dec 24 (Mo: players freeze about 40 s in): YouTube reports errors only to a page that asks for them */
+function ask(r){post(r,{event:'command',func:'addEventListener',args:['onError']});}
+function ping(r,n){if(!r.f.isConnected||r.last||r.dead||n>20)return;post(r,{event:'listening',id:1,channel:'widget'});ask(r);
  setTimeout(function(){ping(r,n+1);},400);}
 function prune(){for(var i=S.length-1;i>=0;i--)if(!S[i].f.isConnected)S.splice(i,1);}
 /* YouTube frames made by other code: picked up as they load (load doesn't bubble, so listen on the way down) */
@@ -1407,7 +1410,8 @@ D.addEventListener('load',function(e){var f=e.target;if(f&&f.tagName==='IFRAME'&
 addEventListener('message',function(e){if(!ORX.test(e.origin))return;var r=null;
  for(var i=0;i<S.length;i++)if(S[i].f.contentWindow===e.source){r=S[i];break;}if(!r)return;
  var m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data;}catch(x){return;}if(!m)return;
- if(m.event==='onError'){if(r.o.onError)r.o.onError(m.info);return;}
+ if(m.event==='onError'){fail(r,+m.info);return;}
+ if(!r.sub){r.sub=true;ask(r);}   /* once more now that the player is awake */
  r.last=Date.now();r.pg=0;var n=(m.info&&typeof m.info==='object')?m.info:{};
  var was=r.ps;
  if(typeof n.currentTime==='number'){if(Math.abs(n.currentTime-r.t)>0.05)r.mv=r.last;r.t=n.currentTime;}
@@ -1415,6 +1419,14 @@ addEventListener('message',function(e){if(!ORX.test(e.origin))return;var r=null;
  if(typeof n.playerState==='number')r.ps=n.playerState;else if(m.event==='onStateChange'&&typeof m.info==='number')r.ps=m.info;
  if((r.ps===1||r.ps===3)&&!(was===1||was===3))r.mv=r.last;   /* just started playing / buffering: start the stall clock */
  if(r.o.onState)r.o.onState(r.ps,r.t);});
+/* YouTube gave up here. A player with its own onError says so itself; every other one is replaced by a
+   "Keep watching on YouTube" link at the same second, so nobody is left on a frozen picture. */
+function fail(r,code){if(r.dead||/\brl-yt-frame\b/.test(r.f.className))return;r.dead=true;r.was=false;r.chk=false;
+ var t=Math.max(0,Math.floor(r.t));if(r.o.onError){r.o.onError(code,t);return;}
+ var id=vid(r.f);if(!id)return;
+ r.f.srcdoc='<body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1020;color:#fff;font:700 16px/1.4 system-ui,sans-serif,RadarSym;text-align:center">'
+  +'<a href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'&amp;t='+t+'s" target="_blank" rel="noopener noreferrer" '
+  +'style="color:#7cf5ff;padding:14px 18px;border:2px solid #7cf5ff;border-radius:999px;text-decoration:none">Keep watching on YouTube \u25b6</a></body>';}
 /* leaving: note which players were playing (or buffering) */
 function away(){clearTimeout(timer);timer=0;prune();S.forEach(function(r){r.was=(r.ps===1||r.ps===3);r.chk=false;});}
 /* back: ask each of those to play (a player the browser paused just resumes), then give them 2 s to answer.
@@ -1426,12 +1438,12 @@ function back(){if(timer)return;prune();ret=Date.now();var any=false;
  if(any)timer=setTimeout(function(){timer=0;S.forEach(function(r){if(!r.chk)return;r.chk=false;
   if(r.f.isConnected&&r.last<ret)stuck(r,'back');});},WAIT);}
 /* silent for 2 s: stuck. Rebuild it at the same second (or let the player do its own thing). */
-function stuck(r,why){var t=Math.max(0,Math.floor(r.t));r.mv=0;if(r.o.onStuck){r.o.onStuck(t,r.f,why||'back');return;}
+function stuck(r,why){if(r.dead)return;var t=Math.max(0,Math.floor(r.t));r.mv=0;if(r.o.onStuck){r.o.onStuck(t,r.f,why||'back');return;}
  try{var u=new URL(r.f.src);u.searchParams.set('autoplay','1');u.searchParams.set('start',String(t));
   if(fx(vid(r.f)).length>=1)u=new URL(ALT+u.pathname+u.search);r.last=0;r.ps=-1;r.f.src=u.href;}catch(e){}}
 /* Dec 23 (Mo): only a long, real spin is rebuilt, and only once in 3 minutes (see the note at the top) */
 setInterval(function(){if(D.hidden)return;var now=Date.now();prune();S.forEach(function(r){
- if(r.ps!==3||!r.mv||/\brl-yt-frame\b/.test(r.f.className))return;
+ if(r.dead||r.ps!==3||!r.mv||/\brl-yt-frame\b/.test(r.f.className))return;
  if(now-Math.max(r.mv,r.lfmv)<BUF_STALL)return;
  var l=fx(vid(r.f));r.mv=0;if(l.length)return;l.push(now);stuck(r,'stall');});},1000);
 D.addEventListener('visibilitychange',function(){if(D.hidden)away();else back();});
