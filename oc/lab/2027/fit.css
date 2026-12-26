@@ -1,0 +1,69 @@
+/* LA House Radar 2027: the build standard on top of the package (320 to Tesla 1920x1200). */
+html, body { overflow-x: clip; }
+html body { padding-left: 0 !important; padding-right: 0 !important; }   /* the small-phone pass pads body; the header here runs edge to edge */
+.lhr-header-inner, .lhr-main { padding-left: clamp(12px, 3.4vw, 28px); padding-right: clamp(12px, 3.4vw, 28px); }
+.lhr-hero h1 { font-size: clamp(2rem, 1.3rem + 3.2vw, 3.25rem); }
+.lhr-hero p { font-size: clamp(14px, 13px + .3vw, 17px); }
+.lhr-brand, .lhr-nav a, .lhr-theme-btn, .lhr-cta-orange, .lhr-chip, .lhr-ticket-btn, .lhr-pill, .lhr-btn-outline, .lhr-bottom-nav a {
+  min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.lhr-brand { justify-content: flex-start; white-space: nowrap; font-size: clamp(13px, 3.6vw, 15px); gap: clamp(6px, 2vw, 10px); }
+.lhr-header-actions { gap: 8px; }
+.lhr-theme-btn, .lhr-cta-orange { padding: 0 12px; white-space: nowrap; font-family: inherit; }
+.lhr-cta-orange, .lhr-ticket-btn { color: #14100d; }
+.lhr-ticket-btn.rsvp { color: var(--lhr-ink); }
+.lhr-badge { color: var(--lhr-ink); border: 1px solid var(--lhr-orange); }
+.lhr-chip, .lhr-pill { font-family: inherit; cursor: pointer; }
+.lhr-pill.almanac { color: var(--lhr-ink); border-width: 2px; }
+.lhr-btn-outline { display: flex; }
+.lhr-flag { color: var(--lhr-ink); }
+#lhr-ledger-rows { scroll-margin-top: 80px; }
+#lhr-none { padding: 24px; margin: 0; text-align: center; color: var(--lhr-ink-muted); }
+.lhr-day { margin: 0; padding: 12px 16px; font: 700 clamp(16px, 15px + .3vw, 20px) var(--lhr-font-serif); background: var(--lhr-surface-alt); border-bottom: 1px solid var(--lhr-border); }
+.lhr-row { scroll-margin-top: 80px; }
+.lhr-row[hidden] { display: none; }
+.lhr-row.spotlight { border-left: 0; box-shadow: inset 4px 0 0 var(--lhr-spotlight-border); }
+/* closed cards are one height: title up to two lines, everything else one */
+.lhr-row-summary { min-height: 104px; }
+.lhr-title-wrap, .lhr-venue, .lhr-cover { min-width: 0; }
+.lhr-title { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.25; }
+.lhr-badge { margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.lhr-sub, .lhr-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lhr-meta { display: none; font-size: 12px; font-weight: 600; }
+.lhr-venue { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lhr-chevron { width: 44px; height: 44px; flex: none; border: 0; background: none; cursor: pointer; font-size: 12px; }
+.lhr-where { margin: -6px 0 12px; font-size: 13px; color: var(--lhr-ink-muted); overflow-wrap: anywhere; }
+.lhr-drawer-grid > div { min-width: 0; }
+.lhr-pill { padding: 0 14px; }
+.lhr-play-btn { width: 44px; height: 44px; }
+.lhr-ledger-head { grid-template-columns: 82px minmax(0, 1fr) 180px 110px 150px; }
+.lhr-ledger-head > div:last-child { text-align: right; }
+.lhr-row-summary { grid-template-columns: 82px minmax(0, 1fr) 180px 110px 150px; }
+/* below a wide screen the five columns don't fit: time, title, button */
+@media (max-width: 1179px) {
+  .lhr-ledger-head, .lhr-venue, .lhr-cover { display: none; }
+  .lhr-row-summary { grid-template-columns: clamp(52px, 15vw, 82px) minmax(0, 1fr) auto; gap: clamp(8px, 2vw, 14px); padding: 12px clamp(10px, 3vw, 16px); }
+  .lhr-meta { display: block; }
+  .lhr-time { font-size: clamp(11px, 3.1vw, 13px); }
+  .lhr-actions { flex-direction: column; gap: 0; justify-content: center; }
+  .lhr-ticket-btn { padding: 0 clamp(8px, 2.4vw, 14px); }
+}
+@media (max-width: 960px) {
+  .lhr-bottom-nav { display: flex; padding: 4px 0 calc(6px + env(safe-area-inset-bottom)); }
+  .lhr-bottom-nav a { flex: 1; font-size: 12px; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .lhr-main { padding-bottom: 24px; }
+}
+@media (min-width: 640px) and (max-width: 960px) {
+  .lhr-sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: stretch; }
+}
+@media (max-width: 720px) {
+  .lhr-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lhr-chip { flex: none; }
+  .lhr-cta-orange { padding: 0 10px; }
+}
+@media (max-width: 480px) { .lhr-cta-orange { display: none; } }
+@media (min-width: 1600px) {
+  :root { --lhr-max-w: 1560px; }
+  .lhr-title { font-size: 18px; }
+  .lhr-sub, .lhr-venue { font-size: 15px; }
+}

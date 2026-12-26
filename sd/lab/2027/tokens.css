@@ -1,0 +1,61 @@
+/* LA House Radar 2027 — Design Tokens */
+:root {
+  /* Brand Accents */
+  --lhr-turquoise: #18b7b0;
+  --lhr-turquoise-hover: #139b95;
+  --lhr-orange: #ff6b35;
+  --lhr-purple: #7c5dfa;
+
+  /* Light Mode (Sun-Faded Newsprint) */
+  --lhr-bg: #f4f1ea;
+  --lhr-surface: #fbf9f5;
+  --lhr-surface-alt: #ede9df;
+  --lhr-header-bg: #0b1020;
+  --lhr-header-fg: #f4f1ea;
+  --lhr-ink: #111622;
+  --lhr-ink-muted: #555c6e;
+  --lhr-border: #d8d2c5;
+  --lhr-spotlight-bg: #f9efe9;
+  --lhr-spotlight-border: #ff6b35;
+  --lhr-chip-bg: #e9e4d9;
+  --lhr-chip-active-bg: #0b1020;
+  --lhr-chip-active-fg: #ffffff;
+  --lhr-time-color: #6b4ce6;
+  --lhr-btn-fg: #ffffff;
+  --lhr-nav-bg: #0b1020;
+  --lhr-nav-fg: #94a3b8;
+  --lhr-nav-active: #18b7b0;
+
+  /* Typography */
+  --lhr-font-serif: Georgia, "Times New Roman", serif;
+  --lhr-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --lhr-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --lhr-max-w: 1180px;
+  --lhr-radius-sm: 6px;
+  --lhr-radius-md: 10px;
+  --lhr-radius-pill: 999px;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode (Obsidian Ledger) */
+  --lhr-bg: #0b0e14;
+  --lhr-surface: #141923;
+  --lhr-surface-alt: #1b2230;
+  --lhr-header-bg: #0b0e14;
+  --lhr-header-fg: #f1f5f9;
+  --lhr-ink: #f1f5f9;
+  --lhr-ink-muted: #94a3b8;
+  --lhr-border: #252c3b;
+  --lhr-spotlight-bg: #1a1f2b;
+  --lhr-spotlight-border: #ff6b35;
+  --lhr-chip-bg: #1b2230;
+  --lhr-chip-active-bg: #18b7b0;
+  --lhr-chip-active-fg: #0b0e14;
+  --lhr-time-color: #a78bfa;
+  --lhr-btn-fg: #0b0e14;
+  --lhr-nav-bg: #0b0e14;
+  --lhr-nav-fg: #94a3b8;
+  --lhr-nav-active: #18b7b0;
+}
