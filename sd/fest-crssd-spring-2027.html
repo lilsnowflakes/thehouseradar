@@ -232,8 +232,9 @@ window.dzClip=function(id,cb){id=String(id||'');if(!/^\d{1,13}$/.test(id))return
  transition:transform .42s cubic-bezier(.2,.9,.25,1.08),opacity .3s,left .32s cubic-bezier(.2,.9,.3,1),top .32s cubic-bezier(.2,.9,.3,1)}
 #fp[hidden],.fp-tab[hidden]{display:none!important}
 #fp.mini{--fpw:356px}
-/* tiny (Dec 27, Mo): YouTube's smallest allowed player, 200 x 200; only pages that ask for it (the DJ page's set card) */
-#fp.tiny{--fpw:200px}
+/* tiny (Dec 27, Mo): the simple player only pages that ask for it get (the DJ page's set card). Dec 28 (Mo): 200 px was
+   too small to watch, so it is 400 px, or the screen less its margins on a phone */
+#fp.tiny{--fpw:min(400px,calc(100vw - 24px))}
 #fp.tiny .fp-g,#fp.tiny .fp-tv,#fp.tiny .fp-k,#fp.tiny .fp-t b{display:none}
 #fp.tiny .fp-h,#fp[data-tiny] .fp-h{height:44px}#fp.tiny .fp-h button,#fp[data-tiny] .fp-h button{width:44px;height:44px}
 #fp .fp-no{margin:0;padding:16px;font-size:13px;line-height:1.4;text-align:center}
