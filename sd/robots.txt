@@ -117,12 +117,14 @@ User-agent: MistralAI-User
 Disallow: /car/
 Disallow: /car.html
 Disallow: /oc-preview/
+Disallow: /api/
 Allow: /
 
 User-agent: *
 Disallow: /car/
 Disallow: /car.html
 Disallow: /oc-preview/
+Disallow: /api/
 Allow: /
 
 Sitemap: https://thehouseradar.com/sd/sitemap.xml
