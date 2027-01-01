@@ -41,6 +41,7 @@ LA House Radar covers Los Angeles County: Hollywood, Downtown and the Arts Distr
 - [Countdown Set Times](https://thehouseradar.com/oc/countdown-set-times.html): set times by stage and day
 - [Proper Set Times](https://thehouseradar.com/oc/proper-set-times.html): set times by stage and day
 - [Change The Beat](https://thehouseradar.com/oc/series-change-the-beat.html): a recurring night and its coming dates
+- [Timetable Secret Service Nye 2026](https://thehouseradar.com/oc/timetable-secret-service-nye-2026.html): set times by stage and day
 - [Dance Diaries](https://thehouseradar.com/oc/diaries.html): write-ups and photos from nights the radar went to
 
 ## Festivals (Southern California)
